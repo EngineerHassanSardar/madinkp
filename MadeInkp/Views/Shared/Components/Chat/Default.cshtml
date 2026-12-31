@@ -1,0 +1,116 @@
+﻿<!-- chat button -->
+<style>
+    /* Default style for larger screens */
+    #chat-button {
+        margin-bottom: 60px;
+        display: none;
+        right: 20px; /* Example position if it's absolutely/fixed positioned */
+        position: fixed; /* adjust as needed */
+    }
+
+    /* On small screens (like mobile) */
+    @@media (max-width: 640px) {
+        #chat-button
+
+    {
+        right: 2px; /* Set right spacing to 2px */
+    }
+
+    }
+</style>
+
+<button id="chat-button" onclick="toggleChatBox()" class="chat-button">
+    <i class="ph text-lg ph-chat"></i>
+</button>
+
+
+<div class="chat-box" id="chatBox" style="display:none;">
+    <div class="chat-box-header" style="position:relative;">
+        Chat
+        <button type="button" class="close-chat" aria-label="Close"
+                style="position:absolute; right:2px; top:2px;
+                       width:40px; height:40px; background:none; border:none; color:white;
+                       font-size:2rem; display:flex; align-items:center; justify-content:center;">
+            &times;
+        </button>
+    </div>
+    <div class="chat-box-body">
+        <div class="chat-message">
+            <img src="~/assets/home/images/bg/chat-img.jpg" alt="User">
+            <p>Hello! How can I assist you?</p>
+        </div>
+        <div class="chat-message sent">
+            <p>Hi! I need some help with my order.</p>
+        </div>
+        <div class="chat-message">
+            <img src="~/assets/home/images/bg/chat-img.jpg" alt="User">
+            <p>Sure! Can you please provide me the order ID?</p>
+        </div>
+    </div>
+    <!-- Include Font Awesome (if not already) -->
+    <link rel="stylesheet" href="~/assets/home/css/cdn.FontAweson.css">
+
+    <div class="chat-box-footer" style="display: flex; align-items: center; gap: 8px; padding: 8px;">
+        <!-- Input with icon -->
+        <div style="position: relative; flex: 1;">
+            <input type="text" id="messageInput" placeholder="Type a message..." style="width: 100%; padding-right: 40px; box-sizing: border-box;">
+
+            <!-- Browse icon button -->
+            <button type="button" id="browseBtn" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: none; background: transparent; cursor: pointer; font-size: 18px; color: #555;">
+                <i class="fa-solid fa-paperclip"></i>
+            </button>
+
+            <!-- Hidden file input -->
+            <input type="file" id="fileInput" style="display: none;">
+        </div>
+
+        <!-- Send button -->
+        <button id="sendBtn" style="padding: 6px 12px;">Send</button>
+    </div>
+
+</div>
+
+<script>
+    const browseBtn = document.getElementById('browseBtn');
+        const fileInput = document.getElementById('fileInput');
+        const messageInput = document.getElementById('messageInput');
+
+        browseBtn.addEventListener('click', () => {
+          fileInput.click();
+        });
+
+        fileInput.addEventListener('change', () => {
+          if(fileInput.files.length > 0) {
+            messageInput.value = fileInput.files[0].name;
+          }
+        });
+
+        const sendBtn = document.getElementById('sendBtn');
+        sendBtn.addEventListener('click', () => {
+          alert(`Sending: ${messageInput.value}`);
+          messageInput.value = '';
+          fileInput.value = '';
+        });
+    // This variable comes from your backend
+    const userLoggedIn = 'true';
+
+    // Only show the chat button if user is logged in
+    if (userLoggedIn) {
+        document.getElementById("chat-button").style.display = "block";
+    }
+
+    // Close chat box
+    document.querySelector(".close-chat").addEventListener("click", function() {
+        document.getElementById("chatBox").style.display = "none";
+    });
+
+    // Toggle chat box
+    function toggleChatBox() {
+        const chatBox = document.getElementById("chatBox");
+        if (chatBox.style.display === "none" || chatBox.style.display === "") {
+            chatBox.style.display = "block";
+        } else {
+            chatBox.style.display = "none";
+        }
+    }
+</script>

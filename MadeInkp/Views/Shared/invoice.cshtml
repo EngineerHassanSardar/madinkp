@@ -1,0 +1,140 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice - MadeInKP</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f6fa;
+            color: #333;
+        }
+
+        .invoice-box {
+            max-width: 900px;
+            margin: auto;
+            padding: 30px;
+            border: 1px solid #ddd;
+            background: #fff;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #f57c00;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .logo img {
+            width: 120px;
+        }
+
+        .company-details {
+            text-align: right;
+            font-size: 14px;
+        }
+
+            .company-details h2 {
+                margin: 0;
+                color: #f57c00;
+            }
+
+        .invoice-title {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+            .invoice-title h1 {
+                margin: 0;
+                font-size: 28px;
+                color: #0a1f44;
+            }
+
+        .info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+            .info div {
+                width: 45%;
+            }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+            table th, table td {
+                border: 1px solid #ddd;
+                padding: 10px;
+                text-align: left;
+                font-size: 14px;
+            }
+
+            table th {
+                background-color: #f57c00;
+                color: #fff;
+            }
+
+        .totals {
+            margin-top: 20px;
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .totals td {
+                padding: 8px 10px;
+                font-size: 14px;
+            }
+
+            .totals tr td:last-child {
+                text-align: right;
+            }
+
+            .totals tr:last-child td {
+                border-top: 2px solid #000;
+                font-weight: bold;
+                font-size: 16px;
+            }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+            .buttons button {
+                padding: 10px 20px;
+                background-color: #f57c00;
+                color: #fff;
+                border: none;
+                border-radius: 5px;
+                margin: 5px;
+                font-size: 14px;
+                cursor: pointer;
+            }
+
+                .buttons button:hover {
+                    background-color: #d66a00;
+                }
+    </style>
+</head>
+
+      @RenderBody();
+
+</html>

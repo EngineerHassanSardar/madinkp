@@ -1,0 +1,219 @@
+﻿@await Component.InvokeAsync("Header")
+<!-- ========================= Breadcrumb Start =============================== -->
+<div class="breadcrumb py-26 bg-main-two-50">
+    <div class="container container-lg">
+        <div class="breadcrumb-wrapper flex-between flex-wrap gap-16">
+            <h6 class="mb-0">Vendor Dashboard</h6>
+            <ul class="flex-align gap-8 flex-wrap">
+                <li class="text-sm">
+                    <a href="index.html"
+                       class="text-gray-900 flex-align gap-8 hover-text-main-600">
+                        <i class="ph ph-house"></i>
+                        Home
+                    </a>
+                </li>
+                <li class="flex-align">
+                    <i class="ph ph-caret-right"></i>
+                </li>
+                <li class="text-sm text-main-600">Account</li>
+                <li class="flex-align">
+                    <i class="ph ph-caret-right"></i>
+                </li>
+                <li class="text-sm text-main-600">Messages</li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- ========================= Breadcrumb End =============================== -->
+<!-- =============================== Account Section Start =========================== -->
+<section class="account py-80">
+    <div class="container container-lg">
+        <div class="row gy-4">
+            <div class="col-xl-3 col-lg-4">
+                <div class="vendor-two-details-wrapper flex flex-wrap items-start gap-24">
+                    @await Component.InvokeAsync("VendorSideMenu")
+                </div>
+            </div>
+            <div class="policy-wrapper">
+                <div class="heading">
+                    <h6 style="color: white;"> Cancellation Policy</h6>
+                </div>
+
+                <div class="policy-container">
+                    <div class="header">
+                        <input type="text" placeholder="Filter..." class="filter-bar" />
+                        <a href="#" class="enter-policy">Enter Your Policy</a>
+                    </div>
+
+                    <div class="editor-label">Policy Content:</div>
+                    <textarea id="policyEditor"></textarea>
+
+                    <div id="saveStatus" class="save-status" style="display: none;">Saving...</div>
+                    <button onclick="savePolicy()" class="save-btn">Save</button>
+                </div>
+            </div>
+
+            <style>
+                .policy-wrapper {
+                    font-family: Arial, sans-serif;
+                    background-color: white;
+                    padding: 20px;
+                    width: 70%;
+                    margin: 20px auto;
+                    border-radius: 8px;
+                    border: 1px solid transparent; /* keep layout consistent */
+                    transition: all 0.3s ease; /* smoother hover */
+                    box-shadow: 0 2px 6px rgba(0,0,0,0.1); /* subtle shadow */
+                }
+
+                    .policy-wrapper:hover {
+                        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                        border-color: #d87d15;
+                    }
+
+                .heading {
+                    background-color: #d77907;
+                    padding: 12px;
+                    text-align: center;
+                    border-radius: 6px;
+                    margin-bottom: 20px;
+                    color: white;
+                    font-size: 1.2rem;
+                    font-weight: bold;
+                }
+
+                .policy-container {
+                    width: 100%;
+                    max-width: 900px;
+                    padding: 20px;
+                    margin: auto;
+                    background-color: white;
+                    border-radius: 8px;
+                    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+                }
+
+                .header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 15px;
+                    flex-wrap: wrap;
+                }
+
+                .filter-bar {
+                    width: 60%;
+                    padding: 8px 12px;
+                    border: 1px solid #ccc;
+                    border-radius: 4px;
+                }
+
+                .enter-policy {
+                    text-decoration: none;
+                    color: #d87d15;
+                    font-weight: bold;
+                    margin-bottom: 10px;
+                    display: inline-block;
+                    transition: color 0.3s ease;
+                }
+
+                    .enter-policy:hover {
+                        color: #a95612;
+                    }
+
+                .editor-label {
+                    margin: 10px 0 5px;
+                    font-weight: bold;
+                }
+
+                .save-btn {
+                    background-color: #d87d15;
+                    color: white;
+                    padding: 10px 20px;
+                    border: none;
+                    border-radius: 4px;
+                    cursor: pointer;
+                    margin-top: 10px;
+                    transition: background-color 0.3s ease;
+                }
+
+                    .save-btn:hover {
+                        background-color: #a95612;
+                    }
+
+                .save-status {
+                    margin-top: 10px;
+                    color: #d87d15;
+                    font-weight: bold;
+                }
+
+            </style>
+            @* <script src="~/assets/vendor/js/cdn.ckeditor.js"></script> *@
+            <script src="https://cdn.ckeditor.com/4.21.0/standard/ckeditor.js"></script>
+            <script>
+                CKEDITOR.replace('policyEditor');
+
+                function savePolicy() {
+                  const content = CKEDITOR.instances.policyEditor.getData();
+                  document.getElementById('saveStatus').style.display = 'block';
+
+                  setTimeout(() => {
+                    console.log("Policy Saved:", content);
+                    alert("Policy content saved successfully!");
+                    document.getElementById('saveStatus').style.display = 'none';
+                  }, 1000);
+                }
+            </script>
+        </div>
+    </div>
+    <style>
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.3), inset 0 -1px 2px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .chat-body {
+            background-color: #f8f9fa;
+        }
+
+        .vendor-list .list-group-item {
+            border: none;
+            border-radius: 0;
+            padding: 1rem;
+        }
+
+            .vendor-list .list-group-item.active {
+                background-color: #eea60a;
+                border-color: #eea60a;
+            }
+
+            .vendor-list .list-group-item:hover:not(.active) {
+                background-color: #f8f9fa;
+            }
+
+        .message-time {
+            font-size: 0.75rem;
+        }
+
+        .system-update-item {
+            transition: background-color 0.2s;
+        }
+
+            .system-update-item:hover {
+                background-color: #f8f9fa;
+            }
+
+        .list-group-item-action:hover {
+            background-color: #f8f9fa;
+            transform: translateX(4px);
+            transition: all 0.2s ease-in-out;
+        }
+
+    </style>
+</section>
+<!-- =============================== Account Section End =========================== -->
+@await Component.InvokeAsync("Footer")
+@await Component.InvokeAsync("ShopingFlyCart")

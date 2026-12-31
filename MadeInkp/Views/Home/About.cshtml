@@ -1,0 +1,68 @@
+﻿@await Component.InvokeAsync("Header")
+<!-- ========================= Breadcrumb Start =============================== -->
+    <div class="breadcrumb py-26 bg-main-two-50">
+        <div class="container container-lg">
+            <div class="breadcrumb-wrapper flex-between flex-wrap gap-16">
+                <h6 class="mb-0">About</h6>
+                <ul class="flex-align gap-8 flex-wrap">
+                    <li class="text-sm">
+                        <a href="/Home/Index" class="text-gray-900 flex-align gap-8 hover-text-main-600">
+                            <i class="ph ph-house"></i>
+                            Home
+                        </a>
+                    </li>
+                    <li class="flex-align">
+                        <i class="ph ph-caret-right"></i>
+                    </li>
+                    <li class="text-sm text-main-600"> About </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <!-- ========================= Breadcrumb End =============================== -->
+    <style>
+        .about-kp h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1.2; }
+        .about-kp p { line-height: 1.75; color: #4b5563; max-width: 68ch; }
+        .about-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; }
+        .about-vision { background: #14452f; }
+        .about-vision h3, .about-vision p { color: #fff; }
+        .about-goal { height: 100%; padding: 24px; border: 1px solid #e5e7eb; border-radius: 12px; }
+        .about-goal i { font-size: 32px; color: #299e60; display: block; margin-bottom: 12px; }
+    </style>
+    <div class="about-kp">
+        <section class="py-80">
+            <div class="container container-lg">
+                <div class="row gy-4 align-items-center">
+                    <div class="col-lg-6">
+                        <h2 class="mb-24">Bringing Khyber Pakhtunkhwa’s craft to the world</h2>
+                        <p class="mb-16">Made in KP is an e-commerce platform built to support businesses and SMEs across Khyber Pakhtunkhwa. It gives local makers a digital route to buyers at home and abroad.</p>
+                        <p class="mb-32">By improving market access and making KP products easier to find, we help skilled work reach the customers it deserves.</p>
+                        <a href="/Home/Shop" class="btn btn-main py-16 px-32 rounded-8">Shop KP products</a>
+                    </div>
+                    <div class="col-lg-6"><img class="about-photo" src="~/assets/home/images/products/about-graph-img.jpg" alt="Hand-painted clay pottery"></div>
+                </div>
+            </div>
+        </section>
+        <section class="about-vision py-80">
+            <div class="container container-lg">
+                <h3 class="mb-16">Our vision</h3>
+                <p class="text-xl mb-0">To make Made in KP a globally recognised digital marketplace that connects KP businesses with international markets, encourages sustainable trade and showcases the quality and innovation of KP-made products.</p>
+            </div>
+        </section>
+        <section class="py-80">
+            <div class="container container-lg">
+                <h3 class="mb-32">Our mission</h3>
+                <div class="row gy-4">
+                <div class="col-md-6 col-lg-4"><div class="about-goal"><i class="ph ph-rocket-launch"></i><h6>Empower SMEs</h6><p>Give KP businesses the digital tools, training and opportunities to compete in global markets.</p></div></div>
+                <div class="col-md-6 col-lg-4"><div class="about-goal"><i class="ph ph-arrows-left-right"></i><h6>Facilitate trade</h6><p>Simplify export and import between KP and South Africa through a secure, easy-to-use platform.</p></div></div>
+                <div class="col-md-6 col-lg-4"><div class="about-goal"><i class="ph ph-globe-hemisphere-east"></i><h6>Widen market access</h6><p>Make KP products more visible and open a route for South African goods into KP.</p></div></div>
+                <div class="col-md-6 col-lg-4"><div class="about-goal"><i class="ph ph-users-three"></i><h6>Share knowledge</h6><p>Support training, trade compliance guidance and good practice in international commerce.</p></div></div>
+                <div class="col-md-6 col-lg-4"><div class="about-goal"><i class="ph ph-plant"></i><h6>Grow sustainably</h6><p>Back long-term, inclusive economic development through cross-border opportunities.</p></div></div>
+                <div class="col-md-6 col-lg-4"><img class="about-photo h-100" src="~/assets/home/images/products/about-page-img.jpg" alt="Woven table runner on a dining table"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+     @await Component.InvokeAsync("Footer") 
+@await Component.InvokeAsync("ShopingFlyCart")
+@await Component.InvokeAsync("Chat")

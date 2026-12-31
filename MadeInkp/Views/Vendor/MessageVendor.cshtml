@@ -1,0 +1,286 @@
+﻿@await Component.InvokeAsync("Header")
+ <!-- ========================= Breadcrumb Start =============================== -->
+<div class="breadcrumb py-26 bg-main-two-50">
+    <div class="container container-lg">
+        <div class="breadcrumb-wrapper flex-between flex-wrap gap-16">
+            <h6 class="mb-0">Vendor Dashboard</h6>
+            <ul class="flex-align gap-8 flex-wrap">
+                <li class="text-sm">
+                    <a href="index.html"
+                       class="text-gray-900 flex-align gap-8 hover-text-main-600">
+                        <i class="ph ph-house"></i>
+                        Home
+                    </a>
+                </li>
+                <li class="flex-align">
+                    <i class="ph ph-caret-right"></i>
+                </li>
+                <li class="text-sm text-main-600">Account</li>
+                <li class="flex-align">
+                    <i class="ph ph-caret-right"></i>
+                </li>
+                <li class="text-sm text-main-600">Messages</li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- ========================= Breadcrumb End =============================== -->
+<!-- =============================== Account Section Start =========================== -->
+<section class="account py-80">
+    <div class="container container-lg">
+        <div class="row gy-4">
+            <div class="col-xl-3 col-lg-4">
+                <div class="vendor-two-details-wrapper flex flex-wrap items-start gap-24">
+                    @await Component.InvokeAsync("VendorSideMenu")
+                </div>
+            </div>
+            <div class="col-xl-9 col-lg-9">
+                <!-- System Updates & Vendor Messages -->
+                <div class="card shadow-sm">
+                    <div class="card-header">
+                        <ul class="nav nav-tabs nav-fill card-header-tabs" id="messagesTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link text-dark active" id="system-tab" data-bs-toggle="tab" data-bs-target="#system" type="button" role="tab" aria-controls="system" aria-selected="true" style="height: 50px;">
+                                    <i class="ph ph-bell me-2"></i>System Updates
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link text-dark" id="vendor-tab" data-bs-toggle="tab" data-bs-target="#vendor" type="button" role="tab" aria-controls="vendor" aria-selected="false" style="height: 50px;">
+                                    <i class="ph ph-chats me-2"></i>Vendor Messages
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card-body p-0">
+                        <div class="tab-content" id="messagesTabContent">
+
+                            <!-- System Updates Tab -->
+                            <div class="tab-pane fade show active" id="system" role="tabpanel" aria-labelledby="system-tab">
+                                <div class="p-4">
+                                    <!-- Header -->
+                                    <div class="d-flex justify-content-between align-items-center mb-4">
+                                        <h5 class="mb-0 fw-bold">System Updates</h5>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-sm btn-primary">
+                                                <i class="ph ph-funnel"></i> Filter
+                                            </button>
+                                            <button class="btn btn-sm btn-success">
+                                                <i class="ph ph-check-circle"></i> Mark all as read
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Updates List -->
+                                    <div class="list-group list-group-flush">
+
+                                        <!-- Item 1 -->
+                                        <div class="list-group-item list-group-item-action d-flex align-items-start p-4 bg-light border-start border border-4">
+                                            <span class="badge bg-danger me-3 mt-1">Important</span>
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <h6 class="mb-1 fw-semibold">System maintenance scheduled for 2024-11-15</h6>
+                                                    <small class="text-muted">2 hours ago</small>
+                                                </div>
+                                                <p class="mb-1">The system will be down for maintenance from 2:00 AM to 4:00 AM EST.</p>
+                                            </div>
+                                            <button class="btn btn-sm btn-success ms-2">
+                                                <i class="ph ph-check"></i>
+                                            </button>
+                                        </div>
+
+                                        <!-- Item 2 -->
+                                        <div class="list-group-item list-group-item-action d-flex align-items-start p-4">
+                                            <span class="badge bg-success me-3 mt-1">New Feature</span>
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <h6 class="mb-1 fw-semibold">New feature added to vendor dashboard</h6>
+                                                    <small class="text-muted">1 day ago</small>
+                                                </div>
+                                                <p class="mb-1">Vendors can now track order fulfillment rates directly from their dashboard.</p>
+                                            </div>
+                                            <button class="btn btn-sm btn-success ms-2">
+                                                <i class="ph ph-check"></i>
+                                            </button>
+                                        </div>
+
+                                        <!-- Item 3 -->
+                                        <div class="list-group-item list-group-item-action d-flex align-items-start p-4">
+                                            <span class="badge bg-info me-3 mt-1">Security</span>
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <h6 class="mb-1 fw-semibold">Improved security for payment processing</h6>
+                                                    <small class="text-muted">3 days ago</small>
+                                                </div>
+                                                <p class="mb-1">We've enhanced our encryption protocols for all financial transactions.</p>
+                                            </div>
+                                            <button class="btn btn-sm btn-success ms-2">
+                                                <i class="ph ph-check"></i>
+                                            </button>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Vendor Messages Tab -->
+                            <div class="tab-pane fade" id="vendor" role="tabpanel" aria-labelledby="vendor-tab">
+                                <div class="row m-0">
+                                    <!-- Buyer List -->
+                                    <div class="col-md-4 border-end p-0">
+                                        <div class="p-3 border-bottom">
+                                            <div class="input-group">
+                                                <span class="input-group-text bg-transparent">
+                                                    <i class="ph ph-magnifying-glass"></i>
+                                                </span>
+                                                <input type="text" class="form-control" placeholder="Search Buyer...">
+                                            </div>
+                                        </div>
+
+                                        <div class="vendor-list" style="max-height: 500px; overflow-y: auto;">
+                                            <div class="list-group list-group-flush">
+                                                <a href="#" class="list-group-item list-group-item-action active">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="position-relative d-inline-block">
+                                                                <img src="https://ui-avatars.com/api/?name=Buyer&background=4CAF50&color=fff&bold=true&rounded=true&size=40" width="50" height="50" class="rounded-circle me-2" alt="Vendor 1">
+                                                                <span class="position-absolute bottom-0 end-0 bg-success rounded-circle p-1"></span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="flex-grow-1">
+                                                            <h6 class="mb-0">Buyer 1</h6>
+                                                            <small class="text-white-50">Last message: 10 min ago</small>
+                                                        </div>
+                                                        <span class="badge bg-info rounded-pill">3</span>
+                                                    </div>
+                                                </a>
+
+                                                <a href="#" class="list-group-item list-group-item-action">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="position-relative d-inline-block">
+                                                                <img src="https://ui-avatars.com/api/?name=Buyer&background=4CAF50&color=fff&bold=true&rounded=true&size=40" width="50" height="50" class="rounded-circle me-2" alt="Vendor 2">
+                                                                <span class="position-absolute bottom-0 end-0 bg-secondary rounded-circle p-1 "></span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="flex-grow-1">
+                                                            <h6 class="mb-0">Buyer 2</h6>
+                                                            <small class="text-muted">Last message: 2 hours ago</small>
+                                                        </div>
+                                                    </div>
+                                                </a>
+
+                                                <a href="#" class="list-group-item list-group-item-action">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <div class="me-3">
+                                                            <div class="position-relative d-inline-block">
+                                                                <img src="https://ui-avatars.com/api/?name=Buyer&background=4CAF50&color=fff&bold=true&rounded=true&size=40" width="50" height="50" class="rounded-circle me-2" alt="Vendor 3">
+                                                                <span class="position-absolute bottom-0 end-0 bg-success rounded-circle p-1"></span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="flex-grow-1">
+                                                            <h6 class="mb-0">Buyer 3</h6>
+                                                            <small class="text-muted">Last message: 1 day ago</small>
+                                                        </div>
+                                                        <span class="badge bg-primary rounded-pill">1</span>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Chat Window -->
+                                    <div class="col-md-8 p-0">
+                                        <div class="d-flex flex-column" style="height: 500px;">
+                                            <div class="border-bottom p-3 bg-light">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <div class="d-flex align-items-center">
+                                                        <img src="https://ui-avatars.com/api/?name=Buyer&background=4CAF50&color=fff&bold=true&rounded=true&size=40" class="rounded-circle ms-2 flex-shrink-0" alt="buyer 1">
+                                                        <div>
+                                                            <h6 class="mb-0">Buyer1</h6>
+                                                            <small class="text-muted">Online</small>
+                                                        </div>
+                                                    </div>
+                                                    <div>
+                                                        <button class="btn btn-sm btn-primary me-2">
+                                                            <i class="ph ph-phone"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-secondary me-2">
+                                                            <i class="ph ph-info"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="flex-grow-1 p-3" style="overflow-y: auto; background-color: #f8f9fa;">
+                                                <div class="d-flex flex-column">
+                                                    <!-- Received message -->
+                                                    <div class="d-flex mb-3">
+                                                        <img src="~/assets/vendor/images/shape/msg-img.png" class="rounded-circle ms-2 flex-shrink-0" alt="Buyer">
+                                                        <div>
+                                                            <div class="bg-white rounded-3 p-3 mb-1">
+                                                                <p class="mb-0">Hello, how are you?</p>
+                                                            </div>
+                                                            <small class="text-muted">10:30 AM</small>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- Sent message -->
+                                                    <div class="d-flex justify-content-end mb-3">
+                                                        <div class="text-end">
+                                                            <div class="bg-primary text-white rounded-3 p-3 mb-1">
+                                                                <p class="mb-0"> I am fine, how can we assist you today?</p>
+                                                            </div>
+                                                            <small class="text-muted">10:32 AM • Read</small>
+                                                        </div>
+                                                        <img src="https://ui-avatars.com/api/?name=Vendor&background=F39C12&color=fff&size=40&bold=true&rounded=true" class="rounded-circle me-2 flex-shrink-0" alt="You">
+                                                    </div>
+
+                                                    <!-- Received message -->
+                                                    <div class="d-flex mb-3">
+                                                        <img src="~/assets/vendor/images/shape/msg-img.png" class="rounded-circle ms-2 flex-shrink-0" alt="Buyer">
+                                                        <div>
+                                                            <div class="bg-white rounded-3 p-3 mb-1">
+                                                                <p class="mb-0">I need help with my latest order #ORD-12345.</p>
+                                                            </div>
+                                                            <small class="text-muted">10:35 AM</small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="border-top p-3 bg-light">
+                                                <div class="input-group">
+                                                    <!-- Hidden File Input -->
+                                                    <input type="file" id="fileInput" style="display: none;" multiple>
+
+                                                    <!-- Paperclip Button -->
+                                                    <button class="btn btn-secondary btn-sm" onclick="document.getElementById('fileInput').click();">
+                                                        <i class="ph ph-paperclip"></i>
+                                                    </button>
+
+                                                    <!-- Message Input -->
+                                                    <input type="text" class="form-control" placeholder="Type a message...">
+
+                                                    <!-- Send Button -->
+                                                    <button class="btn btn-main">
+                                                        <i class="ph ph-paper-plane-right"></i> Send
+                                                    </button>
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- =============================== Account Section End =========================== -->
+@await Component.InvokeAsync("Footer")
+@await Component.InvokeAsync("ShopingFlyCart")

@@ -1,0 +1,387 @@
+﻿@await Component.InvokeAsync("Header")
+<!-- ========================= Breadcrumb Start =============================== -->
+<div class="breadcrumb py-26 bg-main-two-50">
+    <div class="container container-lg">
+        <div class="breadcrumb-wrapper flex-between flex-wrap gap-16">
+            <h6 class="mb-0">Digital Shops</h6>
+            <ul class="flex-align gap-8 flex-wrap">
+                <li class="text-sm">
+                    <a href="/Home/index" class="text-gray-900 flex-align gap-8 hover-text-main-600">
+                        <i class="ph ph-house"></i>
+                        Home
+                    </a>
+                </li>
+                <li class="flex-align">
+                    <i class="ph ph-caret-right"></i>
+                </li>
+                <li class="text-sm text-main-600">Digital Shops </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- ========================= Breadcrumb End =============================== -->
+ <!-- ==================== main  Here ==================== -->
+<section class="vendors-list py-80">
+    <div class="container container-lg">
+        <div class="flex-between flex-wrap gap-8 mb-40">
+            <span class="text-neutral-600 fw-medium px-40 py-12 rounded-pill border border-neutral-100">
+                Showing 1-20
+                of 85 results
+            </span>
+            <div class="flex-align gap-16">
+                @* <form action="#" class="search-form__wrapper position-relative d-block">
+                    <input type="text"
+                           class="search-form__input common-input py-13 ps-16 pe-18 rounded-pill pe-44"
+                           placeholder="Search vendors by name or ID..."><button type="submit"
+                                                                                 class="w-32 h-32 bg-main-600 rounded-circle flex-center text-xl text-white position-absolute top-50 translate-middle-y inset-inline-end-0 me-8">
+                        <i class="ph ph-magnifying-glass"></i>
+                    </button>
+                </form> *@
+                <div class="flex-align gap-8">
+                    <span class="text-gray-900 flex-shrink-0">Sort by:</span><select class="common-input form-select rounded-pill border border-gray-100 d-inline-block ps-20 pe-36 h-48 py-0 fw-medium">
+                        <option value="1" selected="">Latest</option>
+                        <option value="1">Old</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="row gy-4 vendor-card-wrapper">
+            <div class="col-xxl-3 col-lg-4 col-sm-6">
+                <div class="vendor-card text-center px-16 pb-24">
+                    <div class="">
+                        <img src="~/assets/home/images/new-porducts/new--/016_ladies-embroiderd-dress-300x300.jpg" alt="Embroidered Suit Fabric"
+                             class="vendor-card__logo m-12">
+                        <h6 class="title mt-32"><a class="" href="/Home/DigitalShopsDetails">Sindh Crafts House</a></h6>
+                        @* <span class="text-heading text-sm d-block">Delivery by 6:15am</span> *@
+                        <a class="text-sm text-heading" href="/shop">Fine hand embroidery</a>
+                    </div>
+                    <div class="vendor-card__list mt-22 flex-center flex-wrap gap-8">
+                        <div class="flex-align gap-8">
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-lg-4 col-sm-6">
+                <div class="vendor-card text-center px-16 pb-24">
+                    <div class="">
+                        <img src="~/assets/home/images/new-porducts/new--/women-ajraks-416x416.jpg" alt="Traditional Ajrak"
+                             class="vendor-card__logo m-12">
+                        <h6 class="title mt-32"><a class="" href="/Home/DigitalShopsDetails">Peshawar Leather Works</a></h6>
+                        @* <span class="text-heading text-sm d-block">Delivery by 6:15am</span> *@
+                        <a class="text-sm text-heading" href="/shop">Block-printed Ajrak and shawls</a>
+                    </div>
+                    <div class="vendor-card__list mt-22 flex-center flex-wrap gap-8">
+                        <div class="flex-align gap-8">
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-lg-4 col-sm-6">
+                <div class="vendor-card text-center px-16 pb-24">
+                    <div class="">
+                        <img src="~/assets/home/images/new-porducts/new--/download (8).jpg" alt="Handicraft Collection"
+                             class="vendor-card__logo m-12">
+                        <h6 class="title mt-32"><a class="" href="/Home/DigitalShopsDetails">Khussa Corner</a></h6>
+                        @* <span class="text-heading text-sm d-block">Delivery by 6:15am</span> *@
+                        <a class="text-sm text-heading" href="/shop">Authentic handmade crafts</a>
+                    </div>
+                    <div class="vendor-card__list mt-22 flex-center flex-wrap gap-8">
+                        <div class="flex-align gap-8">
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-lg-4 col-sm-6">
+                <div class="vendor-card text-center px-16 pb-24">
+                    <div class="">
+                        <img src="~/assets/home/images/new-porducts/new--/download (3).jpg" alt="Wooden Rocking Chair"
+                             class="vendor-card__logo m-12">
+                        <h6 class="title mt-32"><a class="" href="/Home/DigitalShopsDetails">Hala Pottery</a></h6>
+                        @* <span class="text-heading text-sm d-block">Delivery by 6:15am</span> *@
+                        <a class="text-sm text-heading" href="/shop">Handmade furniture from local artisans</a>
+                    </div>
+                    <div class="vendor-card__list mt-22 flex-center flex-wrap gap-8">
+                        <div class="flex-align gap-8">
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-lg-4 col-sm-6">
+                <div class="vendor-card text-center px-16 pb-24">
+                    <div class="">
+                        <img src="~/assets/home/images/new-porducts/new--/download (3).jpg" alt="Wooden Rocking Chair"
+                             class="vendor-card__logo m-12">
+                        <h6 class="title mt-32"><a class="" href="/Home/DigitalShopsDetails">Swat Heritage</a></h6>
+                        @* <span class="text-heading text-sm d-block">Delivery by 6:15am</span> *@
+                        <a class="text-sm text-heading" href="/shop">Handmade furniture from local artisans</a>
+                    </div>
+                    <div class="vendor-card__list mt-22 flex-center flex-wrap gap-8">
+                        <div class="flex-align gap-8">
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-lg-4 col-sm-6">
+                <div class="vendor-card text-center px-16 pb-24">
+                    <div class="">
+                        <img src="~/assets/home/images/new-porducts/new--/images (5).jpg" alt="Embroidered Pouch"
+                             class="vendor-card__logo m-12">
+                        <h6 class="title mt-32"><a class="" href="/Home/DigitalShopsDetails">Multan Art Studio</a></h6>
+                        @* <span class="text-heading text-sm d-block">Delivery by 6:15am</span> *@
+                        <a class="text-sm text-heading" href="/shop">Fine hand embroidery</a>
+                    </div>
+                    <div class="vendor-card__list mt-22 flex-center flex-wrap gap-8">
+                        <div class="flex-align gap-8">
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-lg-4 col-sm-6">
+                <div class="vendor-card text-center px-16 pb-24">
+                    <div class="">
+                        <img src="~/assets/home/images/new-porducts/new--/images (7).jpg" alt="Handwoven Cushions and Bag"
+                             class="vendor-card__logo m-12">
+                        <h6 class="title mt-32"><a class="" href="/Home/DigitalShopsDetails">Chitrali Weaves</a></h6>
+                        @* <span class="text-heading text-sm d-block">Delivery by 6:15am</span> *@
+                        <a class="text-sm text-heading" href="/shop">Authentic handmade crafts</a>
+                    </div>
+                    <div class="vendor-card__list mt-22 flex-center flex-wrap gap-8">
+                        <div class="flex-align gap-8">
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-lg-4 col-sm-6">
+                <div class="vendor-card text-center px-16 pb-24">
+                    <div class="">
+                        <img src="~/assets/home/images/new-porducts/new--/images (14).jpg" alt="Carved Wall Art"
+                             class="vendor-card__logo m-12">
+                        <h6 class="title mt-32"><a class="" href="/Home/DigitalShopsDetails">Thar Embroidery</a></h6>
+                        @* <span class="text-heading text-sm d-block">Delivery by 6:15am</span> *@
+                        <a class="text-sm text-heading" href="/shop">Decor crafted by local artists</a>
+                    </div>
+                    <div class="vendor-card__list mt-22 flex-center flex-wrap gap-8">
+                        <div class="flex-align gap-8">
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-lg-4 col-sm-6">
+                <div class="vendor-card text-center px-16 pb-24">
+                    <div class="">
+                        <img src="~/assets/home/images/new-porducts/new--/images (7).jpg" alt="Handwoven Cushions and Bag"
+                             class="vendor-card__logo m-12">
+                        <h6 class="title mt-32"><a class="" href="/Home/DigitalShopsDetails">Frontier Woodcraft</a></h6>
+                        @* <span class="text-heading text-sm d-block">Delivery by 6:15am</span> *@
+                        <a class="text-sm text-heading" href="/shop">Authentic handmade crafts</a>
+                    </div>
+                    <div class="vendor-card__list mt-22 flex-center flex-wrap gap-8">
+                        <div class="flex-align gap-8">
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-lg-4 col-sm-6">
+                <div class="vendor-card text-center px-16 pb-24">
+                    <div class="">
+                        <img src="~/assets/home/images/new-porducts/new--/download.jpg" alt="Painted Pirhi Chairs"
+                             class="vendor-card__logo m-12">
+                        <h6 class="title mt-32"><a class="" href="/Home/DigitalShopsDetails">Ralli Ghar</a></h6>
+                        @* <span class="text-heading text-sm d-block">Delivery by 6:15am</span> *@
+                        <a class="text-sm text-heading" href="/shop">Handmade furniture from local artisans</a>
+                    </div>
+                    <div class="vendor-card__list mt-22 flex-center flex-wrap gap-8">
+                        <div class="flex-align gap-8">
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-lg-4 col-sm-6">
+                <div class="vendor-card text-center px-16 pb-24">
+                    <div class="">
+                        <img src="~/assets/home/images/new-porducts/new--/download (4).jpg" alt="Blue Pottery Set"
+                             class="vendor-card__logo m-12">
+                        <h6 class="title mt-32"><a class="" href="/Home/DigitalShopsDetails">Ajrak Point</a></h6>
+                        @* <span class="text-heading text-sm d-block">Delivery by 6:15am</span> *@
+                        <a class="text-sm text-heading" href="/shop">Pottery shaped and painted by hand</a>
+                    </div>
+                    <div class="vendor-card__list mt-22 flex-center flex-wrap gap-8">
+                        <div class="flex-align gap-8">
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-lg-4 col-sm-6">
+                <div class="vendor-card text-center px-16 pb-24">
+                    <div class="">
+                        <img src="~/assets/home/images/new-porducts/new--/images (8).jpg" alt="Ajrak Shawl for Men"
+                             class="vendor-card__logo m-12">
+                        <h6 class="title mt-32"><a class="" href="/Home/DigitalShopsDetails">Hunar Bazaar</a></h6>
+                        @* <span class="text-heading text-sm d-block">Delivery by 6:15am</span> *@
+                        <a class="text-sm text-heading" href="/shop">Block-printed Ajrak and shawls</a>
+                    </div>
+                    <div class="vendor-card__list mt-22 flex-center flex-wrap gap-8">
+                        <div class="flex-align gap-8">
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                            <span class="text-15 fw-medium text-warning-600 d-flex"><i class="ph-fill ph-star"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <ul class="pagination flex-center flex-wrap gap-16">
+            <li class="page-item">
+                <a class="page-link h-64 w-64 flex-center text-xxl rounded-circle fw-medium text-neutral-600 border border-gray-100"
+                   href="/Home/DigitalShops"><i class="ph-bold ph-arrow-left"></i></a>
+            </li>
+            <li class="page-item active">
+                <a class="page-link h-64 w-64 flex-center text-md rounded-circle fw-medium text-neutral-600 border border-gray-100"
+                   href="/Home/DigitalShops">01</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link h-64 w-64 flex-center text-md rounded-circle fw-medium text-neutral-600 border border-gray-100"
+                   href="/Home/DigitalShops">02</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link h-64 w-64 flex-center text-md rounded-circle fw-medium text-neutral-600 border border-gray-100"
+                   href="/Home/DigitalShops">03</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link h-64 w-64 flex-center text-md rounded-circle fw-medium text-neutral-600 border border-gray-100"
+                   href="/Home/DigitalShops">04</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link h-64 w-64 flex-center text-md rounded-circle fw-medium text-neutral-600 border border-gray-100"
+                   href="/Home/DigitalShops">05</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link h-64 w-64 flex-center text-md rounded-circle fw-medium text-neutral-600 border border-gray-100"
+                   href="/Home/DigitalShops">06</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link h-64 w-64 flex-center text-md rounded-circle fw-medium text-neutral-600 border border-gray-100"
+                   href="/Home/DigitalShops">07</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link h-64 w-64 flex-center text-xxl rounded-circle fw-medium text-neutral-600 border border-gray-100"
+                   href="/Home/DigitalShops"><i class="ph-bold ph-arrow-right"></i></a>
+            </li>
+        </ul>
+    </div>
+</section>
+<!-- ==================== main End Here ==================== -->
+@await Component.InvokeAsync("Footer")
+@await Component.InvokeAsync("ShopingFlyCart")
+@await Component.InvokeAsync("Chat")
+
+<style>
+    .stars {
+        display: flex;
+        gap: 8px;
+        cursor: pointer;
+    }
+
+    .star i {
+        font-size: 24px;
+        color: #ccc; /* default gray */
+        transition: color 0.2s;
+    }
+
+    .star.active i,
+    .star:hover i {
+        color: #fbbf24; /* gold color */
+    }
+
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Handle each vendor's star list separately
+      document.querySelectorAll('.vendor-card__list').forEach(card => {
+        const stars = card.querySelectorAll('.ph-star');
+        let currentRating = 0;
+
+        stars.forEach((star, index) => {
+          star.parentElement.addEventListener('click', () => {
+            const clickedRating = index + 1;
+
+            // if clicked same star again, deactivate it and all after it
+            if (clickedRating === currentRating) {
+              currentRating = clickedRating - 1;
+            } else {
+              currentRating = clickedRating;
+            }
+
+            // Update star states
+            stars.forEach((s, i) => {
+              if (i < currentRating) {
+                s.classList.add('ph-fill');   // active star
+                s.classList.remove('ph');     // not outline
+              } else {
+                s.classList.remove('ph-fill'); // deactivate
+                s.classList.add('ph');         // outline
+              }
+            });
+          });
+        });
+      });
+    });
+</script>

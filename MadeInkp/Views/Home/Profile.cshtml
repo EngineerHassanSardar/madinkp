@@ -1,0 +1,182 @@
+﻿@await Component.InvokeAsync("Header")
+<div class="breadcrumb py-26 bg-main-two-50">
+    <div class="container container-lg">
+        <div class="breadcrumb-wrapper flex-between flex-wrap gap-16">
+            <h6 class="mb-0">Contact</h6>
+            <ul class="flex-align gap-8 flex-wrap">
+                <li class="text-sm">
+                    <a href="/Home/Index.cshtml" class="text-gray-900 flex-align gap-8 hover-text-main-600">
+                        <i class="ph ph-house"></i>
+                        Home
+                    </a>
+                </li>
+                <li class="flex-align">
+                    <i class="ph ph-caret-right"></i>
+                </li>
+                <li class="text-sm text-main-600"> Contact </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- ========================= Breadcrumb End =============================== -->
+<!-- ============================ Contact Section Start ================================== -->
+<style>
+    @@media (min-width: 768px) {
+        .w-md-25 {
+            width: 15% !important;
+        }
+    }
+    @@media (max-width: 576px) {
+        #profileImagePreview
+
+    {
+        width: 100px !important;
+        height: 100px !important;
+    }
+
+    }
+
+    @@media (max-width: 400px) {
+        #profileImagePreview
+
+    {
+        width: 80px !important;
+        height: 80px !important;
+    }
+
+    }
+</style>
+<section class="account py-80">
+    <div class="container container-lg">
+        <!-- Profile Image and Upload -->
+        <div class="d-flex justify-content-center mb-4">
+            <div class="text-center">
+                <!-- Profile Image Preview -->
+                <label for="profileImageInput" class="position-relative d-inline-block">
+                    <img id="profileImagePreview"
+                         src="~/assets/home/images/shape/profile.png"
+                         alt="Profile Image"
+                         class="img-fluid rounded-circle shadow mb-3"
+                         style="width: 100px; height: 100px; object-fit: cover; cursor: pointer; margin:8px !important;">
+
+                    <span class="position-absolute bottom-0 end-0 rounded-circle p-2"
+                          style="cursor: pointer; background-color: transparent !important; color:black !important;">
+                        <i class="bi bi-camera fs-5 text-black mt-5"></i>
+                    </span>
+
+                </label>
+
+                <!-- Hidden File Input -->
+                <input type="file" id="profileImageInput" accept="image/*" class="d-none">
+
+                <!-- Upload Button -->
+                <button class="btn btn-outline-main btn-sm mt-2" onclick="document.getElementById('profileImageInput').click();">
+                    Upload Image
+                </button>
+            </div>
+        </div>
+
+        <!-- Bootstrap Icons -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+        <script>
+            // Preview uploaded image
+            const input = document.getElementById("profileImageInput");
+            const preview = document.getElementById("profileImagePreview");
+
+            input.addEventListener("change", () => {
+              const file = input.files[0];
+              if (file) {
+                const reader = new FileReader();
+                reader.onload = e => {
+                  preview.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+              }
+            });
+        </script>
+
+        <div class="row">
+
+            <div class="col-md-12">
+                <!-- Profile Details -->
+                <div class="col-md-12">
+                    <div class="border border-gray-100 hover-border-main-600 transition-1 rounded-16 px-24 py-40">
+                        <h6 class="text-xl mb-32">Profile Details</h6>
+                        <form>
+                            <div class="row gy-4">
+                                <div class="col-md-4">
+                                    <label for="businessName" class="text-neutral-900 text-lg mb-8 fw-medium">Business Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="common-input" id="businessName" value="ABC">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="businessType" class="text-neutral-900 text-lg mb-8 fw-medium">H.P. / A.M. / A.R <span class="text-danger">*</span></label>
+                                    <input type="text" class="common-input" id="businessType" value="Phone">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="email" class="text-neutral-900 text-lg mb-8 fw-medium">Email <span class="text-danger">*</span></label>
+                                    <input type="email" class="common-input" id="email" value="buyer@gmail.com">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="address" class="text-neutral-900 text-lg mb-8 fw-medium">Address <span class="text-danger">*</span></label>
+                                    <input type="text" class="common-input" id="address" value="123 Main Street">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="city" class="text-neutral-900 text-lg mb-8 fw-medium">City <span class="text-danger">*</span></label>
+                                    <input type="text" class="common-input" id="city" value="New York">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="notes" class="text-neutral-900 text-lg mb-8 fw-medium">Notes (Floor/Entrance) <span class="text-danger">*</span></label>
+                                    <input type="text" class="common-input" id="notes" value="Floor 2, Apt 4B">
+                                </div>
+
+                            </div>
+                            <div class="mt-48 d-flex justify-content-end">
+                                <button type="submit" class="btn btn-main py-18 px-40 w-100 w-md-25">
+                                    Update Profile
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Update Password Section -->
+                <div class="col-md-12 mt-40">
+                    <div class="border border-gray-100 hover-border-main-600 transition-1 rounded-16 px-24 py-40">
+                        <h6 class="text-xl mb-32">Update Password</h6>
+                        <form>
+                            <div class="row gy-4">
+                                <div class="col-md-4">
+                                    <label for="currentPassword" class="text-neutral-900 text-lg mb-8 fw-medium">Current Password <span class="text-danger">*</span></label>
+                                    <input type="password" class="common-input" id="currentPassword" placeholder="Enter current password">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="newPassword" class="text-neutral-900 text-lg mb-8 fw-medium">New Password <span class="text-danger">*</span></label>
+                                    <input type="password" class="common-input" id="newPassword" placeholder="Enter new password">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="confirmNewPassword" class="text-neutral-900 text-lg mb-8 fw-medium">Confirm New Password <span class="text-danger">*</span></label>
+                                    <input type="password" class="common-input" id="confirmNewPassword" placeholder="Confirm new password">
+                                </div>
+                            </div>
+                           
+                                <div class="mt-48 d-flex justify-content-end">
+                                    <button type="submit" class="btn btn-main py-18 px-40 w-100 w-md-25">
+                                        Update Password
+                                    </button>
+                                </div>                        
+                        </form>
+                    </div>
+                </div>
+
+              
+            </div>
+        </div>
+   </div>
+</section>
+
+<!-- ============================ Contact Section End ================================== -->
+@await Component.InvokeAsync("Footer")
+@await Component.InvokeAsync("ShopingFlyCart")
+@await Component.InvokeAsync("Chat")

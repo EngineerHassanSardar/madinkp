@@ -1,0 +1,426 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Title -->
+    <title> MadeInkp</title>
+    <style>
+      
+        html, body {
+            height: 100%;
+            overflow-x: hidden; 
+            overflow-y: visible !important;
+            margin: 0;
+        }
+
+        #topCategoriesChart {
+            width: 60vw !important;
+           
+        }
+
+        #top-products{
+            width: 70vw !important;
+            height: 50vh !important;
+        }
+
+        .offcanvas-custom-width {
+            width: 1000px !important;
+        }
+
+      
+
+        }
+    </style>
+    <!-- Main css -->
+    <link rel="stylesheet" href="~/assets/home/css/main.css">
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="~/assets/vendor/images/logo/favicon.png">
+    @* dataTables *@
+    <link rel="stylesheet" href="~/assets/buyer/css/dataTables.css" />
+    @* typography css *@
+    <link href="~/assets/vendor/sass/utilities/typography.css" rel="stylesheet" />
+   @* button css *@
+     <link href="~/assets/vendor/sass/components/button.css" rel="stylesheet" />
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="~/assets/vendor/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- select 2 -->
+    <link rel="stylesheet" href="~/assets/vendor/css/select2.min.css">
+    <!-- Slick -->
+    <link rel="stylesheet" href="~/assets/vendor/css/slick.css">
+    <!-- Wow -->
+    <link rel="stylesheet" href="~/assets/vendor/css/jquery-ui.css">
+    <!-- Main css -->
+    <link rel="stylesheet" href="~/assets/vendor/css/main.css">
+    <style>
+        /* #chatBox,
+        #chat-button {
+            position: fixed !important;
+            bottom: 20px !important;
+            right: 20px !important;
+            z-index: 99999 !important;
+        } */
+
+        #chatBox {
+            position: fixed !important;
+            bottom: 80px;
+            right: 20px;
+            z-index: 9999 !important;
+        }
+        .chat-box {
+            position: fixed !important;
+            display: none;
+            bottom: 90px !important;
+            right: 20px !important;
+            width: 26%;
+            background-color: white;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            flex-direction: column;
+            z-index: 999999 !important;
+        }
+
+    </style>
+    <link rel="stylesheet" href="~/assets/home/css/image-align.css" asp-append-version="true">
+</head>
+<body>
+    @RenderBody()
+   <!-- cart  -->
+    @* <a class="btn rounded-0 bg-main-600 position-fixed top-50 translate-middle-y start-0 z-index-1 d-flex align-items-center gap-4 item-hover"
+       data-bs-toggle="offcanvas"
+       href="#offcanvasExample"
+       role="button"
+       aria-controls="offcanvasExample">
+        <span class="text-2xl text-gray-700 d-flex position-relative me-3">
+            <i class="ph text-white ph-shopping-cart-simple"></i>
+            <span class="w-16 h-16 d-flex justify-content-center align-items-center rounded-circle bg-main-600 text-white text-xs position-absolute top-n6 end-n4">
+                2
+            </span>
+        </span>
+        <span class="text-md text-white d-none d-lg-flex">Cart</span>
+    </a>
+
+    <div class="offcanvas offcanvas-custom-width offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="offcanvasExampleLabel">Cart</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="col-xl-12 col-lg-12">
+                <div class="product-details__content mb-20 card p-16 shadow-sm">
+                    <!-- Product Title and Vendor Info -->
+                    <div class="d-flex align-items-center justify-content-between mb-12">
+                        <div class="d-flex align-items-center gap-12">
+                            <img src="./~/assets/vendor/images/products/best-sell2.png" alt="Vendor Logo" class="rounded-circle" style="width: 40px; height: 40px;">
+                            <span class="text-gray-900 fw-medium">Vendor: <strong>SnackWorld</strong></span>
+                        </div>
+                        <button type="button" class="remove-tr-btn flex-align gap-12 hover-text-danger-600"><i class="ph ph-x-circle text-2xl d-flex"></i>Remove</button>
+                    </div>
+
+                    <!-- Product Name -->
+                    <h5 class="mb-8 text-lg font-semibold">Lay's Potato Chips Onion Flavored</h5>
+
+                    <!-- Product Details with Order Info -->
+                    <div class="mb-24">
+                        <div class="row">
+                            <div class="col mb-6">
+                                <span class="text-gray-900"><strong>Vendor Number:</strong></span>
+                                <p class="text-gray-700">3</p>
+                            </div>
+                            <div class="col mb-6">
+                                <span class="text-gray-900"><strong>Number of items:</strong></span>
+                                <p class="text-gray-700">PKR5.00</p>
+                            </div>
+                            <div class="col mb-6">
+                                <span class="text-gray-900"><strong>Sub total:</strong></span>
+                                <p class="text-gray-700">2-3 days</p>
+                            </div>
+                            <div class="col mb-6">
+                                <span class="text-gray-900"><strong>Vat:</strong></span>
+                                <p class="text-gray-700">2</p>
+                            </div>
+                            <div class="col mb-6">
+                                <span class="text-gray-900"><strong>Total:</strong></span>
+                                <p class="text-gray-700">20</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Separator -->
+                    <span class=" pt-24 text-gray-700 border-top border-gray-100 d-block"></span>
+
+                    <!-- Show More Button at Bottom -->
+                    <div class="text-end">
+                        <button class="btn btn-outline-main rounded-pill" data-bs-toggle="collapse" data-bs-target="#moreInfo" aria-expanded="false" aria-controls="moreInfo">
+                            View Full Product Details
+                        </button>
+                    </div>
+                    <div class="collapse mt-12" id="moreInfo">
+                        <!-- Product Information -->
+                        <div class="d-flex flex-column gap-4">
+                            <div class="d-flex gap-12">
+                                <img src="./~/assets/vendor/images/products/best-sell2.png" alt="Product Image" style="width: 100px; height: 100px;">
+                                <div>
+                                    <h5 class="mb-2 text-lg font-semibold">Lay's Potato Chips Onion Flavored</h5>
+                                    <p class="text-gray-700"><strong>In Stock:</strong> Yes</p>
+                                    <p class="text-gray-700"><strong>Minimum Order:</strong> 1 pack</p>
+                                    <p class="text-gray-700"><strong>Price per Unit:</strong> PKR5.00</p>
+                                    <p class="text-gray-700"><strong>Sub Total:</strong> PKR20.00</p>
+                                    <p class="text-gray-700"><strong>VAT:</strong> PKR2.00</p>
+                                    <p class="text-gray-700"><strong>Total:</strong> PKR22.00</p>
+                                </div>
+                            </div>
+
+                            <!-- Quantity and Order Controls -->
+                            <div class="d-flex align-items-center justify-content-between mb-24">
+                                <div class="flex-align gap-6">
+                                    <h4 class="mb-0 text-xl font-semibold">PKR25.00</h4>
+                                    <span class="text-md text-gray-500"><s>PKR38.00</s></span>
+                                </div>
+                                <div class="d-flex align-items-center gap-16">
+                                    <div class="border border-gray-100 rounded-pill py-8 px-14 flex-align">
+                                        <button type="button" class="quantity__minus p-4 text-gray-700 hover-text-main-600 flex-center"><i class="ph ph-minus"></i></button>
+                                        <input type="number" class="quantity__input border-0 text-center w-24" value="1" min="1">
+                                        <button type="button" class="quantity__plus p-4 text-gray-700 hover-text-main-600 flex-center"><i class="ph ph-plus"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comment Section -->
+                            <div class="d-flex flex-column gap-4">
+                                <label for="desc" class="text-gray-700">Add a Comment:</label>
+                                <textarea class="common-input rounded-8" id="desc" spellcheck="false"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Buttons at the bottom -->
+                <div class="d-flex justify-content-end gap-4 align-items-center mt-4">
+                    <!-- Continue Shopping Button -->
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="offcanvas" style="background-color:white">
+                        <a href="/Home/Cart" class="cart-text" style="color:black"> <i class="ph text-white ph-shopping-cart-simple"></i>  Continue Shopping </a>
+                    </button>
+
+                    <!-- Checkout Button -->
+                    <a href="/Home/Cart"
+                       class="btn bg-main-600">
+                        Cart
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div> *@
+
+
+    <!-- ==================== Footer Two End Here ==================== -->
+    <!-- modal  -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header d-grid">
+                    <h6 class="modal-title" id="exampleModalLabel">Purchase Recovery</h6>
+                    <small>List of purchase products</small>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="card  p-10">
+                        <table id="purchase-recory" class="table table-striped align-middle">
+                            <thead class="table-info">
+                                <tr>
+                                    <th scope="col">Product Name</th>
+                                    <th scope="col">Qty</th>
+                                    <th scope="col">Unit Price</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="d-flex align-items-center">
+                                        <img src="~/assets/vendor/images/products/product-img15.png" alt="Product Image" class="rounded me-3">
+                                        <div>
+                                            <p class="fw-bold">Product Name</p>
+                                            <p class="mb-0 text-muted" style="font-size: 0.9em;">Small product details here</p>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-group">
+                                            <button class="btn btn-info btn-sm" onclick="decrementQty(this)">−</button>
+                                            <input type="text" class="form-control form-control-sm text-center" value="1" readonly>
+                                            <button class="btn btn-info btn-sm" onclick="incrementQty(this)">+</button>
+                                        </div>
+                                    </td>
+                                    <td>PKR10.00</td>
+                                    <td>
+                                        <button class="btn btn-danger btn-sm">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="d-flex align-items-center">
+                                        <img src="~/assets/vendor/images/products/product-img13.png" alt="Product Image" class="rounded me-3">
+                                        <div>
+                                            <strong>Another Product</strong>
+                                            <p class="mb-0 text-muted" style="font-size: 0.9em;">More details about this product</p>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-group">
+                                            <button class="btn btn-info btn-sm" onclick="decrementQty(this)">−</button>
+                                            <input type="text" class="form-control form-control-sm text-center" value="2" readonly>
+                                            <button class="btn btn-info btn-sm" onclick="incrementQty(this)">+</button>
+                                        </div>
+                                    </td>
+                                    <td>PKR20.00</td>
+                                    <td>
+                                        <button class="btn btn-danger btn-sm">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <div>
+                        <p class="mb-1"><strong class="text-dark">Unit Price:</strong> PKR10.00</p>
+                        <p class="mb-0"><strong class="text-dark">Subtotal:</strong> PKR20.00</p>
+                    </div>
+                    <button type="button" class="btn btn-main">Add to Cart</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- Modal -->
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <!-- Modal Header -->
+                <div class="modal-header">
+                    <img src="~/assets/vendor/images/products/product-img5.png" alt="Logo" class="me-3">
+                    <div>
+                        <h6 class="modal-title" id="exampleModalLabel">Good Delivery Confirmation</h6>
+                        <p class="mb-1 text-dark">Order ID: 12345</p>
+                        <p class="mb-1 text-dark">Date: 2024-11-13</p>
+                        <p class="mb-0 text-dark">Products: 5 | Total: PKR100.00</p>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="modal-body">
+                    <p class="text-muted">Please check the products carefully and update quantities or statuses as necessary.</p>
+
+                    <!-- Product Table -->
+                    <div class="table-responsive">
+                        <table id="delivery-confirm" class="table table-striped align-middle">
+                            <thead class="table-info">
+                                <tr>
+                                    <th scope="col">Product Name</th>
+                                    <th scope="col">Qty</th>
+                                    <th scope="col"></th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Example Row 1: Full Quantity -->
+                                <tr>
+                                    <td class="d-flex align-items-center">
+                                        <img src="~/assets/vendor/images/products/product-img14.png" alt="Product Image" class="rounded me-3">
+                                        <div>
+                                            <p class="fw-bold">Product Name</p>
+                                            <p class="mb-0 text-muted" style="font-size: 0.9em;">Product details here</p>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        32
+                                    </td>
+                                    <td>
+                                        32
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-secondary btn-sm">Confirmed</button>
+                                        <button class="btn btn-warning btn-sm">Edit</button>
+                                    </td>
+                                </tr>
+
+                                <!-- Example Row 2: Partial Quantity with Status Buttons -->
+                                <tr>
+                                    <td class="d-flex align-items-center">
+                                        <img src="~/assets/vendor/images/products/product-img1.png" alt="Product Image" class="rounded me-3">
+                                        <div>
+                                            <strong>Another Product</strong>
+                                            <p class="mb-0 text-muted" style="font-size: 0.9em;">More details about this product</p>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        32
+                                    </td>
+                                    <td>
+                                        <div class="input-group">
+                                            <button class="btn btn-success btn-sm" onclick="decrementQty(this)">−</button>
+                                            <input type="text" class="form-control form-control-sm text-center" value="3" readonly>
+                                            <button class="btn btn-success btn-sm" onclick="incrementQty(this)">+</button>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-danger btn-sm">Damaged</button>
+                                        <button class="btn btn-main btn-sm">Success</button>
+                                        <button class="btn btn-dark mt-3 btn-sm">Doesn't Exist</button>
+                                    </td>
+                                </tr>
+
+                                <!-- Add more rows as needed -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="modal-footer d-flex justify-content-between">
+                    <div class="mt-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="" id="allProductsAvailable">
+                            <label class="form-check-label text-dark" for="allProductsAvailable">
+                                Finish - All products are available to order
+                            </label>
+                        </div>
+                    </div>
+                    <div>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-main">Confirm Delivery</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Jquery js -->
+    <script src="~/assets/vendor/js/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap Bundle Js -->
+    <script src="~/assets/vendor/js/boostrap.bundle.min.js"></script>
+    <!-- Bootstrap Bundle Js -->
+    <script src="~/assets/vendor/js/phosphor-icon.js"></script>
+    <!-- Select 2 -->
+    <script src="~/assets/vendor/js/select2.min.js"></script>
+    <!-- Slick js -->
+    <script src="~/assets/vendor/js/slick.min.js"></script>
+    <!-- Slick js -->
+    <script src="~/assets/vendor/js/count-down.js"></script>
+    <!-- wow js -->
+    <script src="~/assets/vendor/js/jquery-ui.js"></script>
+    <script src="~/assets/vendor/js/cdn.dataTables.js"></script>
+
+    <!-- main js -->
+    <script src="~/assets/vendor/js/main.js"></script>
+
+   
+</body>
+</html>

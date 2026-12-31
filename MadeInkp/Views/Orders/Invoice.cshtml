@@ -1,0 +1,131 @@
+﻿<body>
+
+    <div class="invoice-box">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <img src="~/assets/home/images/logo/logo.jpeg" alt="MadeInKP Logo">
+            </div>
+            <div class="company-details">
+                <h2>MadeInKP</h2>
+                <p>Email: support@madeinkp.com</p>
+                <p>Phone: +92 300 1234567</p>
+                <p>Website: www.madeinkp.com</p>
+            </div>
+        </div>
+
+        <!-- Invoice Title -->
+        <div class="invoice-title">
+            <h1>Invoice</h1>
+            <p><strong>Invoice No:</strong> INV-1023 | <strong>Date:</strong> <span id="invoice-date"></span></p>
+        </div>
+
+        <!-- Billing Information -->
+        <div class="info">
+            <div>
+                <h3>Bill To:</h3>
+                <p>
+                    Hasnain Ali <br>
+                    hasnain@example.com <br>
+                    +92 311 1234567 <br>
+                    Abbottabad, Pakistan
+                </p>
+            </div>
+            <div>
+                <h3>Sold By:</h3>
+                <p>
+                    MadeInKP <br>
+                    support@madeinkp.com <br>
+                    +92 300 1234567 <br>
+                    Islamabad, Pakistan
+                </p>
+            </div>
+        </div>
+        <!-- Payment Status -->
+        <div class="info">
+            <div>
+                <h3>Shipping Address:</h3>
+                <p>123 Main Street, Islamabad, Pakistan</p>
+            </div>
+            <div>
+                <h3>Payment Status:</h3>
+                <p>Paid (Credit Card)</p>
+            </div>
+        </div>
+
+        <!-- Products Table -->
+        <table>
+            <tr>
+                <th>#</th>
+                <th>Product</th>
+                <th>SKU</th>
+                <th>Qty</th>
+                <th>Unit Price</th>
+                <th>Discount</th>
+                <th>Total</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>Wireless Headphones</td>
+                <td>WH-101</td>
+                <td>1</td>
+                <td>PKR50.00</td>
+                <td>PKR5.00</td>
+                <td>PKR45.00</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Gaming Mouse</td>
+                <td>GM-205</td>
+                <td>1</td>
+                <td>PKR25.00</td>
+                <td>PKR0.00</td>
+                <td>PKR25.00</td>
+            </tr>
+        </table>
+
+        <!-- Totals -->
+        <table class="totals">
+            <tr>
+                <td>Subtotal:</td>
+                <td>PKR70.00</td>
+            </tr>
+            <tr>
+                <td>Shipping:</td>
+                <td>PKR5.00</td>
+            </tr>
+            <tr>
+                <td>Tax (10%):</td>
+                <td>PKR7.50</td>
+            </tr>
+            <tr>
+                <td>Grand Total:</td>
+                <td>PKR82.50</td>
+            </tr>
+        </table>
+
+
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Thank you for shopping with <strong>MadeInKP</strong>. We value your trust in our products.</p>
+        </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="buttons">
+        <button onclick="window.print()">Print Invoice</button>
+        <button onclick="alert('Download feature coming soon!')">Download PDF</button>
+        <button onclick="window.location.href='mailto:support@madeinkp.com'">Contact Support</button>
+    </div>
+
+    <script>
+        // Set current date
+        document.getElementById('invoice-date').textContent = new Date().toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+        });
+    </script>
+
+</body>

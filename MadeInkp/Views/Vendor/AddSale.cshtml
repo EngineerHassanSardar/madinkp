@@ -1,0 +1,160 @@
+﻿@await Component.InvokeAsync("Header")
+<!-- ========================= Breadcrumb Start =============================== -->
+<div class="breadcrumb py-26 bg-main-two-50">
+    <div class="container container-lg">
+        <div class="breadcrumb-wrapper flex-between flex-wrap gap-16">
+            <h6 class="mb-0">Vendor Dashboard</h6>
+            <ul class="flex-align gap-8 flex-wrap">
+                <li class="text-sm">
+                    <a href="/Home/Index"
+                       class="text-gray-900 flex-align gap-8 hover-text-main-600">
+                        <i class="ph ph-house"></i>
+                        Home
+                    </a>
+                </li>
+                <li class="flex-align">
+                    <i class="ph ph-caret-right"></i>
+                </li>
+                <li class="text-sm text-main-600">Account</li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- ========================= Breadcrumb End =============================== -->
+<!-- =============================== Account Section Start =========================== -->
+<section class="account py-80">
+    <div class=" container container-lg">
+        <div class="row gy-4">
+            <div class="col-xl-3 col-lg-4">
+                <div class="vendor-two-details-wrapper flex flex-wrap items-start gap-24">
+                    @await Component.InvokeAsync("VendorSideMenu")
+                </div>
+            </div>
+            <div class="bg-white col-xl-9 col-lg-9">
+                <div class="container py-5">
+
+                    <div class="row contact-box border border-gray-100 rounded-16 px-24 gy-4">
+
+                        <h6>Add a Sale</h6>
+                        <!-- Sale Name  -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="salename" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Sale Name <span class="text-danger text-xl line-height-1">*</span></label>
+                            <input type="text" class="common-input px-16" id="sku" placeholder="Enter Sale Name" required>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="Description" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Description <span class="text-danger text-xl line-height-1">*</span></label>
+                            <input type="text" class="common-input px-16" id="Description" placeholder="Enter Description" required>
+                        </div>
+
+                        <!-- Discount Type -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="DiscountType" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Discount Type <span class="text-danger text-xl line-height-1">*</span></label>
+                            <select class="common-input px-16" id="category" required>
+                                <option selected>Choose Discount Type</option>
+                                <option value="1">Type 1</option>
+                                <option value="2">Type 2</option>
+                            </select>
+                        </div>
+                        <!-- Discount Code -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="DiscountCode" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Discount Code <span class="text-danger text-xl line-height-1">*</span></label>
+                            <input type="text" class="common-input px-16" id="DiscountCode" placeholder="Enter Discount Code" required>
+                        </div>
+
+
+                        <!-- Discount Amount -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="DiscountAmount" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Discount Amount <span class="text-danger text-xl line-height-1">*</span></label>
+                            <input type="number" class="common-input px-16" id="DiscountAmount" placeholder="Enter Discount Amount" required>
+                        </div>
+
+                        <!-- Minimum Amount -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="Minimum Amount" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Minimum Amount <span class="text-danger text-xl line-height-1">*</span></label>
+                            <input type="number" class="common-input px-16" id="Minimum Amount" placeholder="Enter Minimum Amount" required>
+                        </div>
+
+                        <!-- Maximum Amount -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="Maximum Amount" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Maximum Amount <span class="text-danger text-xl line-height-1">*</span></label>
+                            <input type="number" class="common-input px-16" id="Maximum Amount" placeholder="Enter Maximum Amount" required>
+                        </div>
+                        <h6>Restrictions</h6>
+                        <!-- Mark as Started Date -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="startedDate" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Mark as Started Date</label>
+                            <input type="date" class="common-input px-16" id="startedDate">
+                        </div>
+
+                        <!-- Mark as Ended Date -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="endedDate" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Mark as Ended Date</label>
+                            <input type="date" class="common-input px-16" id="endedDate">
+                        </div>
+                        <!-- Category -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="category" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Category <span class="text-danger text-xl line-height-1">*</span></label>
+                            <select class="common-input px-16" id="category" required>
+                                <option selected>Choose Category</option>
+                                <option value="1">Category 1</option>
+                                <option value="2">Category 2</option>
+                            </select>
+                        </div>
+                        <!-- Manufacturer -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="manufacturer" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Manufacturer <span class="text-danger text-xl line-height-1">*</span></label>
+                            <input type="text" class="common-input px-16" id="manufacturer" placeholder="Enter Manufacturer Name" required>
+                        </div>
+
+                        <!-- Product Search with Sidebar -->
+                        <div class="row">
+                            <!-- Search Section -->
+                            <div class="col-sm-6 col-xs-6">
+                                <label for="productSearch" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">
+                                    Search Product <span class="text-danger text-xl line-height-1">*</span>
+                                </label>
+                                <input type="text"
+                                       class="common-input px-16"
+                                       id="productSearch"
+                                       placeholder="Type to search product...">
+                                <ul id="searchResults" class="list-group mt-2 d-none"></ul>
+                            </div>
+
+                            <!-- Selected Products Sidebar -->
+                            <div class="col-sm-6 col-xs-6">
+                                <label class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">
+                                    Selected Products
+                                </label>
+                                <div id="selectedProducts" class="border p-3 rounded bg-light" style="min-height: 150px;">
+                                    <p class="text-muted" id="emptyMsg">No products added.</p>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+
+
+                        <!-- Save Button -->
+                        <div class="col-sm-12 my-10">
+                            <button type="cancel" class="btn btn-secondary py-18 px-32 rounded-8">Cancel</button>
+                            <button type="submit" class="btn btn-success py-18 px-32 rounded-8">Save </button>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+</section>
+<!-- =============================== Account Section End =========================== -->
+@await Component.InvokeAsync("Footer")
+@await Component.InvokeAsync("ShopingFlyCart")

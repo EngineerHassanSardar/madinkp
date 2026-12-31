@@ -1,0 +1,1418 @@
+﻿@await Component.InvokeAsync("Header")
+ <!-- ========================= Breadcrumb Start =============================== -->
+<div class="breadcrumb py-26 bg-main-two-50">
+    <div class="container container-lg">
+        <div class="breadcrumb-wrapper flex-between flex-wrap gap-16">
+            <h6 class="mb-0">Cart</h6>
+            <ul class="flex-align gap-8 flex-wrap">
+                <li class="text-sm">
+                    <a href="/Home/Index" class="text-gray-900 flex-align gap-8 hover-text-main-600">
+                        <i class="ph ph-house"></i>
+                        Home
+                    </a>
+                </li>
+                <li class="flex-align">
+                    <i class="ph ph-caret-right"></i>
+                </li>
+                <li class="text-sm text-main-600"> Product Cart </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- ========================= Breadcrumb End =============================== -->
+<!-- ================================ Cart Section Start ================================ -->
+<section class="cart py-80">
+        <div class="container container-lg py-4">
+            <div class="row gy-4">
+
+                <!-- PRODUCT DETAILS COLUMN -->
+                <div class="col-xl-9 col-lg-8">
+                    <div class="product-details__content mb-20 card p-16 shadow-sm">
+
+                        <!-- Title + Remove (top) -->
+                        <div class="d-flex align-items-center justify-content-between mb-12">
+                            <div class="d-flex align-items-center gap-12">
+                                <img src="~/assets/home/images/new-porducts/new--/images (8).jpg" alt="Ajrak Shawl for Men" class="rounded-circle">
+                                <span class="text-gray-900 fw-medium">Vendor: <strong>SnackWorld</strong></span>
+                            </div>
+                        <button class="btn btn-sm btn-danger remove-btn" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                        </div>
+
+                        <!-- Product name -->
+                        @* <h5 class="mb-8 text-lg font-semibold">Ajrak Shawl for Men</h5> *@
+
+                        <!-- TOP two-column summary + arrow in same row -->
+                        <div class="top-summary-row">
+                        <div class="d-flex align-items-center">
+                            <!-- Summary box: occupies 90% width -->
+                            <div class="summary-box d-flex flex-grow-1 justify-content-between gap-md-5" style="flex-basis: 90%;">
+                                <!-- Left column -->
+                                <div class="summary-col pe-md-5 flex-fill">
+                                    <div class="kv"><span><strong>Vendor Number:</strong></span><span id="vendorNumberTop">VN-10345</span></div>
+                                    <div class="kv"><span><strong>Number of items:</strong></span><span id="numberOfItemsTop">0</span></div>
+                                </div>
+
+                                <!-- Right column -->
+                                <div class="summary-col ps-md-5 flex-fill">
+                                    <div class="kv"><span><strong>Sub total:</strong></span><span id="subTotalTop">PKR 2,500</span></div>
+                                    <div class="kv"><span><strong>Vat:</strong></span><span id="vatTop">PKR 2,500</span></div>
+                                    <div class="kv"><span><strong>Total:</strong></span><span id="totalTop">PKR 2,500</span></div>
+                                </div>
+                            </div>
+
+                            <!-- Arrow button: takes 10% width -->
+                            <button type="button" id="arrowToggle" class="arrow-btn ms-3 flex-shrink-0" aria-expanded="false" aria-controls="moreInfo">
+                                <i class="ph ph-caret-down arrow"></i>
+                            </button>
+                        </div>
+
+                       </div>
+                        @* separate *@
+                        <span class="mt-3 pt-3 mb-10 text-gray-700 border-top border-gray-100 d-block"></span>
+
+                        <!-- Collapsible Product List (controlled by arrow button) -->
+                        <div class="collapse" id="moreInfo">
+                            <div class="cart-items">
+
+                                <h3>5 Products in Your Cart</h3>
+
+                                <!-- PRODUCT 1 -->
+                                <div class="product-group">
+                                    <div class="item" data-price="23" data-vat="10">
+                                        <img src="~/assets/home/images/products/product-img10.png" alt="">
+                                        <div class="item-info">
+                                            <h4>Great product name goes here</h4>
+                                            <p>Color: Silver | Size: Large | VAT: 10% | PKR23 / item</p>
+                                        </div>
+
+                                        <div class="item-actions">
+                                            <div class="qty-box">
+                                                <button class="qty-minus" aria-label="decrease">−</button>
+                                                <input class="qty-input" type="number" min="1" value="1">
+                                                <button class="qty-plus" aria-label="increase">+</button>
+                                            </div>
+
+                                            <span class="item-total">PKR23.00</span>
+
+                                            <!-- delete opens modal -->
+                                            <button class="btn btn-sm btn-danger remove-btn" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Comment button on left under product -->
+                                    <div class="comment-wrapper">
+                                        <button class="btn btn-outline-main rounded-pill comment-btn" data-bs-toggle="collapse" data-bs-target="#comment1" aria-expanded="false">Comment</button>
+                                        <div class="collapse" id="comment1">
+                                            <textarea class="comment-text" placeholder="Add a comment..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- PRODUCT 2 -->
+                                <div class="product-group">
+                                    <div class="item" data-price="23" data-vat="10">
+                                        <img src="~/assets/home/images/new-porducts/new--/images (15).jpg" alt="Decorative White Sculpture">
+                                        <div class="item-info">
+                                            <h4>Great product name goes here</h4>
+                                            <p>Color: Silver | Size: Large | VAT: 10% | PKR23 / item</p>
+                                        </div>
+
+                                        <div class="item-actions">
+                                            <div class="qty-box">
+                                                <button class="qty-minus">−</button>
+                                                <input class="qty-input" type="number" min="1" value="2">
+                                                <button class="qty-plus">+</button>
+                                            </div>
+
+                                            <span class="item-total">PKR 4,500</span>
+
+                                            <button class="btn btn-sm btn-danger remove-btn" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="comment-wrapper">
+                                        <button class="btn btn-outline-main rounded-pill comment-btn" data-bs-toggle="collapse" data-bs-target="#comment2" aria-expanded="false">Comment</button>
+                                        <div class="collapse" id="comment2">
+                                            <textarea class="comment-text" placeholder="Add a comment..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- PRODUCT 3 -->
+                                <div class="product-group">
+                                    <div class="item" data-price="35" data-vat="8">
+                                        <img src="~/assets/home/images/new-porducts/new--/images (8).jpg" alt="Ajrak Shawl for Men">
+                                        <div class="item-info">
+                                            <h4>Innovative gadget title here</h4>
+                                            <p>Color: Black | Size: Medium | VAT: 8% | PKR35 / item</p>
+                                        </div>
+
+                                        <div class="item-actions">
+                                            <div class="qty-box">
+                                                <button class="qty-minus">−</button>
+                                                <input class="qty-input" type="number" min="1" value="1">
+                                                <button class="qty-plus">+</button>
+                                            </div>
+
+                                            <span class="item-total">PKR 2,500</span>
+
+                                            <button class="btn btn-sm btn-danger remove-btn" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="comment-wrapper">
+                                        <button class="btn btn-outline-main rounded-pill comment-btn" data-bs-toggle="collapse" data-bs-target="#comment3" aria-expanded="false">Comment</button>
+                                        <div class="collapse" id="comment3">
+                                            <textarea class="comment-text" placeholder="Add a comment..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- PRODUCT 4 -->
+                                <div class="product-group">
+                                    <div class="item" data-price="15" data-vat="5">
+                                        <img src="~/assets/home/images/new-porducts/download (13).jpg" alt="Charcoal Collar Coat">
+                                        <div class="item-info">
+                                            <h4>Stylish accessory name</h4>
+                                            <p>Color: Gold | Size: Small | VAT: 5% | PKR15 / item</p>
+                                        </div>
+
+                                        <div class="item-actions">
+                                            <div class="qty-box">
+                                                <button class="qty-minus">−</button>
+                                                <input class="qty-input" type="number" min="1" value="3">
+                                                <button class="qty-plus">+</button>
+                                            </div>
+
+                                            <span class="item-total">PKR 7,500</span>
+
+                                            <button class="btn btn-sm btn-danger remove-btn" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="comment-wrapper">
+                                        <button class="btn btn-outline-main rounded-pill comment-btn" data-bs-toggle="collapse" data-bs-target="#comment4" aria-expanded="false">Comment</button>
+                                        <div class="collapse" id="comment4">
+                                            <textarea class="comment-text" placeholder="Add a comment..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- PRODUCT 5 -->
+                                <div class="product-group">
+                                    <div class="item" data-price="297.99" data-vat="12">
+                                        <img src="~/assets/home/images/products/product-img6.png" alt="">
+                                        <div class="item-info">
+                                            <h4>Cutting-edge device title</h4>
+                                            <p>Color: Blue | Size: Extra Large | VAT: 12% | PKR297.99 / item</p>
+                                        </div>
+
+                                        <div class="item-actions">
+                                            <div class="qty-box">
+                                                <button class="qty-minus">−</button>
+                                                <input class="qty-input" type="number" min="1" value="1">
+                                                <button class="qty-plus">+</button>
+                                            </div>
+
+                                            <span class="item-total">PKR297.99</span>
+
+                                            <button class="btn btn-sm btn-danger remove-btn" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="comment-wrapper">
+                                        <button class="btn btn-outline-main rounded-pill comment-btn" data-bs-toggle="collapse" data-bs-target="#comment5" aria-expanded="false">Comment</button>
+                                        <div class="collapse" id="comment5">
+                                            <textarea class="comment-text" placeholder="Add a comment..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            <span class="d-block w-100 border-top border-2 border-dark my-2"></span>
+
+                            <style>
+                                
+                                .delivery-section-separator {
+                                    border: none;
+                                    border-top: 2px solid black;
+                                    margin: 25px 0 20px;
+                                }
+
+                               
+                                .delivery-section {
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 10px;
+                                    flex-wrap: wrap;
+                                    background: #fff;
+                                    padding: 10px 0;
+                                    position: relative;
+                                    z-index: 10;
+                                }
+
+                                    .delivery-section label {
+                                        font-weight: 600;
+                                        font-size: 15px;
+                                        color: #333;
+                                        white-space: nowrap;
+                                    }
+
+                              
+                                .delivery-location {
+                                    position: relative;
+                                }
+
+                                .location-icon {
+                                    position: absolute;
+                                    top: 50%;
+                                    left: 12px;
+                                    transform: translateY(-50%);
+                                    color: #007bff;
+                                    font-size: 1.2rem;
+                                    pointer-events: none;
+                                }
+
+                                .delivery-select {
+                                    width: 240px;
+                                    padding: 8px 12px 8px 38px;
+                                    border: 1px solid #ccc;
+                                    border-radius: 25px;
+                                    background: #fff;
+                                    font-size: 14px;
+                                    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+                                    cursor: pointer;
+                                    
+                                    -webkit-appearance: none;
+                                    -moz-appearance: none;
+                                    appearance: none;
+                                    background-image: none !important;
+                                    background-repeat: none !important;
+                                }
+
+                                    .delivery-select:hover,
+                                    .delivery-select:focus {
+                                        border-color: #007bff;
+                                        outline: none;
+                                    }
+
+                                .delivery-date-btn {
+                                    padding: 8px 16px;
+                                    font-size: 14px;
+                                    border-radius: 25px;
+                                    border: 1px solid #007bff;
+                                    background: #fff;
+                                    color: #007bff;
+                                    cursor: pointer;
+                                    transition: 0.2s ease;
+                                }
+
+                                    .delivery-date-btn:hover {
+                                        background: #007bff;
+                                        color: #fff;
+                                    }
+
+                                .delivery-popup-overlay {
+                                    position: fixed;
+                                    inset: 0;
+                                    background: rgba(0, 0, 0, 0.3);
+                                    backdrop-filter: blur(5px);
+                                    display: none;
+                                    justify-content: center;
+                                    align-items: center;
+                                    z-index: 9998;
+                                }
+
+                                .delivery-popup-box {
+                                    background: #fff;
+                                    border-radius: 10px;
+                                    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.2);
+                                    width: 90%;
+                                    max-width: 1000px;
+                                    min-height: 60px;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    position: relative;
+                                    padding: 5px;
+                                    flex-direction: column;
+                                }
+
+                                    .delivery-popup-box .close-popup {
+                                        position: absolute;
+                                        left: -15px;
+                                        top: 50%;
+                                        transform: translateY(-50%);
+                                        background: #fff;
+                                        border-radius: 50%;
+                                        width: 28px;
+                                        height: 28px;
+                                        border: none;
+                                        box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+                                        cursor: pointer;
+                                    }
+
+                                        .delivery-popup-box .close-popup:hover {
+                                            background: #f1f1f1;
+                                        }
+
+                                .popup-table {
+                                    width: 100%;
+                                    text-align: center;
+                                    font-size: 14px;
+                                }
+
+                                    .popup-table th {
+                                        font-weight: 600;
+                                        color: #333;
+                                        padding-bottom: 6px;
+                                    }
+
+                                    .popup-table td {
+                                        color: #555;
+                                        padding-top: 6px;
+                                    }
+
+                                .popup-divider {
+                                    border: none;
+                                    border-top: 1px solid #ddd;
+                                    margin: 4px 0;
+                                }
+                                @@media (max-width: 768px) {
+                                    .item-actions{
+                                        display:flex;
+                                        justify-content:space-between;
+                                        gap:100px !important;
+                                    }
+                                    .top-summary-row{
+                                    display: flex;
+                                    flex-direction: column;
+                                    align-items: flex-start;
+                                    position: relative; 
+                                    gap: 0.5rem;
+                                    padding: 0.5rem 0.75rem 2rem; 
+                                }
+
+                                .summary-box {
+                                    display: flex;
+                                    flex-direction: column;
+                                    width: 100%;
+                                    gap: 0.35rem;
+                                }
+
+                                .summary-col {
+                                    display: flex;
+                                    flex-direction: column;
+                                    gap: 0.25rem;
+                                    width: 100%;
+                                }
+
+                                .kv {
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: space-between;
+                                    white-space: nowrap;
+                                    font-size: 0.9rem;
+                                    color: #111827;
+                                }
+
+                                    .kv span {
+                                        font-size: 0.9rem;
+                                        color: #4b5563;
+                                    }
+
+                                .top-summary-row .arrow-btn {
+                                    position: absolute;
+                                    right: 0.75rem;
+                                    bottom: 0.5rem;
+                                    background: none;
+                                    border: none;
+                                    cursor: pointer;
+                                    font-size: 1.3rem;
+                                    color: #4b5563;
+                                    transition: transform 0.2s ease, color 0.2s ease;
+                                    padding: 0.25rem;
+                                }
+
+                                    .top-summary-row .arrow-btn:hover {
+                                        color: #111827;
+                                    }
+
+                                    .top-summary-row .arrow-btn[aria-expanded="true"] .arrow {
+                                        transform: rotate(180deg);
+                                    }
+
+                                }
+                            </style>
+
+                            
+                            <hr class="delivery-section-separator" />
+
+                            <div class="delivery-section">
+                                <label>Delivery Address</label>
+
+                                <div class="delivery-location">
+                                    <i class="bi bi-geo-alt-fill location-icon"></i>
+                                    <select id="deliverySelect" class="delivery-select">
+                                        <option selected disabled>Select delivery location</option>
+                                        <option>Mingora, Swat Valley, Khyber Pakhtunkhwa, Pakistan.</option>
+                                        <option>Peshawar Cantonment, Peshawar, Khyber Pakhtunkhwa, Pakistan.</option>
+                                        <option>Abbottabad District, Khyber Pakhtunkhwa, Pakistan.</option>
+                                    </select>
+                                </div>
+
+                                <button id="dateBtn" class="delivery-date-btn">Delivery Date</button>
+                            </div>
+
+                            <!-- ===== Popup ===== -->
+                            <div id="overlay" class="delivery-popup-overlay">
+                                <div class="delivery-popup-box">
+                                    <button id="closePopup" class="close-popup">
+                                        <i class="bi bi-x"></i>
+                                    </button>
+
+                                    <table class="popup-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Start & End Time</th>
+                                                <th>Day</th>
+                                                <th>S.No</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td colspan="3"><hr class="popup-divider" /></td></tr>
+                                            <tr>
+                                                <td>15:00 - 08:00</td>
+                                                <td>Sunday</td>
+                                                <td>1</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <script>
+                                document.addEventListener("DOMContentLoaded", () => {
+                                    const dateBtn = document.getElementById("dateBtn");
+                                    const overlay = document.getElementById("overlay");
+                                    const closePopup = document.getElementById("closePopup");
+
+                                    dateBtn.addEventListener("click", () => {
+                                        overlay.style.display = "flex";
+                                    });
+
+                                    closePopup.addEventListener("click", () => {
+                                        overlay.style.display = "none";
+                                    });
+
+                                    overlay.addEventListener("click", (e) => {
+                                        if (e.target === overlay) overlay.style.display = "none";
+                                    });
+                                });
+                            </script>
+
+
+                            </div> <!-- end cart-items -->
+                        </div> <!-- end collapse -->
+
+                    </div>
+                </div>
+
+                <!-- ORDER SUMMARY COLUMN (keep styling same) -->
+                <div class="col-xl-3 col-lg-4">
+                <div class="summary">
+                    <h3>Order Summary</h3>
+                    <div class="row"><span>Items:</span> <span id="itemsTotal">PKR0.00</span></div>
+                    <div class="row"><span>Delivery cost:</span> <span id="delivery">PKR25.00</span></div>
+                    <div class="row"><span>Tax:</span> <span id="tax">PKR14.00</span></div>
+                    <div class="row"><span>Discount:</span> <span id="discount">-PKR0.00</span></div>
+                    <div class="row total"><span>Total:</span> <span id="grandTotal">PKR0.00</span></div>
+                    <br />
+                    <div class="code-area">
+                        <input type="text" id="promo" placeholder="Promo code" />
+                        <button id="#" class="code-btn">Add</button>
+                    </div>
+                    <br /><br />
+                    <a href="/Home/CheckOut">Checkout →</a>
+                    <br />
+                    <a href="/Home/Shop" class="shoppingbtn">Continue Shopping</a>
+                    <p style="font-size: 13px; color: #666; margin-top: 10px;">Delivered by Morning, Friday, May 20</p>
+                </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Delete confirmation modal -->
+        <div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-sm modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header bg-danger text-white">
+                        <h6 class="modal-title text-white" id="confirmDeleteModalLabel">Confirm Delete</h6>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">Are you sure you want to delete this?</div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" id="confirmDeleteBtn" class="btn btn-danger btn-sm">Yes, Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <style>
+        .summary-box {
+            flex-wrap: nowrap;
+        }
+
+        .summary-col {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .kv {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .arrow-btn {
+            flex-basis: 10%;
+            text-align: right;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        .summary-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            width: 100%;
+            gap: 32px;
+            flex-wrap: nowrap;
+        }
+
+        .summary-col {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1 1 0;
+            min-width: 220px;
+        }
+
+            .summary-col .kv {
+                display: flex;
+                justify-content: flex-start; /* ✅ Align items to the left */
+                gap: 6px; /* ✅ Small gap between key and value */
+                white-space: nowrap;
+                font-size: 14px;
+                color: #333;
+            }
+
+                /* Optionally: bold keys */
+                .summary-col .kv span:first-child {
+                    font-weight: 600;
+                }
+
+        /* Arrow toggle button - placed inline with the two columns */
+        .arrow {
+           
+            border-radius: 50px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .2s;
+            cursor: pointer;
+            height: 40px;
+            min-width: 40px;
+            box-shadow: none;
+            margin-top:50px;
+        }
+        .arrow:hover{
+            border: 1px solid #ddd;
+            background: lightgray;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .2s;
+            cursor: pointer;
+            height: 40px;
+            min-width: 40px;
+            box-shadow: none;
+        }
+
+            .arrow-btn .arrow {
+                transition: transform .35s ease;
+                font-size: 18px;
+            }
+
+            .arrow-btn.active .arrow {
+                transform: rotate(180deg);
+            }
+
+        /* ---------- Cart items area (centered in details column) ---------- */
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            padding: 20px 0;
+        }
+
+            .cart-items h3 {
+                font-size: 18px;
+                margin-bottom: 12px;
+            }
+
+        .product-group {
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 6px;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #fafafa;
+            padding: 12px;
+            border-radius: 10px;
+            justify-content: space-between;
+        }
+
+            .item img {
+                width: 60px;
+                height: 60px;
+                object-fit: cover;
+                border-radius: 8px;
+            }
+
+        .item-info {
+            flex: 1;
+            margin-left: 8px;
+        }
+
+            .item-info h4 {
+                margin: 0 0 4px;
+                font-size: 16px;
+                color: #333;
+            }
+
+            .item-info p {
+                margin: 0;
+                font-size: 13px;
+                color: #666;
+            }
+
+        .item-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        /* qty counter (plus/minus + input) */
+        .qty-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 28px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+            .qty-box button {
+                border: 0;
+                background: #f0f0f0;
+                width: 36px;
+                height: 36px;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .qty-box input[type="number"] {
+                width: 56px;
+                height: 36px;
+                border: 0;
+                text-align: center;
+                font-size: 14px;
+                outline: none;
+                -moz-appearance: textfield;
+            }
+
+        .item-total {
+            min-width: 90px;
+            text-align: right;
+            font-weight: 600;
+        }
+        
+        
+        /* Comment button & area (left side under product) */
+        .comment-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .comment-btn {
+            font-size: 13px;
+            padding: 6px 12px;
+        }
+
+        .comment-text {
+            width: 150px;
+            height: 60px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            padding: 8px;
+            font-size: 13px;
+            resize: none;
+        }
+
+        /* Delete modal button small style */
+        .btn-sm {
+            font-size: .78rem;
+        }
+
+        .summary {
+            flex: 1;
+            padding: 25px;
+            background: #fafafa;
+            border-left: 1px solid #eee;
+        }
+
+            .summary h3 {
+                font-size: 18px;
+                margin-bottom: 15px;
+                left: -20px !important;
+            }
+
+
+
+            .summary .shoppingbtn {
+                width: 100%;
+                background: white !important;
+                color: black !important;
+                border: 1px solid black !important;
+                padding: 12px;
+                font-size: 16px;
+                cursor: pointer;
+                transition: 0.3s;
+            }
+
+                .summary .shoppingbtn:hover {
+                    background: lightgray !important;
+                }
+
+            .summary a {
+                width: 100%;
+                background: #0a58ca;
+                color: #fff;
+                border: none;
+                border-radius: 40px !important;
+                padding: 12px;
+                font-size: 16px;
+                cursor: pointer;
+                transition: 0.3s;
+            }
+
+                .summary a:hover {
+                    background: #0a58ca;
+                }
+
+            .summary button:hover {
+                background: hsla(148, 62%, 39%, 1);
+            }
+
+            .summary .row {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 8px;
+                color: #444;
+            }
+
+            .summary .total {
+                font-weight: bold;
+                font-size: 18px;
+                margin-top: 10px;
+            }
+
+            .summary a {
+                display: block;
+                text-align: center;
+            }
+
+        .code-area {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 400px; /* ✅ limit width */
+            height: 50px;
+            border-radius: 30px;
+            background: white;
+            padding: 10px;
+            gap: 10px;
+            margin: 0 auto; /* ✅ center it */
+            flex-wrap: nowrap;
+        }
+
+            .code-area input {
+                flex: 1;
+                min-width: 0;
+                height: 36px;
+                border: none !important;
+                background: white !important;
+                border-radius: 30px !important;
+                padding-left: 12px !important;
+                font-size: 13px;
+                color: #333;
+                outline: none !important;
+            }
+
+            .code-area .code-btn {
+                flex-shrink: 0;
+                width: 60px; /* ✅ slightly smaller */
+                height: 36px;
+                border-radius: 30px;
+                background: hsl(148, 62%, 39%);
+                color: #fff;
+                border: none;
+                font-weight: 600;
+                cursor: pointer;
+                transition: 0.3s ease;
+                font-size: 13px;
+                white-space: nowrap;
+                text-align: center;
+            }
+
+                .code-area .code-btn:hover {
+                    background: hsla(148, 62%, 39%, 0.9);
+                }
+
+        /* === Responsive for ≤ 1024px (and smaller) === */
+        @@media (max-width: 1024px) {
+            .offcanvas-custom-width{
+            width: 100%;
+            max-width: 100%;
+            padding: 0 12px;
+            box-sizing: border-box;
+        }
+        .summary-col{
+            width:100px;
+        }
+        .item {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap; /* allow children wrap instead of overflow */
+            align-items: flex-start;
+            justify-content: space-between;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            background: #fafafa;
+            border-radius: 10px;
+            position: relative;
+        }
+
+            .item img {
+                width: 70px;
+                height: 70px;
+                object-fit: cover;
+                flex-shrink: 0;
+                margin-bottom: 8px;
+            }
+
+        .item-info {
+            flex: 1 1 auto;
+            min-width: 0; /* allows shrinking */
+            overflow: hidden;
+            margin-right: 12px;
+        }
+
+            .item-info h4,
+            .item-info p {
+                margin: 0;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                line-height: 1.2;
+            }
+
+        .item-actions {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+            margin-top: 8px;
+            width: 100%;
+            box-sizing: border-box;
+            justify-content: flex-start;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+        }
+
+        .qty-box {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+            .qty-box button {
+                width: 32px;
+                height: 32px;
+            }
+
+            .qty-box input[type="number"] {
+                width: 48px;
+                height: 32px;
+                text-align: center;
+                font-size: 14px;
+            }
+
+        .item-total {
+            white-space: nowrap;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        /* Move arrow-container to right side for <= 858px */
+        @@media (max-width: 858px) {
+            .arrow-container
+
+        {
+            position: absolute;
+            right: 12px;
+            /* you may adjust bottom: or top: as needed */
+        }
+
+        }
+            /* Mobile: stack all fields in a single column */
+         @@media (max-width: 768px) {
+                .summary-box {
+                    flex-direction: column;
+                    gap: 12px;
+                }
+
+                .summary-col {
+                    width: 100%;
+                    min-width: 0;
+                }
+
+                    .summary-col .kv {
+                        justify-content: space-between; /* keep spacing clean */
+                    }
+
+                .arrow-btn {
+                    display: inline-block !important;
+                    transform: translateY(20px); /* ✅ moves it down visually */
+                    margin-top: 0 !important; /* remove margin so height doesn’t increase */
+                    width:40px !important;
+                    border-radius:50% !important;
+                    text-align:right;
+                }
+            }
+            /* Compact “top five field area” for narrow widths */
+        @@media (max-width: 510px) {
+            .info-row, .info-row *
+
+        {
+            padding: 2px !important;
+            margin: 0 !important;
+            font-size: 11px !important;
+            line-height: 1.2 !important;
+            gap: 4px !important;
+        }
+
+        .info-row .col {
+            flex: 1 1 auto !important;
+            min-width: 0 !important;
+            white-space: nowrap !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+        }
+        .item{
+            background:none;
+        }
+
+        }
+
+        /* Prevent item detail overflow under 500px */
+        @@media (max-width: 500px) {
+            .item, .item *
+
+        {
+            box-sizing: border-box !important;
+            max-width: 100% !important;
+            background-color:white !important;
+        }
+
+        .item-actions {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            justify-content: space-between !important;
+            width: 100% !important;
+            padding-right: 8px !important;
+            margin: 0 !important;
+            gap: 6px !important;
+        }
+
+        .qty-box, .item-total {
+            font-size: 12px !important;
+        }
+
+            .qty-box input {
+                width: 30px !important;
+                height: 26px !important;
+            }
+
+            .qty-box button {
+                width: 28px !important;
+                height: 28px !important;
+            }
+
+        .item-info, .item img {
+            max-width: 100% !important;
+            flex-shrink: 1 !important;
+        }
+
+        .remove-btn {
+            top: 4px !important;
+            right: 4px !important;
+        }
+
+        .item-info p {
+            font-size: 11px !important;
+        }
+
+        }
+        }
+    </style>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          // ---------- Safe DOM refs ----------
+          const arrowToggle = document.getElementById("arrowToggle");
+          const moreInfo = document.getElementById("moreInfo");
+
+          const numberOfItemsTop = document.getElementById("numberOfItemsTop");
+          const subTotalTop = document.getElementById("subTotalTop");
+          const vatTop = document.getElementById("vatTop");
+          const totalTop = document.getElementById("totalTop");
+
+          const itemsTotalEl = document.getElementById("itemsTotal");
+          const grandTotalEl = document.getElementById("grandTotal");
+          const deliveryEl = document.getElementById("delivery");
+          const taxEl = document.getElementById("tax");
+          const discountEl = document.getElementById("discount");
+
+          const promoInput = document.getElementById("promo");
+          const confirmDeleteBtn = document.getElementById("confirmDeleteBtn");
+          const confirmDeleteModal = document.getElementById("confirmDeleteModal");
+
+          // fallback code button (your HTML uses .code-btn)
+          const codeBtn = document.querySelector(".code-btn") || document.getElementById("applyPromo");
+
+          let discountValue = 0;
+          let productPendingDelete = null;
+
+          // ---------- collapse: keep collapsed by default ----------
+          let collapseInstance = null;
+          if (moreInfo) {
+            // create instance without auto-toggle
+            collapseInstance = bootstrap.Collapse.getOrCreateInstance(moreInfo, { toggle: false });
+            // ensure collapsed if markup had 'show' by mistake
+            if (moreInfo.classList.contains("show")) collapseInstance.hide();
+          }
+          if (arrowToggle && moreInfo) {
+            arrowToggle.addEventListener("click", () => {
+              arrowToggle.classList.toggle("active");
+              if (moreInfo.classList.contains("show")) collapseInstance.hide();
+              else collapseInstance.show();
+            });
+            moreInfo.addEventListener("shown.bs.collapse", () => arrowToggle.classList.add("active"));
+            moreInfo.addEventListener("hidden.bs.collapse", () => arrowToggle.classList.remove("active"));
+          }
+
+          // ---------- helpers ----------
+          function parseNumber(v) {
+            return Number(String(v || "").replace(/[^0-9.-]+/g, "")) || 0;
+          }
+
+          // support either <input class="qty-input"> or <select class="qty">
+          function findQtyElement(itemEl) {
+            return itemEl.querySelector(".qty-input") || itemEl.querySelector(".qty");
+          }
+
+          function readQty(itemEl) {
+            const qtyEl = findQtyElement(itemEl);
+            if (!qtyEl) return 0;
+            const val = qtyEl.value;
+            return Math.max(1, parseInt(val || 0) || 1);
+          }
+
+          function updateItemTotal(itemEl) {
+            const price = parseFloat(itemEl.dataset.price) || 0;
+            const vatPercent = parseFloat(itemEl.dataset.vat) || 0;
+            const qty = readQty(itemEl);
+            const beforeVat = price * qty;
+            const vatAmount = beforeVat * (vatPercent / 100);
+            const total = beforeVat + vatAmount;
+
+            const totalSpan = itemEl.querySelector(".item-total");
+            if (totalSpan) totalSpan.textContent = `PKR${total.toFixed(2)}`;
+            return { beforeVat, vatAmount, qty };
+          }
+
+          function updateAllTotals() {
+            const items = document.querySelectorAll(".item");
+            let subtotal = 0;
+            let totalVAT = 0;
+            let totalItems = 0;
+
+            items.forEach(item => {
+              const { beforeVat, vatAmount, qty } = updateItemTotal(item);
+              subtotal += beforeVat;
+              totalVAT += vatAmount;
+              totalItems += qty;
+            });
+
+            const delivery = parseNumber(deliveryEl ? deliveryEl.textContent : 0);
+            const tax = parseNumber(taxEl ? taxEl.textContent : 0);
+            const discount = discountValue || 0;
+            const grand = subtotal + totalVAT + delivery + tax - discount;
+
+            if (numberOfItemsTop) numberOfItemsTop.textContent = totalItems;
+            if (subTotalTop) subTotalTop.textContent = `PKR${subtotal.toFixed(2)}`;
+            if (vatTop) vatTop.textContent = `PKR${totalVAT.toFixed(2)}`;
+            if (totalTop) totalTop.textContent = `PKR${grand.toFixed(2)}`;
+
+            if (itemsTotalEl) itemsTotalEl.textContent = `PKR${subtotal.toFixed(2)}`;
+            if (grandTotalEl) grandTotalEl.textContent = `PKR${grand.toFixed(2)}`;
+          }
+
+          // ---------- wire quantity controls (handles both inputs and selects) ----------
+          function wireQtyControls() {
+            document.querySelectorAll(".product-group").forEach(group => {
+              const itemEl = group.querySelector(".item");
+              if (!itemEl) return;
+
+              const minus = itemEl.querySelector(".qty-minus");
+              const plus = itemEl.querySelector(".qty-plus");
+              const qtyEl = findQtyElement(itemEl);
+
+              // attach minus/plus if they exist
+              if (minus) {
+                minus.onclick = (ev) => {
+                  ev.preventDefault();
+                  if (!qtyEl) return;
+                  if (qtyEl.tagName.toLowerCase() === "select") {
+                    // if select, reduce value to previous option if exists
+                    const current = parseInt(qtyEl.value) || 1;
+                    const prev = Math.max(1, current - 1);
+                    qtyEl.value = prev;
+                    qtyEl.dispatchEvent(new Event("change", { bubbles: true }));
+                  } else {
+                    const cur = Number(qtyEl.value) || 1;
+                    if (cur > 1) qtyEl.value = cur - 1;
+                    qtyEl.dispatchEvent(new Event("change", { bubbles: true }));
+                  }
+                };
+              }
+
+              if (plus) {
+                plus.onclick = (ev) => {
+                  ev.preventDefault();
+                  if (!qtyEl) return;
+                  if (qtyEl.tagName.toLowerCase() === "select") {
+                    const current = parseInt(qtyEl.value) || 1;
+                    const next = current + 1;
+                    // try to set if option exists; otherwise append? (we'll set the value)
+                    const optionExists = !!qtyEl.querySelector(`option[value="${next}"]`);
+                    if (optionExists) qtyEl.value = next;
+                    else {
+                      // if no option, but it's a select, set to last option (safeguard)
+                      const last = qtyEl.options[qtyEl.options.length - 1].value;
+                      qtyEl.value = last;
+                    }
+                    qtyEl.dispatchEvent(new Event("change", { bubbles: true }));
+                  } else {
+                    const cur = Number(qtyEl.value) || 1;
+                    qtyEl.value = cur + 1;
+                    qtyEl.dispatchEvent(new Event("change", { bubbles: true }));
+                  }
+                };
+              }
+
+              // onchange handler for input/select
+              if (qtyEl) {
+                qtyEl.onchange = () => {
+                  // normalize
+                  if (qtyEl.tagName.toLowerCase() === "input") {
+                    if (qtyEl.value === "" || Number(qtyEl.value) < 1 || isNaN(Number(qtyEl.value))) qtyEl.value = 1;
+                  } else { // select - ensure at least 1
+                    if (!qtyEl.value) qtyEl.value = qtyEl.options[0] ? qtyEl.options[0].value : 1;
+                  }
+                  updateAllTotals();
+                };
+              }
+            });
+          }
+
+          // ---------- delete buttons (remember product group on open) ----------
+          function wireDeleteButtons() {
+            document.querySelectorAll(".remove-btn").forEach(btn => {
+              btn.addEventListener("click", (e) => {
+                // store the product-group to be removed on confirmation
+                productPendingDelete = btn.closest(".product-group");
+              });
+            });
+          }
+
+          if (confirmDeleteBtn) {
+            confirmDeleteBtn.addEventListener("click", () => {
+              if (productPendingDelete) {
+                productPendingDelete.remove();
+                productPendingDelete = null;
+                updateAllTotals();
+              }
+              // hide modal safely
+              if (confirmDeleteModal) {
+                const modal = bootstrap.Modal.getOrCreateInstance(confirmDeleteModal);
+                modal.hide();
+              }
+            });
+          }
+
+          // ---------- promo code ----------
+          if (codeBtn) {
+            codeBtn.addEventListener("click", () => {
+              const code = (promoInput && promoInput.value || "").trim().toLowerCase();
+              if (code === "save60") {
+                discountValue = 60;
+                if (discountEl) discountEl.textContent = "-PKR60.00";
+              } else {
+                discountValue = 0;
+                if (discountEl) discountEl.textContent = "-PKR0.00";
+                if (code) alert("Invalid promo code");
+              }
+              updateAllTotals();
+            });
+          }
+
+          // ---------- init ----------
+          wireQtyControls();
+          wireDeleteButtons();
+          updateAllTotals();
+
+          // re-wire on collapse shown (in case DOM changed)
+          if (moreInfo) {
+            moreInfo.addEventListener("shown.bs.collapse", () => {
+              wireQtyControls();
+              wireDeleteButtons();
+              updateAllTotals();
+            });
+          }
+        });
+    </script>
+
+</section>
+<!-- ================================ Cart Section End ================================ -->
+<!-- ========================== Shipping Section Start ============================ -->
+<section class="shipping mb-24" id="shipping">
+    <div class="container container-lg">
+        <div class="row gy-4">
+            <div class="col-xxl-3 col-sm-6">
+                <div class="shipping-item flex-align gap-16 rounded-16 bg-main-50 hover-bg-main-100 transition-2">
+                    <span class="w-56 h-56 flex-center rounded-circle bg-main-600 text-white text-32 flex-shrink-0"><i class="ph-fill ph-car-profile"></i></span>
+                    <div class="">
+                        <h6 class="mb-0">Free Shipping</h6>
+                        <span class="text-sm text-heading">Shop more, pay less — Free Shipping!</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-sm-6">
+                <div class="shipping-item flex-align gap-16 rounded-16 bg-main-50 hover-bg-main-100 transition-2">
+                    <span class="w-56 h-56 flex-center rounded-circle bg-main-600 text-white text-32 flex-shrink-0"><i class="ph-fill ph-hand-heart"></i></span>
+                    <div class="">
+                        <h6 class="mb-0"> 100% Satisfaction</h6>
+                        <span class="text-sm text-heading">We’re Not Happy Until You Are 100% Satisfaction!</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-sm-6">
+                <div class="shipping-item flex-align gap-16 rounded-16 bg-main-50 hover-bg-main-100 transition-2">
+                    <span class="w-56 h-56 flex-center rounded-circle bg-main-600 text-white text-32 flex-shrink-0"><i class="ph-fill ph-credit-card"></i></span>
+                    <div class="">
+                        <h6 class="mb-0"> Secure Payments</h6>
+                        <span class="text-sm text-heading">Shop Safely with Secure Payments.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-sm-6">
+                <div class="shipping-item flex-align gap-16 rounded-16 bg-main-50 hover-bg-main-100 transition-2">
+                    <span class="w-56 h-56 flex-center rounded-circle bg-main-600 text-white text-32 flex-shrink-0"><i class="ph-fill ph-chats"></i></span>
+                    <div class="">
+                        <h6 class="mb-0"> 24/7 Support</h6>
+                        <span class="text-sm text-heading">Professional Support, 24/7.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ========================== Shipping Section End ============================ -->
+@await Component.InvokeAsync("Footer")
+@await Component.InvokeAsync("ShopingFlyCart")
+@await Component.InvokeAsync("Chat")
+
+                    @* delete modal *@
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h6 class="modal-title text-white" id="confirmDeleteModalLabel">Confirm Delete</h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to delete this?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" id="confirmDeleteBtn" class="btn btn-danger btn-sm">Yes, Delete</button>
+            </div>
+        </div>
+    </div>
+</div>

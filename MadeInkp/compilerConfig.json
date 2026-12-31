@@ -1,0 +1,17 @@
+﻿[
+  {
+    "outputFile": "wwwroot/assets/vendor/css/button.css",
+    "inputFile": "wwwroot/assets/vendor/sass/components/button.scss",
+    "minify": {
+      "enabled": true
+    }
+  },
+  {
+    "outputFile": "wwwroot/assets/vendor/sass/components/_button.css",
+    "inputFile": "wwwroot/assets/vendor/sass/components/_button.scss"
+  },
+  {
+    "outputFile": "wwwroot/assets/vendor/sass/components/_accordion.css",
+    "inputFile": "wwwroot/assets/vendor/sass/components/_accordion.scss"
+  }
+]

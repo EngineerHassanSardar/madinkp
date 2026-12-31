@@ -1,0 +1,251 @@
+﻿@await Component.InvokeAsync("Header")
+<!-- ========================= Breadcrumb Start =============================== -->
+<div class="breadcrumb py-26 bg-main-two-50">
+    <div class="container container-lg">
+        <div class="breadcrumb-wrapper flex-between flex-wrap gap-16">
+            <h6 class="mb-0">Vendor Dashboard</h6>
+            <ul class="flex-align gap-8 flex-wrap">
+                <li class="text-sm">
+                    <a href="index.html"
+                       class="text-gray-900 flex-align gap-8 hover-text-main-600">
+                        <i class="ph ph-house"></i>
+                        Home
+                    </a>
+                </li>
+                <li class="flex-align">
+                    <i class="ph ph-caret-right"></i>
+                </li>
+                <li class="text-sm text-main-600">Account</li>
+                <li class="flex-align">
+                    <i class="ph ph-caret-right"></i>
+                </li>
+                <li class="text-sm text-main-600">Messages</li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- ========================= Breadcrumb End =============================== -->
+<!-- =============================== Account Section Start =========================== -->
+<section class="account py-80">
+    <div class="container container-lg">
+        <div class="row gy-4">
+            <div class="col-xl-3 col-lg-4">
+                <div class="vendor-two-details-wrapper flex flex-wrap items-start gap-24">
+                    @await Component.InvokeAsync("VendorSideMenu")
+                </div>
+            </div>
+            <div class="col-xl-9 col-lg-9">
+                <div class="card-header">
+                    <ul class="nav nav-tabs  nav-fill card-header-tabs" id="myTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link text-dark active" id="tab1-tab" data-bs-toggle="tab" data-bs-target="#tab1" type="button" role="tab" aria-controls="tab1" aria-selected="true" style="height: 60px;">Reports &amp; Information </button>
+                        </li>
+                    </ul>
+                </div>
+                <div class="container py-5">
+                    <div class="row">
+                        <!-- Left Column: Chart -->
+                        <div class="col-lg-8 mb-4">
+                            <div class="card shadow-sm p-4">
+                                <h5 class="mb-3">Expenses Chart</h5>
+                                <!-- Replace this with your chart implementation -->
+                                <canvas id="expensesChart" width="400" height="300"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Cards -->
+                        <div class="col-lg-4">
+                            <!-- Total Expenses Card -->
+                            <div class="card bg-color-neutral shadow-sm mb-4">
+                                <div class="card-body  text-center">
+                                    <h6 class="card-title text-white">Total Expenses</h6>
+                                    <h3 class="text-white">PKR12,400</h3>
+                                </div>
+                            </div>
+
+                            <!-- Total Orders Card -->
+                            <div class="card bg-main-two-600 shadow-sm">
+                                <div class="card-body text-center">
+                                    <h6 class="card-title text-white">Total Orders</h6>
+                                    <h3 class="text-white">456</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-10">
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <ul class="nav nav-tabs card-header-tabs" id="myTab" role="tablist">
+                                        <li class="nav-item" role="presentation">
+                                            <a class="nav-link text-dark active" id="top-categories-tab" data-bs-toggle="tab" href="#top-categories" role="tab" aria-controls="top-categories" aria-selected="true">Top Categories</a>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <a class="nav-link text-dark" id="top-products-tab" data-bs-toggle="tab" href="#top-products" role="tab" aria-controls="top-products" aria-selected="false">Top Products</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="card-body">
+                                    <div class="tab-content" id="myTabContent">
+                                        <!-- Top Categories Tab -->
+                                        <div class="tab-pane fade show active" id="top-categories" role="tabpanel" aria-labelledby="top-categories-tab" >
+                                            <canvas id="topCategoriesChart"></canvas>
+                                        </div>
+                                        <!-- Top Products Tab -->
+                                        <div class="tab-pane fade" id="top-products" role="tabpanel" aria-labelledby="top-products-tab">
+                                            <canvas id="topProductsChart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row mt-10">
+                        <div class="col-md-12">
+                            <div class="card bg-color-neutral mb-10 shadow-sm py-12 p-10">
+                                <div class="row align-items-center">
+                                    <div class="col-auto">
+                                        <label for="vendor" class="form-label text-white fw-bold">Filter:</label>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <select class="form-select form-select-md" id="vendor" aria-label="Select Vendor">
+                                            <option selected>Select Vendor</option>
+                                            <option value="1">Vendor 1</option>
+                                            <option value="2">Vendor 2</option>
+                                            <option value="3">Vendor 3</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="date" class="form-control form-control-md" id="date">
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- Table -->
+                            <div class="card p-3 ">
+                                <table id="payment" class="display table-responsive" style="width:100%">
+                                    <thead>
+                                        <tr class="bg-color-neutral text-white">
+                                            <th>Vendor</th>
+                                            <th>Date</th>
+                                            <th>Units</th>
+                                            <th>Total Price</th>
+                                            <th>Status</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Vendor 1</td>
+                                            <td>2024-11-12</td>
+                                            <td>100</td>
+                                            <td>$1,200.00</td>
+                                            <td><span class="badge bg-success">Paid</span></td>
+
+                                        </tr>
+                                        <tr>
+                                            <td>Vendor 2</td>
+                                            <td>2024-11-10</td>
+                                            <td>50</td>
+                                            <td>$500.00</td>
+                                            <td><span class="badge bg-warning">Awaiting Payment</span></td>
+
+                                        </tr>
+                                        <tr>
+                                            <td>Vendor 3</td>
+                                            <td>2024-11-08</td>
+                                            <td>75</td>
+                                            <td>$750.00</td>
+                                            <td><span class="badge bg-danger">Not Paid</span></td>
+
+                                        </tr>
+                                    </tbody>
+
+                                </table>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- JS Libraries -->
+            <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+            <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+            <script>
+                // Expenses Chart
+                new Chart(document.getElementById('expensesChart'), {
+                  type: 'bar',
+                  data: {
+                    labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+                    datasets: [{
+                      label: 'Monthly Expenses ($)',
+                      data: [3200, 3500, 4200, 4600, 5000, 5400, 5200, 4800, 4500, 4700, 5300, 5800],
+                      backgroundColor: '#0d6efd'
+                    }]
+                  },
+                  options: { responsive: true, plugins: { legend: { display: false } } }
+                });
+
+                // Top Categories Chart
+                new Chart(document.getElementById('topCategoriesChart'), {
+                  type: 'doughnut',
+                  data: {
+                    labels: ['Products', 'Orders', 'Food & Serv', 'Fuel Expenses', 'Office Exp'],
+                    datasets: [{
+                      data: [40, 20, 15, 15, 10],
+                      backgroundColor: ['#0d6efd','#ffc107','#198754','#6f42c1','#dc3545']
+                    }]
+                  }
+                });
+
+                // Top Products Chart
+                new Chart(document.getElementById('topProductsChart'), {
+                  type: 'pie',
+                  data: {
+                    labels: ['Product A', 'Product B', 'Product C', 'Product D'],
+                    datasets: [{
+                      data: [45, 25, 20, 10],
+                      backgroundColor: ['#198754','#0dcaf0','#fd7e14','#6f42c1']
+                    }]
+                  }
+                });
+
+                // DataTable with filters
+                $(document).ready(function () {
+                  var table = $('#payment').DataTable();
+
+                  // Vendor filter
+                  $('#vendor').on('change', function () {
+                    var val = $(this).find("option:selected").text();
+                    if (val === "Select Vendor") {
+                      table.column(0).search("").draw();
+                    } else {
+                      table.column(0).search(val).draw();
+                    }
+                  });
+
+                  // Date filter
+                  $('#date').on('change', function () {
+                    var val = this.value;
+                    if (val) {
+                      table.column(1).search(val).draw();
+                    } else {
+                      table.column(1).search("").draw();
+                    }
+                  });
+                });
+            </script>
+
+        </div>
+</section>
+<!-- =============================== Account Section End =========================== -->
+@await Component.InvokeAsync("Footer")
+@await Component.InvokeAsync("ShopingFlyCart")

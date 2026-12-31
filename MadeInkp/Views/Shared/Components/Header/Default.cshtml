@@ -1,0 +1,1140 @@
+﻿ <!--==================== Preloader Start ====================-->
+<div class="preloader">
+    <img src="~/assets/home/images/icon/preloader.gif" alt="">
+    <!-- <div class="loader"></div> -->
+</div>
+<!--==================== Preloader End ====================-->
+<!--==================== Overlay Start ====================-->
+<div class="overlay"></div>
+<!--==================== Overlay End ====================-->
+<!--==================== Sidebar Overlay End ====================-->
+<div class="side-overlay"></div>
+<!--==================== Sidebar Overlay End ====================-->
+<!-- ==================== Scroll to Top End Here ==================== -->
+<div class="progress-wrap">
+    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+    </svg>
+</div>
+<!-- ==================== Scroll to Top End Here ==================== -->
+<!-- ==================== Search Box Start Here ==================== -->
+<form action="#" class="search-box">
+    <button type="button" class="search-box__close position-absolute inset-block-start-0 inset-inline-end-0 m-16 w-48 h-48 border border-gray-100 rounded-circle flex-center text-white hover-text-gray-800 hover-bg-white text-2xl transition-1">
+        <i class="ph ph-x"></i>
+    </button>
+    <div class="container">
+        <div class="position-relative">
+            <input type="text" class="form-control py-16 px-24 text-xl rounded-pill pe-64" placeholder="Search for a product or brand">
+            <button type="submit" class="w-48 h-48 bg-main-600 rounded-circle flex-center text-xl text-white position-absolute top-50 translate-middle-y inset-inline-end-0 me-8">
+                <i class="ph ph-magnifying-glass"></i>
+            </button>
+        </div>
+    </div>
+</form>
+<!-- ==================== Search Box End Here ==================== -->
+<!-- ==================== Mobile Menu Start Here ==================== -->
+<div class="mobile-menu scroll-sm d-lg-none d-block">
+    <button type="button" class="close-button"> <i class="ph ph-x"></i> </button>
+    <div class="mobile-menu__inner">
+        <a href="/Home/Index" class="mobile-menu__logo">
+            <img src="~/assets/home/images/logo/logo.jpeg" alt="Logo">
+        </a>
+        <div class="mobile-menu__menu">
+            <!-- Nav Menu Start -->
+            <ul class="nav-menu flex-align nav-menu--mobile">
+                <li class="on-hover-item nav-menu__item">
+                    <a href="/Home/Index" class="nav-menu__link">Home</a>
+                    @* <ul class="on-hover-dropdown common-dropdown nav-submenu scroll-sm">
+                        <li class="common-dropdown__item nav-submenu__item">
+                            <a href="/Home/Index" class="common-dropdown__link nav-submenu__link hover-bg-neutral-100"> Home One</a>
+                        </li>
+                        <li class="common-dropdown__item nav-submenu__item">
+                            <a href="/Home/IndextTwo" class="common-dropdown__link nav-submenu__link hover-bg-neutral-100"> Home Two</a>
+                        </li>
+                    </ul> *@
+                </li>
+                <li class="on-hover-item nav-menu__item">
+                    <a href="/Home/About" class="nav-menu__link">About Us</a>
+                    @* <ul class="on-hover-dropdown common-dropdown nav-submenu scroll-sm">
+                        <li class="common-dropdown__item nav-submenu__item">
+                            <a href="/Home/Shop" class="common-dropdown__link nav-submenu__link hover-bg-neutral-100"> Shop</a>
+                        </li>
+                        <li class="common-dropdown__item nav-submenu__item">
+                            <a href="/Home/ProductDetails" class="common-dropdown__link nav-submenu__link hover-bg-neutral-100"> Shop Details</a>
+                        </li>
+                        <li class="common-dropdown__item nav-submenu__item">
+                            <a href="/Home/ProductDetailsTwo" class="common-dropdown__link nav-submenu__link hover-bg-neutral-100"> Shop Details Two</a>
+                        </li>
+                    </ul> *@
+                </li>
+                <li class="on-hover-item nav-menu__item">
+                    @* <span class="badge-notification bg-warning-600 text-white text-sm py-2 px-8 rounded-4">New</span> *@
+                    <a href="/Home/Shop" class="nav-menu__link">Shop</a>
+                    @* <ul class="on-hover-dropdown common-dropdown nav-submenu scroll-sm">
+                        <li class="common-dropdown__item nav-submenu__item">
+                            <a href="/Home/Cart" class="common-dropdown__link nav-submenu__link hover-bg-neutral-100"> Cart</a>
+                        </li>
+                        <li class="common-dropdown__item nav-submenu__item">
+                            <a href="/Home/CheckOut" class="common-dropdown__link nav-submenu__link hover-bg-neutral-100"> Checkout </a>
+                        </li>
+                        <li class="common-dropdown__item nav-submenu__item">
+                            <a href="/Home/Account" class="common-dropdown__link nav-submenu__link hover-bg-neutral-100"> Account</a>
+                        </li>
+                    </ul> *@
+                </li>
+                <li class="on-hover-item nav-menu__item">
+                    <a href="/Home/Sales" class="nav-menu__link">Sales</a>
+                    @* <ul class="on-hover-dropdown common-dropdown nav-submenu scroll-sm">
+                        <li class="common-dropdown__item nav-submenu__item">
+                            <a href="/Home/Blogs" class="common-dropdown__link nav-submenu__link hover-bg-neutral-100"> Blog</a>
+                        </li>
+                        <li class="common-dropdown__item nav-submenu__item">
+                            <a href="/Home/BlogDetails" class="common-dropdown__link nav-submenu__link hover-bg-neutral-100"> Blog Details</a>
+                        </li>
+                    </ul> *@
+                </li>
+                <li class="nav-menu__item">
+                    <a href="/Home/DigitalShops" class="nav-menu__link">Digital Shops</a>
+                </li>
+                <li class="nav-menu__item">
+                    <a href="/Home/Contact" class="nav-menu__link">Contact Us</a>
+                </li>
+            </ul>
+            <!-- Nav Menu End -->
+        </div>
+    </div>
+</div>
+<!-- ==================== Mobile Menu End Here ==================== -->
+<!-- ======================= Middle Top Start ========================= -->
+<div class="header-top bg-main-600 flex-between">
+    <div class="container container-lg">
+        <div class="flex-between flex-wrap gap-8">
+            <ul class="flex-align flex-wrap d-none d-md-flex">
+                <li class="border-right-item"><a href="#shipping" class="text-white text-sm hover-text-decoration-underline">Free Delivery</a></li>
+                <li class="border-right-item"><a href="#shipping" class="text-white text-sm hover-text-decoration-underline">Returns Policy</a></li>
+            </ul>
+            <ul class="header-top__right flex-align flex-wrap">
+
+                <li class="border-right-item on-hover-item">
+                    <a href="#" class="text-white text-sm py-8 flex-align gap-6">
+                        <span class="icon text-md d-flex"><i class="ph ph-user-circle"></i></span>
+                        <span class="hover-text-decoration-underline">login/Register</span>
+                    </a>
+
+                    <!-- Dropdown Menu -->
+                    <div class="responsive-dropdown on-hover-dropdown common-dropdown nav-submenu p-0 dropdown-left-align mx-lg-3" style="left:0px;left:0px; max-height:150px; overflow-y:auto;">
+                        <!-- Close Button for Small Screens -->
+                        <button type="button" class="close-responsive-dropdown rounded-circle text-xl position-absolute inset-inline-end-0 inset-block-start-0 mt-4 me-8 d-lg-none d-flex">
+                            <i class="ph ph-x"></i>
+                        </button>
+
+                        <!-- Dropdown Links -->
+                        <div class="p-5">
+                            <div class="navbar-content px-16 py-16">
+                                <button data-bs-toggle="modal" data-bs-target="#loginModal" class="btn btn-outline-main mx-2 my-5" id="login-btn">Login</button>
+                                <button data-bs-toggle="modal" data-bs-target="#RegisterModal" class="btn btn-main-two mx-2" id="regiter-btn">Register</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </li>
+
+
+
+                <li class="dropdown border-right-item">
+                    <a href="#" class="text-white text-sm py-8 flex-align gap-6 dropdown-toggle" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="icon text-md d-flex"> <i class="ph ph-user-circle"></i> </span>
+                        <span class="hover-text-decoration-underline">My account</span>
+                    </a>
+                    <ul class="dropdown-menu"
+                        aria-labelledby="userDropdown">
+                        <li><a class="dropdown-item" href="/Buyer/UserDashboard">Dashboard</a></li>
+                        <li><a class="dropdown-item" href="/Home/Profile">Profile</a></li>
+                        <li><a class="dropdown-item" href="#">Logout</a></li>
+                    </ul>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- ======================= Middle Top End ========================= -->
+<!-- ======================= Middle Header Start ========================= -->
+<header class="header-middle bg-color-one border-bottom border-gray-100">
+    <div class="container container-lg">
+        <nav class="header-inner d-md-flex gap-md-5 pe-md-5">
+            <!-- Logo Start -->
+            <div class="logo">
+                <a href="/Home/Index" class="link">
+                    <img src="~/assets/home/images/logo/logo.jpeg" alt="Logo">
+                </a>
+                <a href="/Buyer/Buyerdashboard" class="portal-link"><i class="ph ph-shopping-bag"></i><span>Buyer</span></a>
+                <a href="/Vendor/AddProduct" class="portal-link"><i class="ph ph-storefront"></i><span>Vendor</span></a>
+            </div>
+            <!-- Logo End  -->
+            <style>
+                .header-inner .logo { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+                .portal-link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid #d8e2dc; border-radius: 8px; color: #1f2933; font-weight: 600; font-size: 14px; }
+                .portal-link i { font-size: 20px; }
+                .portal-link:hover, .portal-link:focus-visible { border-color: #299e60; color: #299e60; }
+                @@media (max-width: 575px) { .portal-link span { position: absolute; width: 1px; height: 1px; overflow: hidden; } .portal-link { padding: 8px; } }
+            </style>
+            <!-- form location Start -->
+            <style>
+                .header-inner {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    flex-wrap: nowrap;
+                    /* gap: 10px;
+                        width: 100%; */
+                    /* overflow: hidden; */
+                }
+
+                @@media (max-width: 500px) {
+                    .logo img {
+                        max-width: 100px;
+                        height: auto;
+                        object-fit: contain;
+                    }
+                }
+
+                .search-form__wrapper {
+                    display: flex;
+                    align-items: center;
+                }
+
+                @@media (max-width: 600px) {
+                    .search-form__input, #voiceSearchBtn, #fileUploadBtn {
+                        display: none !important;
+                    }
+
+                    .search-form__wrapper.active .search-form__input,
+                    .search-form__wrapper.active #voiceSearchBtn,
+                    .search-form__wrapper.active #fileUploadBtn {
+                        display: block !important;
+                        width: 200px;
+                    }
+                }
+
+                @@media (min-width: 992px) {
+                    .form-location-wrapper {
+                        margin-left: auto;
+                        margin-right: auto;
+                        display: flex;
+                        justify-content: center;
+                        flex: 1;
+                    }
+                }
+
+                @@media (max-width: 991px) {
+                    .form-location-wrapper {
+                        margin-left: auto !important;
+                        margin-right: 0 !important;
+                        justify-content: flex-end !important;
+                        width: 100%;
+                    }
+                }
+            </style>
+
+            <form action="#" class="flex-align flex-wrap form-location-wrapper me-md-4">
+                <div class="search-category d-flex h-48 radius-end-0 search-form">
+                    <div class="search-form__wrapper position-relative">
+                        <input type="text"
+                               class="search-form__input common-input py-13 ps-16 pe-18 rounded-pill pe-44"
+                               placeholder="Search for a product or brand"
+                               id="searchInput"
+                               style="padding-right: 160px;" /> 
+                        
+
+                        <!--Voice Search Button -->
+                        <button type="button"
+                                id="voiceSearchBtn"
+                                class="w-32 h-32 bg-transparent border-0 flex-center text-xl text-gray-600 position-absolute top-50 translate-middle-y"
+                                style="right: 80px;"
+                                title="Voice Search">
+                            <i class="ph ph-microphone"></i>
+                        </button>
+
+                        <!--File Upload Button -->
+                        <button type="button"
+                                id="fileUploadBtn"
+                                class="w-32 h-32 bg-transparent border-0 flex-center text-xl text-gray-600 position-absolute top-50 translate-middle-y"
+                                style="right: 45px;"
+                                title="Upload File">
+                            <i class="ph ph-camera"></i>
+                        </button>
+
+                        <!-- Search Button -->
+                        <button type="submit"
+                                class="w-32 h-32 bg-main-600 rounded-circle flex-center text-xl text-white position-absolute top-50 translate-middle-y inset-inline-end-0 me-8 search-toggle">
+                            <i class="ph ph-magnifying-glass"></i>
+                        </button>
+                    </div>
+
+                    
+                </div>
+            </form>
+            <!-- Dropdown positioned absolutely relative to header -->
+            <div id="fileLinkDropdown" class="position-absolute bg-white shadow-lg rounded p-4">
+                <div class="mb-3">
+                    <label for="fileInputReal" class="form-label fw-bold">Upload File / Image</label>
+                    <input type="file" id="fileInputReal" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label for="urlInput" class="form-label fw-bold">Or Paste URL</label>
+                    <input type="text" id="urlInput" class="form-control" placeholder="https://example.com">
+                </div>
+                <button id="applyLinkBtn" class="btn btn-success w-100">Apply</button>
+            </div>
+
+            <style>
+
+                /* CSS for the voice button */
+                #voiceSearchBtn i {
+                    color: gray;
+                    transition: color 0.3s;
+                }
+
+                #voiceSearchBtn.active i {
+                    color: red;
+                }
+                #fileLinkDropdown {
+                    position: absolute;
+                    top: 150px; /* distance from top of header */
+                    right: 400px; /* initial right offset for large screens */
+                    width: 350px;
+                    display: none;
+                    z-index: 9999;
+                    background: #fff;
+                    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+                    border-radius: 12px;
+                    padding: 16px;
+                    transition: all 0.3s ease;
+                }
+
+                /* Responsive adjustments from right side */
+                @@media (max-width: 1300px) {
+                    #fileLinkDropdown
+
+                {
+                    right: 300px;
+                }
+
+                }
+                @@media (max-width: 1024px) {
+                    #fileLinkDropdown
+
+                {
+                    right: 200px;
+                }
+
+                }
+                @@media (max-width: 768px) {
+                    #fileLinkDropdown
+
+                {
+                    right: 20px;
+                    width: 90%; /* almost full width */
+                    top: calc(100% + 8px); /* below camera icon */
+                    transform: none;
+                }
+
+                }
+                @@media (max-width: 480px) {
+                    #fileLinkDropdown
+
+                {
+                    width: 95%;
+                    right: 10px;
+                    padding: 12px;
+                    top: calc(100% + 6px);
+                }
+
+                }
+               
+                /*  Responsive adjustments */
+                @@media (max-width: 768px) {
+                    .search-form__wrapper
+
+                {
+                    width: 100%;
+                }
+
+                .search-form__input {
+                    padding-right: 130px !important; 
+                    font-size: 14px;
+                }
+
+                #voiceSearchBtn {
+                    right: 70px !important;
+                }
+
+                #fileUploadBtn {
+                    right: 40px !important;
+                }
+
+                .search-toggle {
+                    width: 28px !important;
+                    height: 28px !important;
+                    font-size: 14px !important;
+                }
+                }
+
+                @@media (max-width:1300px){
+                    .search-form__input {
+                        font-size: 13px;
+                        padding-right: 110px !important;
+                    }
+
+                    #voiceSearchBtn {
+                        right: 60px !important;
+                    }
+                }
+                @@media (max-width: 780px) {
+                    #fileLinkDropdown
+
+                {
+                    right: 10px; 
+                    width: 95%;
+                    top: calc(100% + 8px); 
+                    transform: none;
+                }
+                }
+                @@media (max-width: 480px) {
+                    .search-form__input
+
+                {
+                    font-size: 13px;
+                    padding-right: 110px !important;
+                }
+
+                #voiceSearchBtn {
+                    right: 60px !important;
+                }
+
+                    #fileLinkDropdown {
+                        right: 10px !important; 
+                        width: 93% !important; 
+                        top:150px !important;                       
+                        transform: none !important;                      
+                        z-index: 9999;
+                        background: #fff;
+                        box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+                        border-radius: 12px;
+                        padding: 16px;
+                        transition: all 0.3s ease;
+                    }
+                }
+            </style>
+
+          
+            @* search bar icon js *@
+            <script>
+                 document.addEventListener('DOMContentLoaded', function() {
+                  const searchWrapper = document.querySelector('.search-form__wrapper');
+                  const searchToggle = document.querySelector('.search-toggle');
+                  const searchInput = document.querySelector('.search-form__input');
+
+                  searchToggle.addEventListener('click', () => {
+                    // Only toggle on mobile screens (<600px)
+                    if (window.innerWidth <= 600) {
+                      searchWrapper.classList.toggle('active');
+                      if (searchWrapper.classList.contains('active')) {
+                        searchInput.focus();
+                      }
+                    }
+                  });
+                });
+                const fileBtn = document.getElementById("fileUploadBtn");
+                const dropdown = document.getElementById("fileLinkDropdown");
+                const applyLinkBtn = document.getElementById("applyLinkBtn");
+                const fileInputReal = document.getElementById("fileInputReal");
+                const urlInput = document.getElementById("urlInput");
+                const searchInput = document.getElementById("searchInput");
+
+                // Toggle dropdown visibility
+                fileBtn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    dropdown.style.display =
+                      dropdown.style.display === "none" || dropdown.style.display === ""
+                        ? "block"
+                        : "none";
+                });
+
+                // Close when clicking outside
+                document.addEventListener("click", e => {
+                    if (!dropdown.contains(e.target) && e.target !== fileBtn) {
+                        dropdown.style.display = "none";
+                    }
+                });
+
+                // Apply button
+                applyLinkBtn.addEventListener("click", e => {
+                    e.preventDefault();
+                new Audio('start-sound.mp3').play();
+                    if(urlInput.value.trim()) searchInput.value = urlInput.value.trim();
+                    else if(fileInputReal.files.length > 0) searchInput.value = fileInputReal.files[0].name;
+                    dropdown.style.display = "none";
+                });
+                const voiceBtn = document.getElementById('voiceSearchBtn');
+                let recognizing = false;
+                let recognition;
+
+                if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+                    alert('Your browser does not support Speech Recognition');
+                } else {
+                    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                    recognition = new SpeechRecognition();
+                    recognition.lang = 'en-US';
+                    recognition.continuous = false;
+                    recognition.interimResults = false;
+
+                    recognition.onstart = () => {
+                        recognizing = true;
+                        voiceBtn.classList.add('active');
+                        console.log('Voice recognition started');
+                    };
+
+                    recognition.onend = () => {
+                        // new Audio('stop-sound.mp3').play();
+                        recognizing = false;
+                        voiceBtn.classList.remove('active');
+                        console.log('Voice recognition stopped');
+                    };
+
+                    recognition.onerror = (event) => {
+                        recognizing = false;
+                        voiceBtn.classList.remove('active');
+                        console.error('Speech recognition error:', event.error);
+                        alert('Error: ' + event.error);
+                    };
+
+                    recognition.onresult = (event) => {
+                        const transcript = event.results[0][0].transcript;
+                        console.log('User said:', transcript);
+                    };
+
+                    voiceBtn.addEventListener('click', () => {
+                        if (!recognizing) {
+                            recognition.start();
+                        } else {
+                            recognition.stop();
+                        }
+                    });
+                }
+
+                //  When file selected
+                fileInputReal.addEventListener("change", () => {
+                  if (fileInputReal.files.length > 0) {
+                    const fileName = fileInputReal.files[0].name;
+                    searchInput.value = fileName;
+                    dropdown.style.display = "none";
+                  }
+                });
+
+                //  When user enters URL and clicks Apply
+                applyLinkBtn.addEventListener("click", () => {
+                  const url = urlInput.value.trim();
+                  if (url) {
+                    searchInput.value = url;
+                    dropdown.style.display = "none";
+                  } else {
+                    alert("Please enter a valid URL.");
+                  }
+                });
+
+            </script>
+
+                <!-- Header Middle Right End  -->
+        </nav>
+    </div>
+</header>
+<!-- ======================= Middle Header End ========================= -->
+<!-- ==================== Header Start Here ==================== -->
+<header class="header bg-white border-bottom border-gray-100 sticky-top">
+    <div class="container container-lg">
+        <nav class="header-inner d-flex justify-content-between gap-8">
+            <div class="flex-align menu-category-wrapper">
+
+                <!-- Category Dropdown Start -->
+                <div class="category on-hover-item">
+                    <button type="button" class="category__button flex-align gap-8 fw-medium p-16 border-end border-start border-gray-100 text-heading">
+                        <span class="icon text-2xl d-xs-flex d-none"><i class="ph ph-dots-nine"></i></span>
+                        <span class="d-sm-flex d-none">All</span>  Categories
+                        <span class="arrow-icon text-xl d-flex"><i class="ph ph-caret-down"></i></span>
+                    </button>
+
+                    <div class="responsive-dropdown on-hover-dropdown common-dropdown nav-submenu p-0 submenus-submenu-wrapper">
+
+                        <button type="button" class="close-responsive-dropdown rounded-circle text-xl position-absolute inset-inline-end-0 inset-block-start-0 mt-4 me-8 d-lg-none d-flex"> <i class="ph ph-x"></i> </button>
+
+                        <!-- Logo Start -->
+                        <div class="logo px-16 d-lg-none d-block">
+                            <a href="/Home/Index" class="link">
+                                <img src="~/assets/home/images/logo/logo.jpeg" alt="Logo">
+                            </a>
+                        </div>
+                        <!-- Logo End -->
+
+                        <ul class="scroll-sm p-0 py-8 w-300 max-h-400 overflow-y-auto">
+                            <li class="has-submenus-submenu">
+                                <a href="javascript:void(0)" class="text-gray-500 text-15 py-12 px-16 flex-align gap-8 rounded-0">
+                                    <span class="text-xl d-flex"><i class="ph ph-carrot"></i></span>
+                                    <span>Vegetables &amp; Fruit</span>
+                                    <span class="icon text-md d-flex ms-auto"><i class="ph ph-caret-right"></i></span>
+                                </a>
+
+                                <div class="submenus-submenu py-16">
+                                    <h6 class="text-lg px-16 submenus-submenu__title">Vegetables &amp; Fruit</h6>
+                                    <ul class="submenus-submenu__list max-h-300 overflow-y-auto scroll-sm">
+                                        <li>
+                                            <a href="/Home/Shop">Potato &amp; Tomato</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop">Cucumber &amp; Capsicum</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop">Leafy Vegetables</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop">Root Vegetables</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop">Beans &amp; Okra</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop">Cabbage &amp; Cauliflower</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop">Gourd &amp; Drumstick</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop">Specialty</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li class="has-submenus-submenu">
+                                <a href="javascript:void(0)" class="text-gray-500 text-15 py-12 px-16 flex-align gap-8 rounded-0">
+                                    <span class="text-xl d-flex"><i class="ph ph-brandy"></i></span>
+                                    <span>Beverages</span>
+                                    <span class="icon text-md d-flex ms-auto"><i class="ph ph-caret-right"></i></span>
+                                </a>
+                                <div class="submenus-submenu py-16">
+                                    <h6 class="text-lg px-16 submenus-submenu__title">Beverages</h6>
+                                    <ul class="submenus-submenu__list max-h-300 overflow-y-auto scroll-sm">
+                                        <li>
+                                            <a href="/Home/Shop">Soda & Cocktail Mix </a>
+                                        </li>
+                                        <li>
+                                            <a href="/home/Shop"> Sports & Energy Drinks</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop"> Non Alcoholic Drinks</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop"> Packaged Water </a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop"> Spring Water</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop"> Flavoured Water    </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li class="has-submenus-submenu">
+                                <a href="javascript:void(0)" class="text-gray-500 text-15 py-12 px-16 flex-align gap-8 rounded-0">
+                                    <span class="text-xl d-flex"><i class="ph ph-brandy"></i></span>
+                                    <span>Meats & Seafood</span>
+                                    <span class="icon text-md d-flex ms-auto"><i class="ph ph-caret-right"></i></span>
+                                </a>
+                                <div class="submenus-submenu py-16">
+                                    <h6 class="text-lg px-16 submenus-submenu__title">Meats & Seafood</h6>
+                                    <ul class="submenus-submenu__list max-h-300 overflow-y-auto scroll-sm">
+                                        <li>
+                                            <a href="/Home/Shop"> Fresh Meat </a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop"> Frozen Meat</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop"> Marinated Meat</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop"> Fresh & Frozen Meat</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li class="has-submenus-submenu">
+                                <a href="javascript:void(0)" class="text-gray-500 text-15 py-12 px-16 flex-align gap-8 rounded-0">
+                                    <span class="text-xl d-flex"><i class="ph ph-brandy"></i></span>
+                                    <span>Breakfast & Dairy</span>
+                                    <span class="icon text-md d-flex ms-auto"><i class="ph ph-caret-right"></i></span>
+                                </a>
+                                <div class="submenus-submenu py-16">
+                                    <h6 class="text-lg px-16 submenus-submenu__title">Breakfast & Dairy</h6>
+                                    <ul class="submenus-submenu__list max-h-300 overflow-y-auto scroll-sm">
+                                        <li>
+                                            <a href="/Home/Shop"> Oats & Porridge</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop"> Kids Cereal</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop"> Muesli</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop"> Flakes</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop"> Granola & Cereal Bars</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop"> Instant Noodles</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li class="has-submenus-submenu">
+                                <a href="javascript:void(0)" class="text-gray-500 text-15 py-12 px-16 flex-align gap-8 rounded-0">
+                                    <span class="text-xl d-flex"><i class="ph ph-brandy"></i></span>
+                                    <span>Frozen Foods</span>
+                                    <span class="icon text-md d-flex ms-auto"><i class="ph ph-caret-right"></i></span>
+                                </a>
+                                <div class="submenus-submenu py-16">
+                                    <h6 class="text-lg px-16 submenus-submenu__title">Handmade Craft</h6>
+                                    <ul class="submenus-submenu__list max-h-300 overflow-y-auto scroll-sm">
+                                        <li>
+                                            <a href="/Home/Shop"> Instant Noodles </a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop"> Hakka Noodles</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop"> Cup Noodles</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop"> Vermicelli</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop"> Instant Pasta</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li class="has-submenus-submenu">
+                                <a href="javascript:void(0)" class="text-gray-500 text-15 py-12 px-16 flex-align gap-8 rounded-0">
+                                    <span class="text-xl d-flex"><i class="ph ph-brandy"></i></span>
+                                    <span>Biscuits & Snacks</span>
+                                    <span class="icon text-md d-flex ms-auto"><i class="ph ph-caret-right"></i></span>
+                                </a>
+                                <div class="submenus-submenu py-16">
+                                    <h6 class="text-lg px-16 submenus-submenu__title">Biscuits & Snacks</h6>
+                                    <ul class="submenus-submenu__list max-h-300 overflow-y-auto scroll-sm">
+                                        <li>
+                                            <a href="/Home/Shop"> Salted Biscuits </a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop"> Marie, Health, Digestive</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop"> Cream Biscuits & Wafers </a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop"> Glucose & Milk biscuits</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop.html"> Cookies</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li class="has-submenus-submenu">
+                                <a href="javascript:void(0)" class="text-gray-500 text-15 py-12 px-16 flex-align gap-8 rounded-0">
+                                    <span class="text-xl d-flex"><i class="ph ph-brandy"></i></span>
+                                    <span>Grocery & Staples</span>
+                                    <span class="icon text-md d-flex ms-auto"><i class="ph ph-caret-right"></i></span>
+                                </a>
+                                <div class="submenus-submenu py-16">
+                                    <h6 class="text-lg px-16 submenus-submenu__title">Grocery & Staples</h6>
+                                    <ul class="submenus-submenu__list max-h-300 overflow-y-auto scroll-sm">
+                                        <li>
+                                            <a href="/Home/Shop"> Lemon, Ginger & Garlic </a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop"> Indian & Exotic Herbs</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop"> Orangic Vegetables</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop">Orangic Fruits </a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop"> Orangic Dry Fruits</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop"> Orangic Dals & pulses</a>
+                                        </li>
+                                        <li>
+                                            <a href="/Home/Shop"> Orangic Millet & Flours</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Category Dropdown End  -->
+                <!-- Menu Start  -->
+                <div class="header-menu d-lg-block d-none">
+                    <!-- Nav Menu Start -->
+                    <ul id="main-nav-menu" class="nav-menu flex-align ">
+                        <li class="nav-menu__item">
+                            <a href="/Home/Index" class="nav-menu__link">Home</a>
+                        </li>
+                        <li class="nav-menu__item">
+                            <a href="/Home/About" class="nav-menu__link">About Us</a>
+                        </li>
+                        <li class="nav-menu__item">
+                            <a href="/Home/Shop" class="nav-menu__link">Shops</a>
+                        </li>
+                        <li class="nav-menu__item">
+                            <a href="/Home/Sales" class="nav-menu__link">Sales</a>
+                        </li>
+                        <li class="nav-menu__item">
+                            <a href="/Home/DigitalShops" class="nav-menu__link">Digital Shops</a>
+                        </li>
+                        <li class="nav-menu__item">
+                            <a href="/Home/Contact" class="nav-menu__link">Contact Us</a>
+                        </li>
+                    </ul>
+                    <!-- Nav Menu End -->
+                </div>
+                <!-- Menu End  -->
+            </div>
+
+            <!-- Header Right start -->
+            <div class="header-right flex-align">
+                <a href="tel:01234567890" class="bg-main-600 text-white p-12 h-100 hover-bg-main-800 flex-align gap-8 text-lg d-lg-flex d-none">
+                    <div class="d-flex text-32"><i class="ph ph-phone-call"></i></div>
+                    +92-334-12-666-12
+                </a>
+               
+                <button type="button" class="toggle-mobileMenu d-lg-none ms-3n text-gray-800 text-4xl d-flex"> <i class="ph ph-list"></i> </button>
+            </div>
+            <!-- Header Right End  -->
+        </nav>
+    </div>
+</header>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      // ---- Mobile menu toggle ----
+      const mobileMenu = document.querySelector(".mobile-menu");
+      const toggleBtn = document.querySelector(".toggle-mobileMenu");
+      const closeBtn = document.querySelector(".mobile-menu .close-button");
+
+      if (toggleBtn && mobileMenu) {
+        toggleBtn.addEventListener("click", () => {
+          mobileMenu.classList.add("active");
+          mobileMenu.style.display = "block";
+        });
+      }
+
+      if (closeBtn && mobileMenu) {
+        closeBtn.addEventListener("click", () => {
+          mobileMenu.classList.remove("active");
+          mobileMenu.style.display = "none";
+        });
+      }
+
+      // ---- Responsive dropdown close buttons ----
+      const closeDropdownBtns = document.querySelectorAll(".close-responsive-dropdown");
+
+      closeDropdownBtns.forEach(btn => {
+        btn.addEventListener("click", function () {
+          const dropdown = btn.closest(".responsive-dropdown");
+          if (dropdown) {
+            dropdown.classList.remove("show");
+            dropdown.style.display = "none";
+          }
+        });
+      });
+
+      // ---- Login/Register dropdown open on click (for mobile) ----
+      const loginLink = document.querySelector('.border-right-item.on-hover-item > a[href="#"]');
+      const loginDropdown = document.querySelector('.border-right-item.on-hover-item .responsive-dropdown');
+
+      if (loginLink && loginDropdown) {
+        loginLink.addEventListener('click', function (e) {
+          e.preventDefault();
+
+          // Toggle dropdown on mobile only
+          if (window.innerWidth < 992) {
+            const isOpen = loginDropdown.classList.contains('show');
+            document.querySelectorAll('.responsive-dropdown').forEach(d => {
+              d.classList.remove('show');
+              d.style.display = 'none';
+            });
+            if (!isOpen) {
+              loginDropdown.classList.add('show');
+              loginDropdown.style.display = 'block';
+            }
+          }
+        });
+      }
+
+    });
+
+    //     $(document).ready(function() {
+    //     var menu = $('.menu-category-wrapper');
+    //     var header = $('.header');
+    //     var menuOffset = menu.offset().top;
+
+    //     $(window).on('scroll', function() {
+    //         if($(window).scrollTop() >= menuOffset) {
+    //             menu.addClass('sticky');
+    //             header.css('padding-bottom', menu.outerHeight() + 'px');
+    //         } else {
+    //             menu.removeClass('sticky');
+    //             header.css('padding-bottom', 0);
+    //         }
+    //     });
+    // });
+
+</script>
+<!-- login modal  -->
+<!-- Modal -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="loginModalLabel">Login</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Login Tabs -->
+                <div id="loginTabsContainer">
+                    <ul class="nav common-tab nav-pills mb-3" id="loginTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link rounded active" id="buyer-tab" data-bs-toggle="tab" data-bs-target="#buyer-login" type="button" role="tab" aria-controls="buyer-login" aria-selected="true">Buyer Login</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link rounded" id="vendor-tab" data-bs-toggle="tab" data-bs-target="#vendor-login" type="button" role="tab" aria-controls="vendor-login" aria-selected="false">Vendor Login</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content mt-4" id="loginTabsContent">
+                        <!-- Buyer Login Tab -->
+                        <div class="tab-pane fade show active" id="buyer-login" role="tabpanel" aria-labelledby="buyer-tab">
+                            <div class="border border-gray-100 hover-border-main-600 transition-1 rounded-16 px-24 py-40">
+                                <h6 class="text-xl mb-32">Buyer Login</h6>
+                                <form id="buyerLoginForm">
+                                    <div class="mb-24">
+                                        <label for="buyerUsername" class="text-neutral-900 text-lg mb-8 fw-medium">Username or email address <span class="text-danger">*</span></label>
+                                        <input type="text" class="common-input" id="buyerUsername" placeholder="Enter Username or Email">
+                                    </div>
+                                    <div class="mb-24">
+                                        <label for="buyerPassword" class="text-neutral-900 text-lg mb-8 fw-medium">Password</label>
+                                        <input type="password" class="common-input" id="buyerPassword" placeholder="Enter Password">
+                                    </div>
+                                    <div class="mb-24 d-flex justify-content-between mt-48">
+                                        <button type="submit" class="btn btn-main py-18 px-40">Log in</button>
+                                        <div class="form-check common-check">
+                                            <input class="form-check-input" type="checkbox" id="buyerRemember">
+                                            <label class="mx-2 text-dark" for="buyerRemember">Remember me</label>
+                                        </div>
+                                    </div>
+                                    <div class="mt-48">
+                                        <a href="#" id="buyerForgotPasswordLink" class="text-danger-600 text-sm fw-semibold hover-text-decoration-underline">Forgot your password?</a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Vendor Login Tab -->
+                        <div class="tab-pane fade" id="vendor-login" role="tabpanel" aria-labelledby="vendor-tab">
+                            <div class="border border-gray-100 hover-border-main-600 transition-1 rounded-16 px-24 py-40">
+                                <h6 class="text-xl mb-32">Vendor Login</h6>
+                                <form id="vendorLoginForm">
+                                    <div class="mb-24">
+                                        <label for="vendorUsername" class="text-neutral-900 text-lg mb-8 fw-medium">Username or email address <span class="text-danger">*</span></label>
+                                        <input type="text" class="common-input" id="vendorUsername" placeholder="Enter Username or Email">
+                                    </div>
+                                    <div class="mb-24">
+                                        <label for="vendorPassword" class="text-neutral-900 text-lg mb-8 fw-medium">Password</label>
+                                        <input type="password" class="common-input" id="vendorPassword" placeholder="Enter Password">
+                                    </div>
+                                    <div class="mb-24 d-flex justify-content-between mt-48">
+                                        <button type="submit" class="btn btn-main py-18 px-40">Log in</button>
+                                        <div class="form-check common-check">
+                                            <input class="form-check-input" type="checkbox" id="buyerRemember">
+                                            <label class="mx-2 text-dark" for="buyerRemember">Remember me</label>
+                                        </div>
+                                    </div>
+                                    <div class="mt-48">
+                                        <a href="#" id="vendorForgotPasswordLink" class="text-danger-600 text-sm fw-semibold hover-text-decoration-underline">Forgot your password?</a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Buyer Forgot Password Form -->
+                <div id="buyerForgotPasswordForm" class="d-none">
+                    <div class="border border-gray-100 hover-border-main-600 transition-1 rounded-16 px-24 py-40">
+                        <h6 class="text-xl mb-32">Buyer Forgot Password</h6>
+                        <form>
+                            <div class="mb-24">
+                                <label for="buyerForgotEmail" class="text-neutral-900 text-lg mb-8 fw-medium">Enter your email address <span class="text-danger">*</span></label>
+                                <input type="email" class="common-input" id="buyerForgotEmail" placeholder="Enter Email">
+                            </div>
+                            <div class="mb-24 mt-48">
+                                <button type="submit" class="btn btn-main py-18 px-40">Submit</button>
+                                <button type="button" id="backToBuyerLogin" class="btn btn-secondary py-18 px-40">Back to Login</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Vendor Forgot Password Form -->
+                <div id="vendorForgotPasswordForm" class="d-none">
+                    <div class="border border-gray-100 hover-border-main-600 transition-1 rounded-16 px-24 py-40">
+                        <h6 class="text-xl mb-32">Vendor Forgot Password</h6>
+                        <form>
+                            <div class="mb-24">
+                                <label for="vendorForgotEmail" class="text-neutral-900 text-lg mb-8 fw-medium">Enter your email address <span class="text-danger">*</span></label>
+                                <input type="email" class="common-input" id="vendorForgotEmail" placeholder="Enter Email">
+                            </div>
+                            <div class="mb-24 mt-48">
+                                <button type="submit" class="btn btn-main py-18 px-40">Submit</button>
+                                <button type="button" id="backToVendorLogin" class="btn btn-secondary py-18 px-40">Back to Login</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Registration Modal -->
+<div class="modal fade" id="RegisterModal" tabindex="-1" aria-labelledby="RegisterModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="RegisterModalLabel">Registration</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Tabs -->
+                <ul class="nav common-tab nav-pills mb-3" id="registerTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link rounded active" id="buyer-register-tab" data-bs-toggle="tab" data-bs-target="#buyer-register" type="button" role="tab" aria-controls="buyer-register" aria-selected="true">Buyer Registration</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link rounded" id="vendor-register-tab" data-bs-toggle="tab" data-bs-target="#vendor-register" type="button" role="tab" aria-controls="vendor-register" aria-selected="false">Vendor Registration</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content mt-4" id="registerTabsContent">
+
+                    <!-- Buyer Registration Tab -->
+                    <div class="tab-pane fade show active" id="buyer-register" role="tabpanel" aria-labelledby="buyer-register-tab">
+                        <div class="border border-gray-100 hover-border-main-600 transition-1 rounded-16 px-24 py-40">
+                            <h6 class="text-xl mb-32">Buyer Registration</h6>
+                            <form id="buyerRegisterForm">
+                                <div class="row gy-4">
+
+                                    <div class="col-md-6">
+                                        <label for="firstName" class="text-neutral-900 text-lg mb-8 fw-medium">First Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="common-input" id="firstName" placeholder="Enter First Name" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="lastName" class="text-neutral-900 text-lg mb-8 fw-medium">Last Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="common-input" id="lastName" placeholder="Enter Last Name" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="email" class="text-neutral-900 text-lg mb-8 fw-medium">Mail <span class="text-danger">*</span></label>
+                                        <input type="email" class="common-input" id="email" placeholder="Enter Email Address" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="phone" class="text-neutral-900 text-lg mb-8 fw-medium">Phone <span class="text-danger">*</span></label>
+                                        <input type="text" class="common-input" id="phone" placeholder="Enter Phone Number" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="password" class="text-neutral-900 text-lg mb-8 fw-medium">Password <span class="text-danger">*</span></label>
+                                        <input type="password" class="common-input" id="password" placeholder="Enter Password" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="repeatPassword" class="text-neutral-900 text-lg mb-8 fw-medium">Repeat Password <span class="text-danger">*</span></label>
+                                        <input type="password" class="common-input" id="repeatPassword" placeholder="Repeat Password" required>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-main py-18 px-40 mt-10">Register</button>
+                            </form>
+
+                        </div>
+                    </div>
+
+                    <!-- DigitalShops Registration Tab -->
+                    <div class="tab-pane fade" id="vendor-register" role="tabpanel" aria-labelledby="vendor-register-tab">
+                        <div class="border border-gray-100 hover-border-main-600 transition-1 rounded-16 px-24 py-40">
+                            <h6 class="text-xl mb-32">Dig Registration</h6>
+                            <form id="vendorRegisterForm">
+
+                                <div class="row gy-4">
+                                    <div class="col-md-6">
+                                        <label for="businessName" class="text-neutral-900 text-lg mb-8 fw-medium">Business Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="common-input" id="businessName" placeholder="Enter Business Name" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="businessType" class="text-neutral-900 text-lg mb-8 fw-medium">H.P. / A.M. / A.R <span class="text-danger">*</span></label>
+                                        <input type="text" class="common-input" id="businessType" placeholder="Enter Business Type" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="firstName" class="text-neutral-900 text-lg mb-8 fw-medium">First Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="common-input" id="firstName" placeholder="Enter First Name" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="lastName" class="text-neutral-900 text-lg mb-8 fw-medium">Last Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="common-input" id="lastName" placeholder="Enter Last Name" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="email" class="text-neutral-900 text-lg mb-8 fw-medium">Mail <span class="text-danger">*</span></label>
+                                        <input type="email" class="common-input" id="email" placeholder="Enter Email Address" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="phone" class="text-neutral-900 text-lg mb-8 fw-medium">Phone <span class="text-danger">*</span></label>
+                                        <input type="text" class="common-input" id="phone" placeholder="Enter Phone Number" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="password" class="text-neutral-900 text-lg mb-8 fw-medium">Password <span class="text-danger">*</span></label>
+                                        <input type="password" class="common-input" id="password" placeholder="Enter Password" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="repeatPassword" class="text-neutral-900 text-lg mb-8 fw-medium">Repeat Password <span class="text-danger">*</span></label>
+                                        <input type="password" class="common-input" id="repeatPassword" placeholder="Repeat Password" required>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-main py-18 px-40 mt-10">Register</button>
+                            </form>
+                        </div>
+                    </div>
+
+                </div> <!-- /tab-content -->
+            </div>
+        </div>
+    </div>
+</div>

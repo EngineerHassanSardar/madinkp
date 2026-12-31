@@ -1,0 +1,405 @@
+﻿@await Component.InvokeAsync("Header")
+<!-- ========================= Breadcrumb Start =============================== -->
+<div class="breadcrumb py-26 bg-main-two-50">
+    <div class="container container-lg">
+        <div class="breadcrumb-wrapper flex-between flex-wrap gap-16">
+            <h6 class="mb-0">Vendor Dashboard</h6>
+            <ul class="flex-align gap-8 flex-wrap">
+                <li class="text-sm">
+                    <a href="/Home/Index"
+                       class="text-gray-900 flex-align gap-8 hover-text-main-600">
+                        <i class="ph ph-house"></i>
+                        Home
+                    </a>
+                </li>
+                <li class="flex-align">
+                    <i class="ph ph-caret-right"></i>
+                </li>
+                <li class="text-sm text-main-600">Account</li>
+                <li class="flex-align">
+                    <i class="ph ph-caret-right"></i>
+                </li>
+                <li class="text-sm text-main-600">Returning Products</li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- ========================= Breadcrumb End =============================== -->
+<!-- =============================== Account Section Start =========================== -->
+<section class="account py-80">
+    <div class="container container-lg">
+        <div class="row gy-4">
+            <div class="col-xl-3 col-lg-4">
+                <div class="vendor-two-details-wrapper flex flex-wrap items-start gap-24">
+                    @await Component.InvokeAsync("VendorSideMenu")
+                </div>
+            </div>
+            <div class="col-xl-9 col-lg-9">
+                <div class="card-wrapper">
+                    <div class="card-header" style="background-color: #d77907;">
+                        <ul class="nav nav-tabs nav-fill card-header-tabs" id="myTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link text-dark active" id="tab1-tab" data-bs-toggle="tab"
+                                        data-bs-target="#tab1" type="button" role="tab" aria-controls="tab1"
+                                        aria-selected="true" style="height: 60px;font-size: medium;">
+                                    Returning Products
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card p-10 mt-0 shadow rounded-12">
+                        <table id="purchase-history" class="display" style="width:100%">
+                            <thead>
+                                <tr class="bg-color-neutral text text-white">
+                                    <th>Vendor</th>
+                                    <th>Order</th>
+                                    <th>Date</th>
+                                    <th>Pcs</th>
+                                    <th>Total</th>
+                                    <th>Download Invoice</th>
+                                    <th>Filter</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Vendor Name</td>
+                                    <td>Order #12345</td>
+                                    <td>2024-11-12</td>
+                                    <td>100</td>
+                                    <td>PKR5000</td>
+                                    <td><button class="btn btn-sm btn-download">Download</button></td>
+                                    <td><button class="more-details-btn">More Details</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <style>
+                .card-wrapper {
+                    border: 1px solid transparent;
+                    border-radius: 12px;
+                    overflow: hidden;
+                    transition: all 0.3s ease-in-out;
+                }
+                    .card-wrapper:hover {
+                        border-color: #d77907; 
+                        box-shadow: 0 6px 16px rgba(215, 121, 7, 0.25);
+                    }
+                    .card-wrapper .card-header {
+                        margin-bottom: 0;
+                        border-bottom: 1px solid #ddd; 
+                    }
+
+                    .card-wrapper .card {
+                        margin-top: 0; 
+                        border: none; 
+                        border-radius: 0;
+                    }
+
+            </style>
+        </div>
+    </div>
+</section>
+<!-- =============================== Account Section End =========================== -->
+@await Component.InvokeAsync("Footer")
+@await Component.InvokeAsync("ShopingFlyCart")
+
+<!-- modal  -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header d-grid">
+                <h6 class="modal-title" id="exampleModalLabel">Purchase Recovery</h6>
+                <small>List of purchase products</small>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="card  p-10">
+                    <table id="purchase-recory" class="table table-striped align-middle">
+                        <thead class="table-info">
+                            <tr>
+                                <th scope="col">Product Name</th>
+                                <th scope="col">Qty</th>
+                                <th scope="col">Unit Price</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="d-flex align-items-center">
+                                    <img src="~/assets/vendor/images/products/brand-img8.png" alt="Product Image" class="rounded me-3">
+                                    <div>
+                                        <p class="fw-bold">Product Name</p>
+                                        <p class="mb-0 text-muted" style="font-size: 0.9em;">Small product details here</p>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="input-group">
+                                        <button class="btn btn-info btn-sm" onclick="decrementQty(this)">−</button>
+                                        <input type="text" class="form-control form-control-sm text-center" value="1" readonly>
+                                        <button class="btn btn-info btn-sm" onclick="incrementQty(this)">+</button>
+                                    </div>
+                                </td>
+                                <td>PKR10.00</td>
+                                <td>
+                                    <button class="btn btn-danger btn-sm">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="d-flex align-items-center">
+                                    <img src="~/assets/vendor/images/products/flash-sale-img2.png" alt="Product Image" class="rounded me-3">
+                                    <div>
+                                        <strong>Another Product</strong>
+                                        <p class="mb-0 text-muted" style="font-size: 0.9em;">More details about this product</p>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="input-group">
+                                        <button class="btn btn-info btn-sm" onclick="decrementQty(this)">−</button>
+                                        <input type="text" class="form-control form-control-sm text-center" value="2" readonly>
+                                        <button class="btn btn-info btn-sm" onclick="incrementQty(this)">+</button>
+                                    </div>
+                                </td>
+                                <td>PKR20.00</td>
+                                <td>
+                                    <button class="btn btn-danger btn-sm">Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+            <div class="modal-footer justify-content-between">
+                <div>
+                    <p class="mb-1"><strong class="text-dark">Unit Price:</strong> PKR10.00</p>
+                    <p class="mb-0"><strong class="text-dark">Subtotal:</strong> PKR20.00</p>
+                </div>
+                <button type="button" class="btn btn-main">Add to Cart</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- Modal -->
+<!-- Modal -->
+<div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <img src="~/assets/vendor/images/products/offer-img2.png" alt="Logo" class="me-3">
+                <div>
+                    <h6 class="modal-title" id="exampleModalLabel">Good Delivery Confirmation</h6>
+                    <p class="mb-1 text-dark">Order ID: 12345</p>
+                    <p class="mb-1 text-dark">Date: 2024-11-13</p>
+                    <p class="mb-0 text-dark">Products: 5 | Total: PKR100.00</p>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body">
+                <p class="text-muted">Please check the products carefully and update quantities or statuses as necessary.</p>
+
+                <!-- Product Table -->
+                <div class="table-responsive">
+                    <table id="delivery-confirm" class="table table-striped align-middle">
+                        <thead class="table-info">
+                            <tr>
+                                <th scope="col">Product Name</th>
+                                <th scope="col">Qty</th>
+                                <th scope="col"></th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Example Row 1: Full Quantity -->
+                            <tr>
+                                <td class="d-flex align-items-center">
+                                    <img src="~/assets/vendor/images/products/newsletter-img.png" alt="Product Image" class="rounded me-3">
+                                    <div>
+                                        <p class="fw-bold">Product Name</p>
+                                        <p class="mb-0 text-muted" style="font-size: 0.9em;">Product details here</p>
+                                    </div>
+                                </td>
+                                <td>
+                                    32
+                                </td>
+                                <td>
+                                    32
+                                </td>
+                                <td>
+                                    <button class="btn btn-secondary btn-sm">Confirmed</button>
+                                    <button class="btn btn-warning btn-sm">Edit</button>
+                                </td>
+                            </tr>
+
+                            <!-- Example Row 2: Partial Quantity with Status Buttons -->
+                            <tr>
+                                <td class="d-flex align-items-center">
+                                    <img src="~/assets/vendor/images/products/feature-img8 (1).png" alt="Product Image" class="rounded me-3">
+                                    <div>
+                                        <strong>Another Product</strong>
+                                        <p class="mb-0 text-muted" style="font-size: 0.9em;">More details about this product</p>
+                                    </div>
+                                </td>
+                                <td>
+                                    32
+                                </td>
+                                <td>
+                                    <div class="input-group">
+                                        <button class="btn btn-success btn-sm" onclick="decrementQty(this)">−</button>
+                                        <input type="text" class="form-control form-control-sm text-center" value="3" readonly>
+                                        <button class="btn btn-success btn-sm" onclick="incrementQty(this)">+</button>
+                                    </div>
+                                </td>
+                                <td>
+                                    <button class="btn btn-danger btn-sm">Damaged</button>
+                                    <button class="btn btn-main btn-sm">Success</button>
+                                    <button class="btn btn-dark mt-3 btn-sm">Doesn't Exist</button>
+                                </td>
+                            </tr>
+
+                            <!-- Add more rows as needed -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer d-flex justify-content-between">
+                <div class="mt-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="allProductsAvailable">
+                        <label class="form-check-label text-dark" for="allProductsAvailable">
+                            Finish - All products are available to order
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-main">Confirm Delivery</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Jquery js -->
+<script src="~/assets/vendor/js/jquery-3.7.1.min.js"></script>
+<!-- Bootstrap Bundle Js -->
+<script src="~/assets/vendor/js/boostrap.bundle.min.js"></script>
+<!-- Bootstrap Bundle Js -->
+<script src="~/assets/vendor/js/phosphor-icon.js"></script>
+<!-- Select 2 -->
+<script src="~/assets/vendor/js/select2.min.js"></script>
+<!-- Slick js -->
+<script src="~/assets/vendor/js/slick.min.js"></script>
+<!-- Slick js -->
+<script src="~/assets/vendor/js/count-down.js"></script>
+<!-- wow js -->
+<script src="~/assets/vendor/js/jquery-ui.js"></script>
+<script src="~/assets/vendor/js/cdn.dataTables.js"></script>
+
+<!-- main js -->
+<script src="~/assets/vendor/js/main.js"></script>
+
+
+<script>
+    // Initialize DataTable
+    const table = new DataTable('#purchase-history', {
+        data: [
+            { vendor: "Vendor A", order: "12345", date: "2024-11-12", pcs: "100", total: "PKR5000", invoice: "<button class='btn btn-sm btn-download align-center form-check-inline'><i class='bi bi-download'></i></button>" , filter: "<button class='more-details-btn btn btn-info btn-sm'>More Details</button>" },
+            { vendor: "Vendor B", order: "67890", date: "2024-11-13", pcs: "50", total: "PKR2500", invoice: "<button class='btn btn-sm btn-download align-center form-check-inline'><i class='bi bi-download'></i></button>", filter: "<button class='more-details-btn btn btn-info btn-sm'>More Details</button>" }
+        ],
+        // Add more data as needed
+        columns: [
+            { data: 'vendor' },
+            { data: 'order' },
+            { data: 'date' },
+            { data: 'pcs' },
+            { data: 'total' },
+            { data: 'invoice' },
+            { data: 'filter' }
+        ],
+        // Add more columns as needed
+        order: [[1, 'asc']], // Modify this based on the default ordering you prefer
+        processing: true, // Display loading indicator
+        serverSide: false // Disable server-side processing
+    });
+
+    // Handle "More Details" button click
+    $('#purchase-history tbody').on('click', '.more-details-btn', function () {
+        const tr = $(this).closest('tr');
+        const row = table.row(tr);
+        const rowData = row.data(); // Get the data for the clicked row
+
+        // Check if the row is already expanded to prevent adding it multiple times
+        if (tr.next().hasClass('product-details')) {
+            tr.next().remove();  // Remove the product details if already expanded
+        } else {
+            // Create the product details row
+            const productDetails = `
+                <tr class="product-details">
+                    <td colspan="7">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead class="table-success nestedtable">
+                                    <tr>
+                                        <th>Product Image</th>
+                                        <th>Quantity</th>
+                                        <th>Unit Price</th>
+                                        <th>Purchased on Sale</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="text-center pb-20"><img src="/assets/vendor/images/logo/logo.jpeg" alt="Product" width="50"></td>
+                                        <td>2</td>
+                                        <td>PKR100</td>
+                                        <td>Yes</td>
+                                        <td> Return Product</td>
+                                        <td> <div class="col-sm-6 col-xs-6">
+                                          <div class="form-check form-check-inline">
+                                             <input type="checkbox" class="form-check-input"style="border: 1px solid black; " id="Select">
+
+                                                        </div>
+                                                        </div> </td>
+                                         </tr>
+                                         <tr>
+                                        <td class="text-center pb-20"><img src="/assets/vendor/images/logo/logo.jpeg" alt="Product" width="50"></td>
+                                        <td>2</td>
+                                        <td>PKR100</td>
+                                        <td>Yes</td>
+                                        <td> Return Product</td>
+                                        <td> <div class="col-sm-6 col-xs-6">
+                                          <div class="form-check form-check-inline " >
+                                             <input type="checkbox" class="form-check-input" style="border: 1px solid black; " id="Select">
+
+                                                        </div>
+                                                        </div> </td>
+                                         </tr>
+                                    <!-- Add more products as needed -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="d-flex justify-content-left gap-2 mt-10">
+                            <button  class="yes-btn btn btn-success btn-sm">Approve</button>
+                            <button class="cancel-btn btn btn-danger btn-sm">Disapprove</button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+
+            // Insert the new row after the clicked row
+            tr.after(productDetails);
+        }
+    });
+</script>

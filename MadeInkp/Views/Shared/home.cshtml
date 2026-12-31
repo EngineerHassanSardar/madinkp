@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Title -->
+    <title> MadeInkp</title>
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="~/assets/home/images/logo/favicon.png">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="~/assets/home/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- select 2 -->
+    <link rel="stylesheet" href="~/assets/home/css/select2.min.css">
+    <!-- Slick -->
+    <link rel="stylesheet" href="~/assets/home/css/slick.css">
+    <!-- Wow -->
+    <link rel="stylesheet" href="~/assets/home/css/jquery-ui.css">
+    <!-- Main css -->
+    <link rel="stylesheet" href="~/assets/home/css/main.css">
+    <link rel="stylesheet" href="~/assets/home/css/image-align.css" asp-append-version="true">
+    <style>
+        body {
+            all: unset;
+            display: block;
+        }
+
+        header {
+            padding-bottom: 0 !important;
+        }
+
+    </style>
+</head>
+ <body> 
+
+   
+
+
+            @RenderBody()
+
+
+</body>
+
+<!-- Jquery js -->
+<script src="~/assets/home/js/jquery-3.7.1.min.js"></script>
+<!-- wow js -->
+<script src="~/assets/home/js/jquery-ui.js"></script>
+<!-- Bootstrap Bundle Js -->
+<script src="~/assets/home/js/bootstrap.bundle.min.js"></script>
+<!-- Bootstrap Bundle Js -->
+<script src="~/assets/home/js/phosphor-icon.js"></script>
+<!-- Select 2 -->
+<script src="~/assets/home/js/select2.min.js"></script>
+<!-- Slick js -->
+<script src="~/assets/home/js/slick.min.js"></script>
+<!-- Slick js -->
+<script src="~/assets/home/js/count-down.js"></script>
+
+@* dataTable *@
+<script src="~/assets/vendor/js/cdn.dataTables.js"></script>
+<!-- main js -->
+<script src="~/assets/home/js/main.js"></script>
+<script src="~/assets/home/js/pagination.js" asp-append-version="true"></script>
+<script>
+    $(document).ready(function() {
+        var menu = $('.menu-category-wrapper');
+        var header = $('.header');
+        var menuOffset = menu.offset().top;
+
+        $(window).on('scroll', function() {
+            if($(window).scrollTop() >= menuOffset) {
+                menu.addClass('sticky');
+                header.css('padding-bottom', menu.outerHeight() + 'px');
+            } else {
+                menu.removeClass('sticky');
+                header.css('padding-bottom', 0);
+            }
+        });
+    });
+</script>
+<script>
+         // Buyer "Forgot Password" flow
+    document.getElementById('buyerForgotPasswordLink').addEventListener('click', function (e) {
+        e.preventDefault();
+        document.getElementById('loginTabsContainer').classList.add('d-none');
+        document.getElementById('buyerForgotPasswordForm').classList.remove('d-none');
+    });
+
+    document.getElementById('backToBuyerLogin').addEventListener('click', function () {
+        document.getElementById('buyerForgotPasswordForm').classList.add('d-none');
+        document.getElementById('loginTabsContainer').classList.remove('d-none');
+    });
+
+    // Vendor "Forgot Password" flow
+    document.getElementById('vendorForgotPasswordLink').addEventListener('click', function (e) {
+        e.preventDefault();
+        document.getElementById('loginTabsContainer').classList.add('d-none');
+        document.getElementById('vendorForgotPasswordForm').classList.remove('d-none');
+    });
+
+    document.getElementById('backToVendorLogin').addEventListener('click', function () {
+        document.getElementById('vendorForgotPasswordForm').classList.add('d-none');
+        document.getElementById('loginTabsContainer').classList.remove('d-none');
+    });
+</script>
+@* </body> *@
+</html>

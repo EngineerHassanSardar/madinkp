@@ -1,0 +1,52 @@
+/* Uniform sizing for product photos */
+.feature-item__thumb{width:140px!important;height:140px!important;margin-inline:auto;position:relative;padding:0!important}
+.feature-item__thumb a{width:100%;height:100%;border-radius:50%;overflow:hidden}
+.feature-item__thumb img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;border-radius:50%}
+.feature-item__content h6{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.product-card__thumb{width:100%;height:200px!important;background:#fff;border-radius:12px;overflow:hidden}
+.product-card__thumb img{width:100%!important;height:100%!important;object-fit:contain}
+.product-card.style-two .product-card__thumb{width:140px;height:140px!important;flex-shrink:0}
+
+.w-90.h-90{overflow:hidden;background:#fff}
+.w-90.h-90 a{display:block;width:100%;height:100%}
+.w-90.h-90 img{width:100%;height:100%;object-fit:cover}
+
+.vendor-card{height:100%}
+img.vendor-card__logo{width:80px!important;height:80px!important;object-fit:cover;border-radius:50%;background:#fff;border:3px solid #fff}
+.vendor-card__item{width:56px!important;height:56px!important;overflow:hidden;flex-shrink:0}
+.vendor-card__item img{width:100%!important;height:100%!important;object-fit:cover;border-radius:50%}
+.vendor-card__list{flex-wrap:nowrap!important}
+
+.offer-card{height:100%}
+.offer-card__thumb img{width:200px!important;height:220px!important;object-fit:cover;border-radius:16px}
+.offer-card__logo{overflow:hidden}
+.offer-card__logo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+
+.hot-deals__thumb img,.delivery__man img,.delivery .col-md-4 img{width:100%;max-width:260px;aspect-ratio:1/1;object-fit:cover;border-radius:16px;margin-inline:auto;display:block}
+.banner-item__thumb img{width:100%;max-width:460px;aspect-ratio:4/3;object-fit:cover}
+
+img[src*="special-snacks-img"]{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+
+/* category slider */
+.feature-item__thumb{width:128px!important;height:128px!important;background:transparent!important}
+.feature-item__content h6{white-space:normal;font-size:16px!important}
+/* brands: equal tiles */
+.brand-item{height:160px;display:flex!important;align-items:center;justify-content:center;padding:0 8px}
+.brand-item img{width:150px!important;height:150px!important;object-fit:cover;border-radius:12px;background:#fff}
+/* delivery banner: both photos identical */
+.delivery .delivery__man{margin:0!important;position:static!important}
+.delivery .delivery__man img,.delivery .col-md-4 img{width:240px!important;height:240px!important;object-fit:contain;background:#fff;position:static!important;margin:0 auto!important}
+/* flash sales: equal cards */
+.flash-sales__slider .slick-track,.flash-sales-slider .slick-track{display:flex}
+.flash-sales__slider .slick-slide,.flash-sales-slider .slick-slide{height:auto}
+.flash-sales-item{height:100%;min-height:300px;padding:24px!important}
+.flash-sales-item__thumb{width:240px;height:240px;flex-shrink:0}
+.flash-sales-item__thumb img{width:100%!important;height:100%!important;object-fit:cover;border-radius:12px}
+.flash-sales-item__content h6{font-size:24px!important}
+.countdown:has(.days:empty){display:none}
+/* promo image in the tall card */
+img[src*="new-porducts"][src$=".jpg"]{max-width:100%}
+.special-snacks img[src*="new-porducts"],.special-snacks__thumb img{width:100%!important;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+
+img.promo-photo{width:100%!important;aspect-ratio:4/3;object-fit:cover;border-radius:12px}

@@ -1,0 +1,503 @@
+﻿<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+@await Component.InvokeAsync("Header")
+<!-- ========================= Breadcrumb Start =============================== -->
+<div class="breadcrumb py-26 bg-main-two-50">
+    <div class="container container-lg">
+        <div class="breadcrumb-wrapper flex-between flex-wrap gap-16">
+            <h6 class="mb-0">Contact</h6>
+            <ul class="flex-align gap-8 flex-wrap">
+                <li class="text-sm">
+                    <a href="index.html" class="text-gray-900 flex-align gap-8 hover-text-main-600">
+                        <i class="ph ph-house"></i>
+                        Home
+                    </a>
+                </li>
+                <li class="flex-align">
+                    <i class="ph ph-caret-right"></i>
+                </li>
+                <li class="text-sm text-main-600"> Contact </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- ========================= Breadcrumb End =============================== -->
+<!-- ============================ Contact Section Start ================================== -->
+<section class="account py-80">
+    <div class="container container-lg">
+        <!-- Profile Image and Upload -->
+        <div class="d-flex justify-content-center mb-4">
+            <div class="text-center">
+                <!-- Profile Image Preview -->
+                <label for="vendorImageInput" class="position-relative d-inline-block">
+                    <img id="vendorImagePreview"
+                         src="~/assets/vendor/images/profile.png"
+                         alt="Vendor Profile Image"
+                         class="img-fluid rounded-circle shadow mb-3 small-profile"
+                         style="object-fit: cover; cursor: pointer;">
+                    <span class="position-absolute bottom-0 end-0 bg-main text-white rounded-circle p-1 shadow"
+                          style="cursor:pointer; font-size: 12px;">
+                        <i class="bi bi-camera"></i>
+                    </span>
+                </label>
+
+                <!-- Hidden File Input -->
+                <input type="file" id="vendorImageInput" accept="image/*" class="d-none">
+
+                <!-- Upload Button -->
+                <button class="btn btn-outline-main btn-sm mt-2"
+                        onclick="document.getElementById('vendorImageInput').click();">
+                    Upload Vendor Image
+                </button>
+            </div>
+        </div>
+
+        <!-- CSS -->
+        <style>
+            .small-profile {
+                width: 80px;
+                height: 80px;
+            }
+
+            .large-profile {
+                width: 150px;
+                height: 150px;
+            }
+        </style>
+
+        <!-- Bootstrap Icons -->
+        <link rel="stylesheet"
+              href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+        <!-- JavaScript -->
+        <script>
+            const vendorInput = document.getElementById("vendorImageInput");
+            const vendorPreview = document.getElementById("vendorImagePreview");
+
+            vendorInput.addEventListener("change", () => {
+              const file = vendorInput.files[0];
+              if (file) {
+                vendorPreview.src = URL.createObjectURL(file);
+                vendorPreview.classList.remove("small-profile");
+                vendorPreview.classList.add("large-profile");
+              }
+            });
+        </script>
+
+        <div class="row">
+
+            <div class="col-md-12">
+                <!-- Profile Details -->
+                <div class="col-md-12">
+                    <div class="border border-gray-100 hover-border-main-600 transition-1 rounded-16 px-24 py-40">
+                        <h6 class="text-xl mb-32">Profile Details</h6>
+                        <form>
+                            <div class="row gy-4">
+                                <div class="col-md-4">
+                                    <label for="businessName" class="text-neutral-900 text-lg mb-8 fw-medium">Business Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="common-input" id="businessName" value="ABC">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="businessType" class="text-neutral-900 text-lg mb-8 fw-medium">H.P. / A.M. / A.R <span class="text-danger">*</span></label>
+                                    <input type="text" class="common-input" id="businessType" value="Phone">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="email" class="text-neutral-900 text-lg mb-8 fw-medium">Email <span class="text-danger">*</span></label>
+                                    <input type="email" class="common-input" id="email" value="buyer@gmail.com">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="address" class="text-neutral-900 text-lg mb-8 fw-medium">Address <span class="text-danger">*</span></label>
+                                    <input type="text" class="common-input" id="address" value="123 Main Street">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="city" class="text-neutral-900 text-lg mb-8 fw-medium">City <span class="text-danger">*</span></label>
+                                    <input type="text" class="common-input" id="city" value="New York">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="notes" class="text-neutral-900 text-lg mb-8 fw-medium">Notes (Floor/Entrance) <span class="text-danger">*</span></label>
+                                    <input type="text" class="common-input" id="notes" value="Floor 2, Apt 4B">
+                                </div>
+
+                            </div>
+                            <div class="mt-48 d-flex justify-content-end">
+                                <button type="submit" class="btn btn-main py-18 px-40 w-25">Update Profile</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Update Password Section -->
+                <div class="col-md-12 mt-40">
+                    <div class="border border-gray-100 hover-border-main-600 transition-1 rounded-16 px-24 py-40">
+                        <h6 class="text-xl mb-32">Update Password</h6>
+                        <form>
+                            <div class="row gy-4">
+                                <div class="col-md-4">
+                                    <label for="currentPassword" class="text-neutral-900 text-lg mb-8 fw-medium">Current Password <span class="text-danger">*</span></label>
+                                    <input type="password" class="common-input" id="currentPassword" placeholder="Enter current password">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="newPassword" class="text-neutral-900 text-lg mb-8 fw-medium">New Password <span class="text-danger">*</span></label>
+                                    <input type="password" class="common-input" id="newPassword" placeholder="Enter new password">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="confirmNewPassword" class="text-neutral-900 text-lg mb-8 fw-medium">Confirm New Password <span class="text-danger">*</span></label>
+                                    <input type="password" class="common-input" id="confirmNewPassword" placeholder="Confirm new password">
+                                </div>
+                            </div>
+                            <div class="mt-48 d-flex justify-content-end">
+                                <button type="submit" class="btn btn-main py-18 px-40 w-25">Update Password</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Subusers Section -->
+                <div class="col-md-12 mt-40">
+                    <div class="border border-gray-100 hover-border-main-600 transition-1 rounded-16 px-24 py-40">
+                        <h6 class="text-xl mb-32">Subusers</h6>
+                        <button type="button" class="btn btn-main py-12 px-24 mb-32" data-bs-toggle="modal" data-bs-target="#addSubuserModal">Add Subuser</button>
+                        <table id="user" class="table table-bordered text-center">
+                            <thead class="bg-main-100 text-main-700">
+                                <tr>
+                                    <th>First Name</th>
+                                    <th>Last Name</th>
+                                    <th>Email</th>
+                                    <th>Phone Number</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>John</td>
+                                    <td>Doe</td>
+                                    <td>john.doe@gmail.com</td>
+                                    <td>(123) 456-7890</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#editUserModal" style="background-color:#8aafc9">
+                                            <i class="bi bi-pencil"></i>
+                                        </button>
+                                       
+                                        <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Add Station Button -->
+                <div class="col-md-12 mt-40">
+                    <div class="border border-gray-100 hover-border-main-600 transition-1 rounded-16 px-24 py-40">
+                        <h6 class="text-xl mb-32">Stations</h6>
+                        <button type="button" class="btn btn-main py-12 px-24 mb-32" data-bs-toggle="modal" data-bs-target="#addStationModal">Add Station</button>
+                        <table id="profile" class="table table-bordered text-center">
+                            <thead class="bg-main-100 text-main-700">
+                                <tr>
+                                    <th>Station Name</th>
+                                    <th>Location</th>
+                                    <th>Manager</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Station 1</td>
+                                    <td>New York</td>
+                                    <td>John Smith</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#editUserModal" style="background-color:#8aafc9">
+                                            <i class="bi bi-pencil"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal"><i class="bi bi-trash"></i></button>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Station 2</td>
+                                    <td>Los Angeles</td>
+                                    <td>Jane Doe</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#editUserModal" style="background-color:#8aafc9">
+                                            <i class="bi bi-pencil"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal"><i class="bi bi-trash"></i></button>
+
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Subuser Modal -->
+        <div class="modal fade" id="addSubuserModal" tabindex="-1" aria-labelledby="addSubuserModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addSubuserModalLabel">Add Subuser</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-4">
+                            <label for="subuserFirstName" class="form-label">First Name</label>
+                            <input type="text" class="common-input" id="subuserFirstName" placeholder="Enter first name">
+                        </div>
+                        <div class="mb-4">
+                            <label for="subuserLastName" class="form-label">Last Name</label>
+                            <input type="text" class="common-input" id="subuserLastName" placeholder="Enter last name">
+                        </div>
+                        <div class="mb-4">
+                            <label for="subuserEmail" class="form-label">Email</label>
+                            <input type="email" class="common-input" id="subuserEmail" placeholder="Enter email address">
+                        </div>
+                        <div class="mb-4">
+                            <label for="subuserPhone" class="form-label">Phone Number</label>
+                            <input type="text" class="common-input" id="subuserPhone" placeholder="Enter phone number">
+                        </div>
+                        <div class="mb-4">
+                            <label for="subuserPassword" class="form-label">Password</label>
+                            <input type="password" class="common-input" id="subuserPassword" placeholder="Enter password">
+                        </div>
+                        <div class="mb-4">
+                            <label for="subuserConfirmPassword" class="form-label">Confirm Password</label>
+                            <input type="password" class="common-input" id="subuserConfirmPassword" placeholder="Confirm password">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary">Add Subuser</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Station Modal -->
+        <div class="modal fade" id="addStationModal" tabindex="-1" aria-labelledby="addStationModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addStationModalLabel">Add Station</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-4">
+                            <label for="stationName" class="form-label">Station Name</label>
+                            <input type="text" class="common-input" id="stationName" placeholder="Enter Station Name">
+                        </div>
+                        <div class="mb-4">
+                            <label for="stationLocation" class="form-label">Station Location</label>
+                            <input type="text" class="common-input" id="stationLocation" placeholder="Enter Station Location">
+                        </div>
+                        <div class="mb-4">
+                            <label for="stationManager" class="form-label">Station Manager</label>
+                            <input type="text" class="common-input" id="stationManager" placeholder="Enter Manager Name">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary">Add Station</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================ Contact Section End ================================== -->
+@await Component.InvokeAsync("Footer")
+@await Component.InvokeAsync("ShopingFlyCart")
+
+<!-- Edit User Modal -->
+<div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title" id="editUserModalLabel">Edit User</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editUserForm">
+                    <!-- Hidden User ID -->
+                    <input type="hidden" id="userId" name="userId">
+
+                    <div class="mb-3">
+                        <label for="editUserFirstName" class="form-label">First Name</label>
+                        <input type="text" class="form-control" id="editUserFirstName" name="firstName" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="editUserLastName" class="form-label">Last Name</label>
+                        <input type="text" class="form-control" id="editUserLastName" name="lastName" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="editUserEmail" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="editUserEmail" name="email" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="editUserPhoneNumber" class="form-label">Phone Number</label>
+                        <input type="text" class="form-control" id="editUserPhoneNumber" name="PhoneNumber" required>
+                    </div>
+
+                    <div class="text-end mt-10">
+                        <button type="submit" class="btn btn-main btn-sm">Update</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Confirm Update Modal -->
+<div class="modal fade" id="confirmUserUpdateModal" tabindex="-1" aria-labelledby="confirmUserUpdateModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title" id="confirmUserUpdateModalLabel">Confirm Update</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Do you want to update this User?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" id="confirmUserUpdateBtn" class="btn btn-main btn-sm">Yes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const editUserForm = document.getElementById("editUserForm");
+    const confirmUserUpdateBtn = document.getElementById("confirmUserUpdateBtn");
+
+    editUserForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const confirmModal = new bootstrap.Modal(document.getElementById("confirmUserUpdateModal"));
+      confirmModal.show();
+
+      confirmUserUpdateBtn.onclick = function() {
+        confirmModal.hide();
+        const userEditModal = bootstrap.Modal.getInstance(document.getElementById("editUserModal"));
+        if (userEditModal) userEditModal.hide();
+        editUserForm.submit();
+      };
+    });
+</script>
+<!--Edit User End -->
+<!-- Edit Station Modal -->
+<div class="modal fade" id="editStationModal" tabindex="-1" aria-labelledby="editStationModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title" id="editStationModalLabel">Edit Station</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editStationForm">
+                    <!-- Hidden Station ID -->
+                    <input type="hidden" id="stationId" name="stationId">
+
+                    <div class="mb-3">
+                        <label for="editStationName" class="form-label">Station Name</label>
+                        <input type="text" class="form-control" id="editStationName" name="stationName" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="editStationLocation" class="form-label">Location</label>
+                        <input type="text" class="form-control" id="editStationLocation" name="location" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="editStationDate" class="form-label">Manager</label>
+                        <input type="text" class="form-control" id="editStationDate" name="date" required>
+                    </div>
+
+                    <div class="text-end mt-10">
+                        <button type="submit" class="btn btn-main btn-sm">Update</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Confirm Update Modal -->
+<div class="modal fade" id="confirmStationUpdateModal" tabindex="-1" aria-labelledby="confirmStationUpdateModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title" id="confirmStationUpdateModalLabel">Confirm Update</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Do you want to update this Station?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" id="confirmStationUpdateBtn" class="btn btn-main btn-sm">Yes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const editStationForm = document.getElementById("editStationForm");
+    const confirmStationUpdateBtn = document.getElementById("confirmStationUpdateBtn");
+
+    editStationForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const confirmModal = new bootstrap.Modal(document.getElementById("confirmStationUpdateModal"));
+      confirmModal.show();
+
+      confirmStationUpdateBtn.onclick = function() {
+        confirmModal.hide();
+        const stationEditModal = bootstrap.Modal.getInstance(document.getElementById("editStationModal"));
+        if (stationEditModal) stationEditModal.hide();
+        editStationForm.submit();
+      };
+    });
+</script>
+<!--Station Modal End-->
+<!--Delete Modal-->
+
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h6 class="modal-title text-white" id="confirmDeleteModalLabel">Confirm Delete</h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to delete this?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" id="confirmDeleteBtn" class="btn btn-danger btn-sm">Yes, Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--Delete Modal End -->
+<!-- Jquery js -->
+<script src="~/assets/vendor/js/jquery-3.7.1.min.js"></script>
+<!-- Bootstrap Bundle Js -->
+<script src="~/assets/vendor/js/bootstrap.bundle.min.js"></script>
+<!-- Bootstrap Bundle Js -->
+<script src="~/assets/vendor/js/phosphor-icon.js"></script>
+<!-- Select 2 -->
+<script src="~/assets/vendor/js/select2.min.js"></script>
+<!-- Slick js -->
+<script src="~/assets/vendor/js/slick.min.js"></script>
+<!-- Slick js -->
+<script src="~/assets/vendor/js/count-down.js"></script>
+<!-- wow js -->
+<script src="~/assets/vendor/js/jquery-ui.js"></script>
+<script src="~/assets/vendor/vendor/js/cdn.dataTables.js"></script>
+<!-- main js -->
+<script src="~/assets/vendor/js/main.js"></script>

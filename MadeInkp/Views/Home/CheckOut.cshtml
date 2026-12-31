@@ -1,0 +1,644 @@
+﻿@await Component.InvokeAsync("Header")
+ <!-- ========================= Breadcrumb Start =============================== -->
+<div class="breadcrumb py-26 bg-main-two-50">
+    <div class="container container-lg">
+        <div class="breadcrumb-wrapper flex-between flex-wrap gap-16">
+            <h6 class="mb-0">Checkout</h6>
+            <ul class="flex-align gap-8 flex-wrap">
+                <li class="text-sm">
+                    <a href="/Home/Index" class="text-gray-900 flex-align gap-8 hover-text-main-600">
+                        <i class="ph ph-house"></i>
+                        Home
+                    </a>
+                </li>
+                <li class="flex-align">
+                    <i class="ph ph-caret-right"></i>
+                </li>
+                <li class="text-sm text-main-600"> Checkout </li>
+            </ul>
+        </div>
+    </div>
+</div>
+ <!-- ================================= Checkout Page Start ===================================== -->
+<style>
+    .payment-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        padding: 30px;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    @@media (min-width: 992px) {
+        .payment-card
+
+    {
+        /* width: 70%; */
+    }
+
+    }
+
+    .payment-option {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        margin-bottom: 10px;
+        background-color: #fff;
+        transition: 0.2s ease;
+    }
+
+        .payment-option:hover {
+            border-color: #007bff;
+            background-color: #f8f9ff;
+        }
+
+        .payment-option input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.1);
+        }
+
+        .payment-option img {
+            height: 25px;
+            margin-right: 8px;
+        }
+
+    .dropdown-content {
+        display: none;
+        padding: 16px;
+        margin-top: 10px;
+        border-top: 1px solid #ddd;
+        animation: fadeIn 0.3s ease;
+    }
+
+    @@keyframes fadeIn {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    .active-dropdown {
+        display: block;
+    }
+
+    .card-icons img {
+        height: 28px;
+        margin-right: 6px;
+    }
+
+    .form-control {
+        border-radius: 8px;
+       
+    }
+    .easy , .jazz{
+        max-width: 600px;
+        min-width: 200px;
+    }
+    .form-check-label {
+        font-size: 0.9rem;
+    }
+
+    /* Keep Right Side Same */
+    .checkout-sidebar {
+        background: transparent;
+    }
+
+    .border-gray-100 {
+        border-color: #e0e0e0 !important;
+    }
+
+    .bg-color-three {
+        background-color: #f8f9fa;
+    }
+
+    .btn-main {
+        background-color: #007bff;
+        color: white;
+    }
+
+        .btn-main:hover {
+            background-color: #0056b3;
+        }
+
+    .flex-between {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .rounded-8 {
+        border-radius: 8px;
+    }
+
+    .text-main-600 {
+        color: #007bff;
+    }
+    .easypaisa-dropdown{
+        background:white !important;
+    }
+    /* jazzcash */
+    .jazzcash-dropdown {
+        border: 1px solid #e0e0e0;
+        background:white !important;
+        transition: all 0.3s ease;
+    }
+
+        .jazzcash-dropdown:hover {
+            background: #f3f6ff;
+            border-color: #d32f2f;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .jazzcash-dropdown p,
+        .jazzcash-dropdown label {
+            font-size: 0.95rem;
+            color: #333;
+        }
+
+        .jazzcash-dropdown button {
+            font-weight: 500;
+            transition: 0.3s ease;
+        }
+
+            .jazzcash-dropdown button:hover {
+                background-color: #b71c1c;
+                border-color: #b71c1c;
+            }
+
+</style>
+<section class="checkout py-80">
+    <div class="container container-lg">
+      
+        <div class="row">
+            <div class="container py-5">
+                <div class="row justify-content-between">
+                    <!-- Left Side: Payment Methods -->
+                    <div class="col-lg-8">
+                        <div class="payment-card">
+                            <h5 class="mb-4 fw-bold">Payment methods</h5>
+                           
+                            <!-- Cash on delivery -->
+                            <div class="payment-option" data-target="#paypalDropdown">
+                                <input type="radio" name="paymentMethod" id="paypal" checked>
+                                <label for="paypal" class="d-flex align-items-center w-100 mb-0">
+                                    <img src="~/assets/home/images/shape/cashondelivery-icon.png" alt="cash on delivery">
+                                    <span>Cash on Delivery</span>
+                                </label>
+                            </div>
+                            <div class="dropdown-content row g-2 border rounded active-dropdown" id="paypalDropdown">
+                                <div class="col-12 d-flex align-items-start">
+                                    <i class="bi bi-cash-coin text-success me-2 fs-5"></i>
+                                    <span class=" text-sm text-heading px-1">You may pay cash to our courier upon receiving your parcel at the doorstep.</span>
+                                </div>
+                                <div class="col-12 d-flex align-items-start">
+                                    <i class="bi bi-truck text-primary me-2 fs-5"></i>
+                                    <span class=" text-sm text-heading px-1">Before agreeing to receive the parcel, check if your delivery status has been updated to <strong>‘Out for Delivery’</strong>.</span>
+                                </div>
+                                <div class="col-12 d-flex align-items-start">
+                                    <i class="bi bi-box-seam text-warning me-2 fs-5"></i>
+                                    <span class="text-sm text-heading px-1">Before receiving, confirm that the airway bill shows that the parcel is from <strong>MadeInkp</strong>.</span>
+                                </div>
+                                <div class="col-12 d-flex align-items-start">
+                                    <i class="bi bi-receipt-cutoff text-secondary me-2 fs-5"></i>
+                                    <span class="text-sm text-heading px-1">Before you make payment to the courier, confirm your <strong>order number</strong>, <strong>sender information</strong>, and <strong>tracking number</strong> on the parcel.</span>
+                                </div>
+                                <div class="col-12 d-flex align-items-start">
+                                    <i class="bi bi-info-circle text-danger me-2 fs-5"></i>
+                                    <span class="text-sm text-heading px-1">A <strong>Cash Payment fee of Rs. 500</strong> applies only to Cash on Delivery payment method. There is <strong>no extra fee</strong> when using other payment methods.</span>
+                                </div>
+                                <div class="col-sm-12 mt-20">
+                                    <button type="submit" class="btn btn-main py-10 px-10 rounded-4">Confirm Order</button>
+                                </div>
+                            </div>
+
+                            <!-- CARD OPTION -->
+                            <div class="payment-option" data-target="#cardDropdown">
+                                <input type="radio" name="paymentMethod" id="card">
+                                <label for="card" class="d-flex align-items-center w-100 mb-0">
+                                    <img src="~/assets/home/images/shape/card-icon.png" alt="Klarna">
+                                    <span>Card</span>
+                                </label>
+                            </div>
+                            <div id="cardDropdown" class="dropdown-content border rounded">
+                                <div class="card-icons mb-3">
+                                    <img src="~/assets/home/images/shape/visa-icon.png" alt="Visa" class="w-30 h-22">
+                                    <img src="~/assets/home/images/shape/mastre-card-icon.png" alt="Mastercard" class="w-30 h-22">
+                                    <img src="~/assets/home/images/shape/paypak-icon.png" alt="paypak" class="w-30 h-22">
+                                    <img src="~/assets/home/images/shape/1link-icon.png" alt="1link" class="w-30 h-22">
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-sm-6 col-xs-6">
+                                        <label for="creditCardNumber" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">
+                                            Credit Card Number <span class="text-danger text-xl line-height-1">*</span>
+                                        </label>
+                                        <input type="text" class="common-input px-16 py-14" id="creditCardNumber" maxlength="16" placeholder="Enter your credit card number">
+                                    </div>
+                                    <div class="col-sm-3 col-xs-6">
+                                        <label for="expiryDate" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">
+                                            Expiry Date <span class="text-danger text-xl line-height-1">*</span>
+                                        </label>
+                                        <input type="text" class="common-input px-16 py-14" id="expiryDate" placeholder="MM/YY">
+                                    </div>
+                                    <div class="col-sm-3 col-xs-6">
+                                        <label for="cvv" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">
+                                            CVV <span class="text-danger text-xl line-height-1">*</span>
+                                        </label>
+                                        <div style="position: relative; display: inline-block; width: 100%;">
+                                            <input type="text"
+                                                   class="common-input px-16 py-14"
+                                                   id="cvv"
+                                                   maxlength="3"
+                                                   placeholder="123"
+                                                   style="width: 100%;">
+                                            <img src="~/assets/home/images/icon/security-icon__2_-removebg-preview.png"
+                                                 alt="Secure Icon"
+                                                 style=" background-color:none; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); height: 20px; width: 20px; z-index: 10;">
+                                        </div>
+
+
+                                    </div>
+                                    <div class="col-sm-12">
+                                        <label for="cardholderName" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">
+                                            Cardholder Name <span class="text-danger text-xl line-height-1">*</span>
+                                        </label>
+                                        <input type="text" class="common-input px-16 py-14" id="cardholderName" placeholder="Enter cardholder name">
+                                    </div>
+                                    <div class="form-check mt-3">
+                                        <input class="form-check-input" type="checkbox" value="" id="rememberCard" checked>
+                                        <label class="form-check-label" for="rememberCard">
+                                            Remember this card for future use
+                                        </label>
+                                    </div>
+                                    <div class="col-sm-12 mt-20">
+                                        <button type="submit" class="btn btn-main py-10 px-10 rounded-4">Submit Payment</button>
+                                    </div>
+                                </div>
+                               
+                                @* <div class="mt-3">
+                                    <small class="text-muted">Billing address:</small>
+                                    <a href="#" class="float-end text-decoration-none">Same as shipping address</a>
+                                </div> *@
+                            </div>
+
+
+                            <!-- Wallet account -->
+                            <div class="payment-option" data-target="#walletDropdown">
+                                <input type="radio" name="paymentMethod" id="current">
+                                <label for="current" class="d-flex align-items-center w-100 mb-0">
+                                    <img src="~/assets/home/images/icon/wallet-icon.png" alt="current">
+                                    <span>Wallet</span>
+                                </label>
+                            </div>
+                            <!-- wallet Information Dropdown -->
+                            <div id="walletDropdown" class="easypaisa-dropdown dropdown-content border rounded-3 bg-light p-4 mt-3">
+                                <div class="mt-4">
+                                    <p class="text-gray-800 mb-3">
+                                        Your obligation balance is <strong>PKR680.00</strong>.
+                                    </p>
+                                    <div class="d-flex ">
+                                        <input type="checkbox" name="name" value="" />
+                                        <p class="text-gray-800 px-1">
+                                           You want to pay other amount from credit cart.
+                                        </p>
+                                    </div>
+                                
+                            </div>
+                            </div>
+
+
+                            <!-- easypaisa account -->
+                            <div class="payment-option" data-target="#easypaisaDropdown">
+                                <input type="radio" name="paymentMethod" id="klarna">
+                                <label for="klarna" class="d-flex align-items-center w-100 mb-0">
+                                    <img src="~/assets/home/images/icon/easypaisa-icon.png" alt="Klarna">
+                                    <span>Easypaisa</span>
+                                </label>
+                            </div>
+                            <!-- Easypaisa Information Dropdown -->
+                            <div id="easypaisaDropdown" class="easypaisa-dropdown dropdown-content border rounded-3 bg-light p-4 mt-3">
+                                <span class="text-sm text-heading">
+                                    <strong>  Easypaisa Payment Instructions</strong>
+                                </span>
+
+                                <span class="text-sm text-heading">
+                                    Experience easy payments – <strong>save your Easypaisa account as default method to pay!</strong>
+                                </span>
+                                <span class="text-sm text-heading">
+                                    Please ensure your Easypaisa account is <strong>Active</strong> and has sufficient balance.
+                                </span>
+
+                                <div class="row g-2">
+                                    <div class="col-12">
+                                        <div class="d-flex align-items-start">
+                                            <i class="bi bi-phone-vibrate text-success me-2 fs-5"></i>
+                                            <div>
+                                                <span class="text-sm text-heading p-1"> <strong>To confirm your payment after providing OTP:</strong></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Easypaisa App Approval -->
+                                    <div class="col-12 ms-4 mt-2">
+                                        <div class="d-flex align-items-start">
+                                            <i class="bi bi-app-indicator text-warning me-2 fs-6"></i>
+                                            <div>
+                                                <span class="text-sm text-heading px-1">
+                                                    <strong>Approve Payment in your Easypaisa App</strong><br>
+                                                    • Login to Easypaisa App and tap on payment notification to approve.<br>
+                                                    • If you miss the notification, go to <em>My Approvals</em> in side menu to confirm.
+                                            </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-wrap flex-md-nowrap gap-md-4 align-items-center">
+                                    <div class="col-sm-4 col-xs-6">
+                                    <label for="additionalAmount" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">
+                                        Easypaisa Number <span class="text-danger text-xl line-height-1">*</span>
+                                    </label>
+                                        <input type="text" class="common-input px-16 py-10" id="additionalAmount" placeholder="+923001234567 or 03001234567" maxlength="13" pattern="^(?:\+92\d{10}|0\d{10})$" required style="max-width:300px;">
+                                </div>
+                                <div class="col-sm-12 mt-20">
+                                    <button type="submit" class="btn btn-main py-10 px-10 rounded-4">Submit Payment</button>
+                                </div>
+                               </div>
+                            </div>
+
+
+                            <!-- JazzCash -->
+                            <div class="payment-option" data-target="#jazzcashDropdown">
+                                <input type="radio" name="paymentMethod" id="afterpay">
+                                <label for="afterpay" class="d-flex align-items-center w-100 mb-0">
+                                    <img src="~/assets/home/images/icon/jazzcash-icon.jpg" alt="Afterpay">
+                                    <span>JazzCash</span>
+                                </label>
+                            </div>
+                            <!-- JazzCash Payment Instructions -->
+                            <div id="jazzcashDropdown" class="dropdown-content jazzcash-dropdown border rounded-3 bg-light p-4 mt-3">
+                                <span class="text-sm text-heading">
+                                    <strong>  JazzCash Payment Instructions</strong>
+                               </span>
+
+                                <div class="row g-2">
+                                    <!-- Step 1 -->
+                                    <div class="col-12 d-flex align-items-start">
+                                        <div class="me-2 fs-5 text-danger">
+                                            <i class="bi bi-1-circle"></i>
+                                        </div>
+                                        <div>
+                                            <span class="text-sm text-heading px-1">
+                                                <strong>FOR JAZZ / WARID</strong><br>
+                                                ↳ Unlock your phone and you will receive an <strong>MPIN Input Prompt</strong>.
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Step 2 -->
+                                    <div class="col-12 d-flex align-items-start mt-2">
+                                        <div class="me-2 fs-5 text-danger">
+                                            <i class="bi bi-2-circle"></i>
+                                        </div>
+                                        <div>
+                                            <span class="text-sm text-heading px-1">
+                                                <strong>FOR OTHER NETWORKS</strong><br>
+                                                ↳ Log in to your <strong>JazzCash App</strong> and enter your <strong>MPIN</strong>.
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Note -->
+                                    <div class="col-12 d-flex align-items-start mt-3">
+                                        <i class="bi bi-info-circle text-primary me-2 fs-5 mb-1 "></i>
+                                        <span class="mb-0 text-sm text-heading px-1 ">
+                                            <strong>Note:</strong> Ensure your JazzCash account is <strong>Active</strong> and has sufficient balance.
+                                        </span>
+                                    </div>
+
+                                    <!-- JazzCash Account -->
+                                    <div class="d-flex flex-wrap flex-md-nowrap gap-md-4 align-items-center">
+                                    <div class="col-sm-4 col-xs-6">
+                                        <label for="additionalAmount" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">
+                                            JAzzCash Number <span class="text-danger text-xl line-height-1">*</span>
+                                        </label>
+                                            <input type="tel" class="common-input px-16 py-10" id="additionalAmount" placeholder="+923001234567 or 03001234567" maxlength="13" pattern="^(?:\+92|0)\d{10}$" required style="max-width:300px;">
+                                    </div>
+                                        <div class="col-sm-12 mt-20">
+                                         <button type="submit" class="btn btn-main py-10 px-10 rounded-4">Submit Payment</button>
+                                        </div>
+                                   </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Order Summary (DO NOT CHANGE) -->
+                    <div class="col-xl-3 col-lg-4">
+                        <div class="checkout-sidebar">
+                            <div class="bg-color-three rounded-8 p-24 text-center">
+                                <h5 class="text-gray-900 fw-bold">Order Summary</h5>
+                            </div>
+
+                            <div class="border border-gray-100 rounded-8 px-24 py-40 mt-24">
+                                <div class="mb-24 flex-between">
+                                    <span class="text-gray-900 fw-medium">Total:</span>
+                                    <span class="text-gray-900 fw-bold">PKR23,400.00</span>
+                                </div>
+                                <div class="mb-24 flex-between">
+                                    <span class="text-gray-900 fw-medium">VAT:</span>
+                                    <span class="text-gray-900 fw-bold">PKR0.00</span>
+                                </div>
+                                <div class="mb-24 flex-between">
+                                    <span class="text-gray-900 fw-medium">Discount:</span>
+                                    <span class="text-gray-900 fw-bold">PKR0.00</span>
+                                </div>
+                                <div class="mb-24 flex-between">
+                                    <span class="text-gray-900 fw-medium">Shipping:</span>
+                                    <span class="text-gray-900 fw-bold">Free</span>
+                                </div>
+                                <div class="flex-between">
+                                    <span class="text-gray-900 fw-medium">Subtotal:</span>
+                                    <span class="text-gray-900 fw-bold">PKR23,400.00</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-24">
+                                <button class="btn btn-secondary w-100 mb-16 rounded-8">Continue Shopping</button>
+                                <button class="btn btn-primary w-100 mb-16 rounded-8">Place Order</button>
+                            </div>
+
+                            <div class="mt-16">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="termsCheckbox">
+                                    <label class="form-check-label" for="termsCheckbox">
+                                        I have read and agree to the <a href="#" class="text-main-600">terms of use</a>.
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                const paymentOptions = document.querySelectorAll('.payment-option');
+                const dropdowns = document.querySelectorAll('.dropdown-content');
+               
+
+                paymentOptions.forEach(option => {
+                  option.addEventListener('click', () => {
+                    dropdowns.forEach(drop => drop.classList.remove('active-dropdown'));
+                    const target = document.querySelector(option.getAttribute('data-target'));
+                    if (target) target.classList.add('active-dropdown');
+                  });
+                });
+
+                               // ensure DOM loaded if script is in head; safe if placed at end of body
+                document.addEventListener("DOMContentLoaded", () => {
+                  const expiryInput = document.getElementById("expiryDate");
+                  if (!expiryInput) return; // guard if element missing
+
+                  expiryInput.addEventListener("input", (e) => {
+                    // use let because we'll modify it
+                    let value = e.target.value;
+
+                    // remove non-digits
+                    value = value.replace(/\D/g, "");
+
+                    // insert slash after 2 digits
+                    if (value.length > 2) {
+                      value = value.slice(0, 2) + "/" + value.slice(2, 4);
+                    }
+
+                    // limit to 5 chars (MM/YY)
+                    e.target.value = value.slice(0, 5);
+                  });
+
+                  // optional: validate month on blur
+                  expiryInput.addEventListener("blur", (e) => {
+                    const pattern = /^(0[1-9]|1[0-2])\/\d{2}$/;
+                    if (e.target.value && !pattern.test(e.target.value)) {
+                      // handle invalid (example: add class, show message, or focus)
+                      e.target.classList.add("is-invalid");
+                    } else {
+                      e.target.classList.remove("is-invalid");
+                    }
+                  });
+                });
+            </script>
+
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+            <!-- Right Side: Order Summary -->
+            @* <div class="col-xl-3 col-lg-4">
+                <div class="checkout-sidebar">
+                    <!-- Order Summary Title -->
+                    <div class="bg-color-three rounded-8 p-24 text-center">
+                        <h5 class="text-gray-900 fw-bold">Order Summary</h5>
+                    </div>
+
+                    <div class="border border-gray-100 rounded-8 px-24 py-40 mt-24">
+                        <!-- Summary Details -->
+                        <div class="mb-24 flex-between">
+                            <span class="text-gray-900 fw-medium">Total:</span>
+                            <span class="text-gray-900 fw-bold">PKR23,400.00</span>
+                        </div>
+                        <div class="mb-24 flex-between">
+                            <span class="text-gray-900 fw-medium">VAT:</span>
+                            <span class="text-gray-900 fw-bold">PKR0.00</span>
+                        </div>
+                        <div class="mb-24 flex-between">
+                            <span class="text-gray-900 fw-medium">Discount:</span>
+                            <span class="text-gray-900 fw-bold">PKR0.00</span>
+                        </div>
+                        <div class="mb-24 flex-between">
+                            <span class="text-gray-900 fw-medium">Shipping:</span>
+                            <span class="text-gray-900 fw-bold">Free</span>
+                        </div>
+                        <div class="flex-between">
+                            <span class="text-gray-900 fw-medium">Subtotal:</span>
+                            <span class="text-gray-900 fw-bold">PKR23,400.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Completion Buttons -->
+                    <div class="mt-24">
+                        <button class="btn btn-secondary w-100 mb-16 rounded-8">Continue Shopping</button>
+                        <button class="btn btn-primary w-100 mb-16 rounded-8">Place Order</button>
+                    </div>
+
+                    <!-- Terms of Use -->
+                    <div class="mt-16">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="termsCheckbox">
+                            <label class="form-check-label" for="termsCheckbox">
+                                I have read and agree to the <a href="#" class="text-main-600">terms of use</a>.
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div> *@
+        </div>
+    </div>
+
+</section>
+<!-- ================================= Checkout Page End ===================================== -->
+<!-- ========================== Shipping Section Start ============================ -->
+<section class="shipping mb-24" id="shipping">
+    <div class="container container-lg">
+        <div class="row gy-4">
+            <div class="col-xxl-3 col-sm-6">
+                <div class="shipping-item flex-align gap-16 rounded-16 bg-main-50 hover-bg-main-100 transition-2">
+                    <span class="w-56 h-56 flex-center rounded-circle bg-main-600 text-white text-32 flex-shrink-0"><i class="ph-fill ph-car-profile"></i></span>
+                    <div class="">
+                        <h6 class="mb-0">Free Shipping</h6>
+                        <span class="text-sm text-heading">Shop more, pay less — Free Shipping!</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-sm-6">
+                <div class="shipping-item flex-align gap-16 rounded-16 bg-main-50 hover-bg-main-100 transition-2">
+                    <span class="w-56 h-56 flex-center rounded-circle bg-main-600 text-white text-32 flex-shrink-0"><i class="ph-fill ph-hand-heart"></i></span>
+                    <div class="">
+                        <h6 class="mb-0"> 100% Satisfaction</h6>
+                        <span class="text-sm text-heading">We’re Not Happy Until You Are 100% Satisfaction!</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-sm-6">
+                <div class="shipping-item flex-align gap-16 rounded-16 bg-main-50 hover-bg-main-100 transition-2">
+                    <span class="w-56 h-56 flex-center rounded-circle bg-main-600 text-white text-32 flex-shrink-0"><i class="ph-fill ph-credit-card"></i></span>
+                    <div class="">
+                        <h6 class="mb-0"> Secure Payments</h6>
+                        <span class="text-sm text-heading">Shop Safely with Secure Payments.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-sm-6">
+                <div class="shipping-item flex-align gap-16 rounded-16 bg-main-50 hover-bg-main-100 transition-2">
+                    <span class="w-56 h-56 flex-center rounded-circle bg-main-600 text-white text-32 flex-shrink-0"><i class="ph-fill ph-chats"></i></span>
+                    <div class="">
+                        <h6 class="mb-0"> 24/7 Support</h6>
+                        <span class="text-sm text-heading">Professional Support, 24/7.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ========================== Shipping Section End ============================ -->
+@await Component.InvokeAsync("Footer")
+@await Component.InvokeAsync("ShopingFlyCart")
+@await Component.InvokeAsync("Chat")

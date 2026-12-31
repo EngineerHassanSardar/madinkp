@@ -1,0 +1,332 @@
+﻿@await Component.InvokeAsync("Header")
+<!-- ========================= Breadcrumb Start =============================== -->
+<div class="breadcrumb py-26 bg-main-two-50">
+    <div class="container container-lg">
+        <div class="breadcrumb-wrapper flex-between flex-wrap gap-16">
+            <h6 class="mb-0">Contact</h6>
+            <ul class="flex-align gap-8 flex-wrap">
+                <li class="text-sm">
+                    <a href="/Home/Index" class="text-gray-900 flex-align gap-8 hover-text-main-600">
+                        <i class="ph ph-house"></i>
+                        Home
+                    </a>
+                </li>
+                <li class="flex-align">
+                    <i class="ph ph-caret-right"></i>
+                </li>
+                <li class="text-sm text-main-600"> Contact </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- ========================= Breadcrumb End =============================== -->
+<!-- ============================ Contact Section Start ================================== -->
+<section class="account py-80">
+    <div class="container container-lg">
+        <!-- Profile Image and Upload -->
+        <div class="d-flex justify-content-center mb-4">
+            <div class="text-center">
+                <!-- Profile Image Preview -->
+                <label for="profileImageInput" class="position-relative d-inline-block">
+                    <img id="profileImagePreview"
+                         src="assets/images/profile-user.png"
+                         alt="Profile Image"
+                         class="img-fluid rounded-circle shadow mb-3 small-profile"
+                         style="object-fit: cover; cursor: pointer;width: 50px; height: 50px; align-items: left;">
+                    <span class="position-absolute bottom-0 end-0 bg-main text-white rounded-circle p-1 shadow" style="cursor:pointer; font-size: 12px;">
+                        <i class="bi bi-camera"></i>
+                    </span>
+                </label>
+
+                <!-- Hidden File Input -->
+                <input type="file" id="profileImageInput" accept="image/*" class="d-none">
+
+                <!-- Upload Button -->
+                <button class="btn btn-outline-main btn-sm mt-2" onclick="document.getElementById('profileImageInput').click();">
+                    Upload Image
+                </button>
+            </div>
+        </div>
+
+        <!-- JavaScript -->
+        <script>
+            const profileImageInput = document.getElementById('profileImageInput');
+            const previewImg = document.getElementById('profileImagePreview');
+
+            profileImageInput.addEventListener('change', (event) => {
+              const file = event.target.files[0];
+              if (file) {
+                previewImg.src = URL.createObjectURL(file);
+                previewImg.classList.remove('small-profile');
+                previewImg.classList.add('large-profile');
+              }
+            });
+        </script>
+
+        <!-- CSS -->
+        <style>
+            .small-profile {
+                width: 80px;
+                height: 80px;
+            }
+
+            .large-profile {
+                width: 150px;
+                height: 150px;
+            }
+        </style>
+
+
+
+
+        <!-- Bootstrap Icons -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+        <script>
+            // Preview uploaded image
+            const input = document.getElementById("profileImageInput");
+            const preview = document.getElementById("profileImagePreview");
+
+            input.addEventListener("change", () => {
+              const file = input.files[0];
+              if (file) {
+                const reader = new FileReader();
+                reader.onload = e => {
+                  preview.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+              }
+            });
+        </script>
+
+        <div class="row">
+
+            <div class="col-md-12">
+                <!-- Profile Details -->
+                <div class="col-md-12">
+                    <div class="border border-gray-100 hover-border-main-600 transition-1 rounded-16 px-24 py-40">
+                        <h6 class="text-xl mb-32">Profile Details</h6>
+                        <form>
+                            <div class="row gy-4">
+                                <div class="col-md-4">
+                                    <label for="businessName" class="text-neutral-900 text-lg mb-8 fw-medium">Business Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="common-input" id="businessName" value="ABC">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="businessType" class="text-neutral-900 text-lg mb-8 fw-medium">H.P. / A.M. / A.R <span class="text-danger">*</span></label>
+                                    <input type="text" class="common-input" id="businessType" value="Phone">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="email" class="text-neutral-900 text-lg mb-8 fw-medium">Email <span class="text-danger">*</span></label>
+                                    <input type="email" class="common-input" id="email" value="buyer@gmail.com">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="address" class="text-neutral-900 text-lg mb-8 fw-medium">Address <span class="text-danger">*</span></label>
+                                    <input type="text" class="common-input" id="address" value="123 Main Street">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="city" class="text-neutral-900 text-lg mb-8 fw-medium">City <span class="text-danger">*</span></label>
+                                    <input type="text" class="common-input" id="city" value="New York">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="notes" class="text-neutral-900 text-lg mb-8 fw-medium">Notes (Floor/Entrance) <span class="text-danger">*</span></label>
+                                    <input type="text" class="common-input" id="notes" value="Floor 2, Apt 4B">
+                                </div>
+
+                            </div>
+                            <div class="mt-48 d-flex justify-content-end">
+                                <button type="submit" class="btn btn-main py-18 px-40 w-25">Update Profile</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Update Password Section -->
+                <div class="col-md-12 mt-40">
+                    <div class="border border-gray-100 hover-border-main-600 transition-1 rounded-16 px-24 py-40">
+                        <h6 class="text-xl mb-32">Update Password</h6>
+                        <form>
+                            <div class="row gy-4">
+                                <div class="col-md-4">
+                                    <label for="currentPassword" class="text-neutral-900 text-lg mb-8 fw-medium">Current Password <span class="text-danger">*</span></label>
+                                    <input type="password" class="common-input" id="currentPassword" placeholder="Enter current password">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="newPassword" class="text-neutral-900 text-lg mb-8 fw-medium">New Password <span class="text-danger">*</span></label>
+                                    <input type="password" class="common-input" id="newPassword" placeholder="Enter new password">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="confirmNewPassword" class="text-neutral-900 text-lg mb-8 fw-medium">Confirm New Password <span class="text-danger">*</span></label>
+                                    <input type="password" class="common-input" id="confirmNewPassword" placeholder="Confirm new password">
+                                </div>
+                            </div>
+                            <div class="mt-48 d-flex justify-content-end">
+                                <button type="submit" class="btn btn-main py-18 px-40 w-25">Update Password</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+    @*             <!-- Subusers Section -->
+                <div class="col-md-12 mt-40">
+                    <div class="border border-gray-100 hover-border-main-600 transition-1 rounded-16 px-24 py-40">
+                        <h6 class="text-xl mb-32">Subusers</h6>
+                        <button type="button" class="btn btn-main py-12 px-24 mb-32" data-bs-toggle="modal" data-bs-target="#addSubuserModal">Add Subuser</button>
+                        <table id="user" class="table table-bordered text-center">
+                            <thead class="bg-main-100 text-main-700">
+                                <tr>
+                                    <th>First Name</th>
+                                    <th>Last Name</th>
+                                    <th>Email</th>
+                                    <th>Phone Number</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>John</td>
+                                    <td>Doe</td>
+                                    <td>john.doe@gmail.com</td>
+                                    <td>(123) 456-7890</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-edit" data-bs-toggle="modal" data-bs-target="#editUserModal"><i class="bi bi-pencil"></i> </button>
+                                        <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Add Station Button -->
+                <div class="col-md-12 mt-40">
+                    <div class="border border-gray-100 hover-border-main-600 transition-1 rounded-16 px-24 py-40">
+                        <h6 class="text-xl mb-32">Stations</h6>
+                        <button type="button" class="btn btn-main py-12 px-24 mb-32" data-bs-toggle="modal" data-bs-target="#addStationModal">Add Station</button>
+                        <table id="profile" class="table table-bordered text-center">
+                            <thead class="bg-main-100 text-main-700">
+                                <tr>
+                                    <th>Station Name</th>
+                                    <th>Location</th>
+                                    <th>Manager</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Station 1</td>
+                                    <td>New York</td>
+                                    <td>John Smith</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-edit" data-bs-toggle="modal" data-bs-target="#editStationModal"><i class="bi bi-pencil"></i> </button>
+                                        <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal"><i class="bi bi-trash"></i></button>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Station 2</td>
+                                    <td>Los Angeles</td>
+                                    <td>Jane Doe</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-edit" data-bs-toggle="modal" data-bs-target="#editStationModal"><i class="bi bi-pencil"></i> </button>
+                                        <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal"><i class="bi bi-trash"></i></button>
+
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Subuser Modal -->
+        <div class="modal fade" id="addSubuserModal" tabindex="-1" aria-labelledby="addSubuserModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addSubuserModalLabel">Add Subuser</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-4">
+                            <label for="subuserFirstName" class="form-label">First Name</label>
+                            <input type="text" class="common-input" id="subuserFirstName" placeholder="Enter first name">
+                        </div>
+                        <div class="mb-4">
+                            <label for="subuserLastName" class="form-label">Last Name</label>
+                            <input type="text" class="common-input" id="subuserLastName" placeholder="Enter last name">
+                        </div>
+                        <div class="mb-4">
+                            <label for="subuserEmail" class="form-label">Email</label>
+                            <input type="email" class="common-input" id="subuserEmail" placeholder="Enter email address">
+                        </div>
+                        <div class="mb-4">
+                            <label for="subuserPhone" class="form-label">Phone Number</label>
+                            <input type="text" class="common-input" id="subuserPhone" placeholder="Enter phone number">
+                        </div>
+                        <div class="mb-4">
+                            <label for="subuserPassword" class="form-label">Password</label>
+                            <input type="password" class="common-input" id="subuserPassword" placeholder="Enter password">
+                        </div>
+                        <div class="mb-4">
+                            <label for="subuserConfirmPassword" class="form-label">Confirm Password</label>
+                            <input type="password" class="common-input" id="subuserConfirmPassword" placeholder="Confirm password">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary">Add Subuser</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Station Modal -->
+        <div class="modal fade" id="addStationModal" tabindex="-1" aria-labelledby="addStationModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addStationModalLabel">Add Station</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-4">
+                            <label for="stationName" class="form-label">Station Name</label>
+                            <input type="text" class="common-input" id="stationName" placeholder="Enter Station Name">
+                        </div>
+                        <div class="mb-4">
+                            <label for="stationLocation" class="form-label">Station Location</label>
+                            <input type="text" class="common-input" id="stationLocation" placeholder="Enter Station Location">
+                        </div>
+                        <div class="mb-4">
+                            <label for="stationManager" class="form-label">Station Manager</label>
+                            <input type="text" class="common-input" id="stationManager" placeholder="Enter Manager Name">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary">Add Station</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> *@
+</section>
+
+<!-- ============================ Contact Section End ================================== -->
+<style>
+    .btn-edit {
+        background-color: #8aafc9;
+        color: #fff;
+        border: none;
+    }
+
+        .btn-edit:hover {
+            background-color: #85b3d6; 
+            color: #fff; 
+        }
+</style>
+@await Component.InvokeAsync("Footer")
+@await Component.InvokeAsync("ShopingFlyCart")
+@await Component.InvokeAsync("Chat")

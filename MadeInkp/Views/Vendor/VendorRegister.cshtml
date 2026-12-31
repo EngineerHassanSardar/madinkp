@@ -1,0 +1,209 @@
+﻿@await Component.InvokeAsync("Header")
+<!-- ========================= Breadcrumb Start =============================== -->
+<div class="breadcrumb py-26 bg-main-two-50">
+    <div class="container container-lg">
+        <div class="breadcrumb-wrapper flex-between flex-wrap gap-16">
+            <h6 class="mb-0">My Account</h6>
+            <ul class="flex-align gap-8 flex-wrap">
+                <li class="text-sm">
+                    <a href="index.html" class="text-gray-900 flex-align gap-8 hover-text-main-600">
+                        <i class="ph ph-house"></i>
+                        Home
+                    </a>
+                </li>
+                <li class="flex-align">
+                    <i class="ph ph-caret-right"></i>
+                </li>
+                <li class="text-sm text-main-600"> Account </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- ========================= Breadcrumb End =============================== -->
+<!-- =============================== Account Section Start =========================== -->
+<section class="account py-80">
+    <div class="container container-lg">
+        <form id="vendorForm">
+            <div class="row gy-4">
+
+
+
+                <!-- First Part: Vendor Registration Form -->
+                <div class="col-md-8" id="initialForm">
+                    <div class="border border-gray-100 hover-border-main-600 transition-1 rounded-16 px-24 py-40">
+                        <h6 class="text-xl mb-32">Vendor Register</h6>
+                        <div class="row gy-4">
+                            <div class="col-md-6">
+                                <label for="businessName" class="text-neutral-900 text-lg mb-8 fw-medium">Business Name <span class="text-danger">*</span></label>
+                                <input type="text" class="common-input" id="businessName" placeholder="Enter Business Name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="businessType" class="text-neutral-900 text-lg mb-8 fw-medium">H.P. / A.M. / A.R <span class="text-danger">*</span></label>
+                                <input type="text" class="common-input" id="businessType" placeholder="Enter Business Type" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="firstName" class="text-neutral-900 text-lg mb-8 fw-medium">First Name <span class="text-danger">*</span></label>
+                                <input type="text" class="common-input" id="firstName" placeholder="Enter First Name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="lastName" class="text-neutral-900 text-lg mb-8 fw-medium">Last Name <span class="text-danger">*</span></label>
+                                <input type="text" class="common-input" id="lastName" placeholder="Enter Last Name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="text-neutral-900 text-lg mb-8 fw-medium">Mail <span class="text-danger">*</span></label>
+                                <input type="email" class="common-input" id="email" placeholder="Enter Email Address" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="phone" class="text-neutral-900 text-lg mb-8 fw-medium">Phone <span class="text-danger">*</span></label>
+                                <input type="text" class="common-input" id="phone" placeholder="Enter Phone Number" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="password" class="text-neutral-900 text-lg mb-8 fw-medium">Password <span class="text-danger">*</span></label>
+                                <input type="password" class="common-input" id="password" placeholder="Enter Password" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="repeatPassword" class="text-neutral-900 text-lg mb-8 fw-medium">Repeat Password <span class="text-danger">*</span></label>
+                                <input type="password" class="common-input" id="repeatPassword" placeholder="Repeat Password" required>
+                            </div>
+                        </div>
+                        <div class="form-check common-check mt-24">
+                            <input class="form-check-input" type="checkbox" id="terms" required>
+                            <label class="form-check-label" for="terms">
+                                I agree to the <a href="#" class="text-main-600 text-decoration-underline">terms of use</a>
+                            </label>
+                        </div>
+                        <div class="mt-48 d-flex justify-content-end">
+                            <button type="button" class="btn btn-main py-18 px-40 w-25" onclick="validateAndShowNext()">Next</button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Second Part: Additional Fields -->
+                <div class="col-md-8 d-none" id="additionalForm">
+                    <div class="border border-gray-100 hover-border-main-600 transition-1 rounded-16 px-24 py-40">
+                        <h6 class="text-xl mb-32">Additional Details</h6>
+                        <div class="row gy-4">
+                            <div class="col-md-6">
+                                <label for="businessTypeDetails" class="text-neutral-900 text-lg mb-8 fw-medium">Type of Business <span class="text-danger">*</span></label>
+                                <select class="common-input" id="businessTypeDetails" required>
+                                    <option value="">Select Business Type</option>
+                                    <option value="Retail">Retail</option>
+                                    <option value="Wholesale">Wholesale</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="category" class="text-neutral-900 text-lg mb-8 fw-medium">Category <span class="text-danger">*</span></label>
+                                <select class="common-input" id="category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Electronics">Electronics</option>
+                                    <option value="Fashion">Fashion</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="licenseNumber" class="text-neutral-900 text-lg mb-8 fw-medium">License Number</label>
+                                <input type="text" class="common-input" id="licenseNumber" placeholder="Enter License Number">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="slogan" class="text-neutral-900 text-lg mb-8 fw-medium">Slogan</label>
+                                <input type="text" class="common-input" id="slogan" placeholder="Enter Slogan">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="addressDetails" class="text-neutral-900 text-lg mb-8 fw-medium">Address <span class="text-danger">*</span></label>
+                                <input type="text" class="common-input" id="addressDetails" placeholder="Enter Address" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="cityDetails" class="text-neutral-900 text-lg mb-8 fw-medium">City <span class="text-danger">*</span></label>
+                                <input type="text" class="common-input" id="cityDetails" placeholder="Enter City" required>
+                            </div>
+                        </div>
+                        <div class="mt-48 d-flex justify-content-end">
+                            <button type="submit" class="btn btn-main py-18 px-40 w-25">Submit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Section -->
+                <div class="col-md-4">
+                    <div class="h-100 d-flex align-items-center justify-content-center">
+                        <img src="../assets/images/steps.png" alt="Register Image" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+<script>
+    function validateAndShowNext() {
+        const initialForm = document.querySelector('#initialForm');
+        const additionalForm = document.querySelector('#additionalForm');
+
+        const requiredFields = initialForm.querySelectorAll('input[required]');
+        let isValid = true;
+
+        requiredFields.forEach((field) => {
+            if (!field.value.trim()) {
+                isValid = false;
+                field.classList.add('is-invalid');
+            } else {
+                field.classList.remove('is-invalid');
+            }
+        });
+
+        if (isValid) {
+            initialForm.classList.add('d-none');
+            additionalForm.classList.remove('d-none');
+        }
+    }
+</script>
+
+
+<!-- =============================== Account Section End =========================== -->
+<!-- ========================== Shipping Section Start ============================ -->
+<section class="shipping mb-24" id="shipping">
+    <div class="container container-lg">
+        <div class="row gy-4">
+            <div class="col-xxl-3 col-sm-6">
+                <div class="shipping-item flex-align gap-16 rounded-16 bg-main-50 hover-bg-main-100 transition-2">
+                    <span class="w-56 h-56 flex-center rounded-circle bg-main-600 text-white text-32 flex-shrink-0"><i class="ph-fill ph-car-profile"></i></span>
+                    <div class="">
+                        <h6 class="mb-0">Free Shipping</h6>
+                        <span class="text-sm text-heading">Free shipping all over the US</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-sm-6">
+                <div class="shipping-item flex-align gap-16 rounded-16 bg-main-50 hover-bg-main-100 transition-2">
+                    <span class="w-56 h-56 flex-center rounded-circle bg-main-600 text-white text-32 flex-shrink-0"><i class="ph-fill ph-hand-heart"></i></span>
+                    <div class="">
+                        <h6 class="mb-0"> 100% Satisfaction</h6>
+                        <span class="text-sm text-heading">Free shipping all over the US</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-sm-6">
+                <div class="shipping-item flex-align gap-16 rounded-16 bg-main-50 hover-bg-main-100 transition-2">
+                    <span class="w-56 h-56 flex-center rounded-circle bg-main-600 text-white text-32 flex-shrink-0"><i class="ph-fill ph-credit-card"></i></span>
+                    <div class="">
+                        <h6 class="mb-0"> Secure Payments</h6>
+                        <span class="text-sm text-heading">Free shipping all over the US</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-sm-6">
+                <div class="shipping-item flex-align gap-16 rounded-16 bg-main-50 hover-bg-main-100 transition-2">
+                    <span class="w-56 h-56 flex-center rounded-circle bg-main-600 text-white text-32 flex-shrink-0"><i class="ph-fill ph-chats"></i></span>
+                    <div class="">
+                        <h6 class="mb-0"> 24/7 Support</h6>
+                        <span class="text-sm text-heading">Free shipping all over the US</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ========================== Shipping Section End ============================ -->
+@await Component.InvokeAsync("Footer")
+@await Component.InvokeAsync("ShopingFlyCart")
+

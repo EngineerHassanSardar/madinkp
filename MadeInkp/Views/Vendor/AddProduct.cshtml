@@ -1,0 +1,283 @@
+﻿
+@await Component.InvokeAsync("Header")
+@* <!-- ========================= Breadcrumb Start =============================== -->
+<div class="breadcrumb py-26 bg-main-two-50">
+    <div class="container container-lg">
+        <div class="breadcrumb-wrapper flex-between flex-wrap gap-16">
+            <h6 class="mb-0">Vendor Dashboard</h6>
+            <ul class="flex-align gap-8 flex-wrap">
+                <li class="text-sm">
+                    <a href="index.html"
+                       class="text-gray-900 flex-align gap-8 hover-text-main-600">
+                        <i class="ph ph-house"></i>
+                        Home
+                    </a>
+                </li>
+                <li class="flex-align">
+                    <i class="ph ph-caret-right"></i>
+                </li>
+                <li class="text-sm text-main-600">Account</li>
+            </ul>
+            <li class="flex-align">
+                <i class="ph ph-caret-right"></i>
+            </li>
+            <li class="text-sm text-main-600">Add Product</li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- ========================= Breadcrumb End =============================== --> *@
+<!-- =============================== Account Section Start =========================== -->
+<section class="account py-80">
+    <div class="container container-lg">
+        <div class="row gy-4">
+            <div class="col-xl-3 col-lg-4 col-12">
+                <div class="vendor-two-details-wrapper flex flex-wrap items-start gap-24">
+                    @await Component.InvokeAsync("VendorSideMenu")
+                </div>
+            </div>
+            <div class="col-xl-9 col-lg-9">
+                <div class="container py-5">
+
+                    <div class="row contact-box border border-gray-100 rounded-16 px-24 gy-4">
+
+                        <h6>Add Product</h6>
+                        <!-- Product SKU -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="sku" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Product SKU <span class="text-danger text-xl line-height-1">*</span></label>
+                            <input type="text" class="common-input px-16" id="sku" placeholder="Enter Product SKU" required>
+                        </div>
+
+                        <!-- Product Name -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="productName" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Product Name <span class="text-danger text-xl line-height-1">*</span></label>
+                            <input type="text" class="common-input px-16" id="productName" placeholder="Enter Product Name" required>
+                        </div>
+
+                        <!-- Category -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="category" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Category <span class="text-danger text-xl line-height-1">*</span></label>
+                            <select class="common-input px-16" id="category" required>
+                                <option selected>Choose Category</option>
+                                <option value="1">Category 1</option>
+                                <option value="2">Category 2</option>
+                            </select>
+                        </div>
+
+                        <!-- Product Description -->
+                        <div class="col-sm-12">
+                            <label for="productDescription" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Product Description <span class="text-danger text-xl line-height-1">*</span></label>
+                            <textarea class="common-input px-16" id="productDescription" rows="3" placeholder="Enter product description" required></textarea>
+                        </div>
+
+                        <!-- Listed Price -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="listedPrice" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Listed Price <span class="text-danger text-xl line-height-1">*</span></label>
+                            <input type="number" class="common-input px-16" id="listedPrice" placeholder="Enter listed price" required>
+                        </div>
+
+                        <!-- Offered Price -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="offeredPrice" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Offered Price <span class="text-danger text-xl line-height-1">*</span></label>
+                            <input type="number" class="common-input px-16" id="offeredPrice" placeholder="Enter offered price" required>
+                        </div>
+
+                        <!-- Need to Add VAT -->
+                        <div class="col-sm-6 col-xs-6">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="addVat">
+                                <label class="form-check-label" for="addVat">Need to add VAT</label>
+                            </div>
+                        </div>
+
+                        <!-- Manufacturer -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="manufacturer" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Manufacturer <span class="text-danger text-xl line-height-1">*</span></label>
+                            <input type="text" class="common-input px-16" id="manufacturer" placeholder="Enter Manufacturer Name" required>
+                        </div>
+
+                        <!-- Made In -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="madeIn" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Made In <span class="text-danger text-xl line-height-1">*</span></label>
+                            <input type="text" class="common-input px-16" id="madeIn" placeholder="Enter country of origin" required>
+                        </div>
+
+                        <!-- Kosher History -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="kosherHistory" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Kosher History <span class="text-danger text-xl line-height-1">*</span></label>
+                            <input type="text" class="common-input px-16" id="kosherHistory" placeholder="Enter kosher history" required>
+                        </div>
+
+                        <!-- Kosher Type -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="kosherType" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Kosher Type <span class="text-danger text-xl line-height-1">*</span></label>
+                            <input type="text" class="common-input px-16" id="kosherType" placeholder="Enter kosher type" required>
+                        </div>
+
+                        <!-- Units -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="units" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Units <span class="text-danger text-xl line-height-1">*</span></label>
+                            <input type="number" class="common-input px-16" id="units" placeholder="Enter number of units" required>
+                        </div>
+
+                        <!-- Size Amount per Unit -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="sizeAmount" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Size Amount per Unit <span class="text-danger text-xl line-height-1">*</span></label>
+                            <input type="number" class="common-input px-16" id="sizeAmount" placeholder="Enter size amount per unit" required>
+                        </div>
+
+                        <!-- Units per Package -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="unitsPerPackage" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Units per Package <span class="text-danger text-xl line-height-1">*</span></label>
+                            <input type="number" class="common-input px-16" id="unitsPerPackage" placeholder="Enter units per package" required>
+                        </div>
+
+                        <!-- Current Quantity -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="currentQuantity" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Current Quantity <span class="text-danger text-xl line-height-1">*</span></label>
+                            <input type="number" class="common-input px-16" id="currentQuantity" placeholder="Enter current quantity" required>
+                        </div>
+
+                        <!-- Minimum Orders -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="minimumOrders" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Minimum Orders <span class="text-danger text-xl line-height-1">*</span></label>
+                            <input type="number" class="common-input px-16" id="minimumOrders" placeholder="Enter minimum orders" required>
+                        </div>
+
+                        <!-- Marking -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="marking" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Marking <span class="text-danger text-xl line-height-1">*</span></label>
+                            <input type="text" class="common-input px-16" id="marking" placeholder="Enter marking information" required>
+                        </div>
+
+                        <!-- Status -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="status" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Status <span class="text-danger text-xl line-height-1">*</span></label>
+                            <select class="common-input px-16" id="status" required>
+                                <option selected>Choose Status</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+
+                        <!-- Inventory Management Type -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="inventoryType" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Inventory Management Type <span class="text-danger text-xl line-height-1">*</span></label>
+                            <div class="form-check">
+                                <input type="radio" class="form-check-input" name="inventoryType" id="manual" value="manual" required>
+                                <label class="form-check-label" for="manual">Manual</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="radio" class="form-check-input" name="inventoryType" id="synchronized" value="synchronized" required>
+                                <label class="form-check-label" for="synchronized">Synchronized</label>
+                            </div>
+                        </div>
+
+                        <!-- Enable Date Selection -->
+                        <div class="col-sm-6 col-xs-6">
+                            <div class="form-check">
+                                <input type="radio" class="form-check-input" id="enableDateSelection" name="dateSelection" required>
+                                <label class="form-check-label" for="enableDateSelection">Enable Date Selection</label>
+                            </div>
+                        </div>
+
+                        <!-- Mark as Started Date -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="startedDate" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Mark as Started Date</label>
+                            <input type="date" class="common-input px-16" id="startedDate">
+                        </div>
+
+                        <!-- Mark as Ended Date -->
+                        <div class="col-sm-6 col-xs-6">
+                            <label for="endedDate" class="flex-align gap-4 text-sm font-heading-two text-gray-900 fw-semibold mb-4">Mark as Ended Date</label>
+                            <input type="date" class="common-input px-16" id="endedDate">
+                        </div>
+
+                        <!-- Checkboxes -->
+                        <div style="white-space: nowrap;" class="col-sm-6 d-flex justify-content-between align-items-center col-xs-6">
+                            <div class="form-check me-3">
+                                <input type="checkbox" class="form-check-input" id="published">
+                                <label class="form-check-label" for="published"> Published </label>
+                            </div>
+                            <div class="form-check me-3">
+                                <input type="checkbox" class="form-check-input" id="markAsNew">
+                                <label class="form-check-label" for="markAsNew"> Mark as New </label>
+                            </div>
+                            <div class="form-check me-3">
+                                <input type="checkbox" class="form-check-input" id="hotSale">
+                                <label class="form-check-label" for="hotSale"> Hot Sale </label>
+                            </div>
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="limitedToStore">
+                                <label class="form-check-label" for="limitedToStore"> Limited to Store </label>
+                            </div>
+                        </div>
+
+
+                        <!-- Save Button -->
+                        <div class="col-sm-12 my-10">
+                            <button type="submit" class="btn btn-main py-18 px-32 rounded-8">Save Product</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+<!-- =============================== Account Section End =========================== -->
+<!-- ========================== Shipping Section Start ============================ -->
+<section class="shipping mb-24" id="shipping">
+    <div class="container container-lg">
+        <div class="row gy-4">
+            <div class="col-xxl-3 col-sm-6">
+                <div class="shipping-item flex-align gap-16 rounded-16 bg-main-50 hover-bg-main-100 transition-2">
+                    <span class="w-56 h-56 flex-center rounded-circle bg-main-600 text-white text-32 flex-shrink-0">
+                        <i class="ph-fill ph-car-profile"></i>
+                    </span>
+                    <div class="">
+                        <h6 class="mb-0">Free Shipping</h6>
+                        <span class="text-sm text-heading">Free shipping all over the US</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-sm-6">
+                <div class="shipping-item flex-align gap-16 rounded-16 bg-main-50 hover-bg-main-100 transition-2">
+                    <span class="w-56 h-56 flex-center rounded-circle bg-main-600 text-white text-32 flex-shrink-0">
+                        <i class="ph-fill ph-hand-heart"></i>
+                    </span>
+                    <div class="">
+                        <h6 class="mb-0">100% Satisfaction</h6>
+                        <span class="text-sm text-heading">Free shipping all over the US</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-sm-6">
+                <div class="shipping-item flex-align gap-16 rounded-16 bg-main-50 hover-bg-main-100 transition-2">
+                    <span class="w-56 h-56 flex-center rounded-circle bg-main-600 text-white text-32 flex-shrink-0">
+                        <i class="ph-fill ph-credit-card"></i>
+                    </span>
+                    <div class="">
+                        <h6 class="mb-0">Secure Payments</h6>
+                        <span class="text-sm text-heading">Free shipping all over the US</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-3 col-sm-6">
+                <div class="shipping-item flex-align gap-16 rounded-16 bg-main-50 hover-bg-main-100 transition-2">
+                    <span class="w-56 h-56 flex-center rounded-circle bg-main-600 text-white text-32 flex-shrink-0">
+                        <i class="ph-fill ph-chats"></i>
+                    </span>
+                    <div class="">
+                        <h6 class="mb-0">24/7 Support</h6>
+                        <span class="text-sm text-heading">Free shipping all over the US</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ========================== Shipping Section End ============================ -->
+@await Component.InvokeAsync("Footer")
+@await Component.InvokeAsync("ShopingFlyCart")
+

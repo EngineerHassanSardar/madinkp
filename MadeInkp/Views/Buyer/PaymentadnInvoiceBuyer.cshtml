@@ -1,0 +1,197 @@
+﻿
+@await Component.InvokeAsync("Header")
+<!-- ========================= Breadcrumb Start =============================== -->
+<div class="breadcrumb py-26 bg-main-two-50">
+    <div class="container container-lg">
+        <div class="breadcrumb-wrapper flex-between flex-wrap gap-16">
+            <h6 class="mb-0">Buyer Dashboard</h6>
+            <ul class="flex-align gap-8 flex-wrap">
+                <li class="text-sm">
+                    <a href="/Home/Index"
+                       class="text-gray-900 flex-align gap-8 hover-text-main-600">
+                        <i class="ph ph-house"></i>
+                        Home
+                    </a>
+                </li>
+                <li class="flex-align">
+                    <i class="ph ph-caret-right"></i>
+                </li>
+                <li class="text-sm text-main-600">Accounts</li>
+                <li class="flex-align">
+                    <i class="ph ph-caret-right"></i>
+                </li>
+                <li class="text-sm text-main-600">Payments and invoices</li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- ========================= Breadcrumb End =============================== -->
+<!-- =============================== Account Section Start =========================== -->
+<section class="account py-80">
+    <div class="container container-lg">
+        <div class="row gy-4">
+            <div class="col-xl-3 col-lg-4">
+                <div class="vendor-two-details-wrapper flex flex-wrap items-start gap-24">
+                    @await Component.InvokeAsync("BuyerSideMenu")
+                </div>
+            </div>
+            <div class="col-xl-9 col-lg-9">
+
+                <div class="card">
+                    <div class="card-header">
+                        <ul class="nav nav-tabs  nav-fill card-header-tabs" id="myTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link text-dark active" id="tab1-tab" data-bs-toggle="tab" data-bs-target="#tab1" type="button" role="tab" aria-controls="tab1" aria-selected="true" style="height: 60px;">Payments &amp; Invoices </button>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-body">
+                        <div class="tab-content" id="myTabContent">
+                            <div class="tab-pane fade show active" id="tab1" role="tabpanel" aria-labelledby="tab1-tab">
+                                <div class="card mb-10 shadow-sm py-12 p-10">
+                                    <div class="row align-items-center">
+                                        <div class="col-auto">
+                                            <label for="vendor" class="form-label fw-bold">Filter:</label>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <select class="form-select form-select-md" id="vendor" aria-label="Select Vendor">
+                                                <option selected>Select Vendor</option>
+                                                <option value="1">Vendor 1</option>
+                                                <option value="2">Vendor 2</option>
+                                                <option value="3">Vendor 3</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <input type="date" class="form-control form-control-md" id="date">
+                                        </div>
+                                        <div class="col-auto">
+                                            <button type="button" class="btn btn-main btn-sm">
+                                                Consolidated Invoices <i class="ph ph-download"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- table  -->
+                                <table id="payment" class="display" style="width:100%">
+                                    <thead>
+                                        <tr class="bg-color-neutral text text-white">
+                                            <th>Invoice Number</th>
+                                            <th>Creation</th>
+                                            <th>Vendor Name</th>
+                                            <th>Total</th>
+                                            <th>Payment Name</th>
+                                            <th>Status</th>
+                                            <th>View Invoice</th>
+                                            <th>Download Invoice</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>INV-001</td>
+                                            <td>2024-11-12</td>
+                                            <td>Vendor 1</td>
+                                            <td>$1,200.00</td>
+                                            <td>Credit Card</td>
+                                            <td><span class="badge bg-success">Paid</span></td>
+
+                                            <!-- View invoice opens /Orders/Invoice -->
+                                            <td>
+                                                <a href="/Orders/Invoice" target="_blank" class="btn btn-view btn-sm">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+                                            </td>
+
+
+                                            <td>
+                                                <button href="/Orders/Invoice" class='btn btn-sm btn-download '><i class='bi bi-download'></i></button>
+
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>INV-002</td>
+                                            <td>2024-11-10</td>
+                                            <td>Vendor 2</td>
+                                            <td>$500.00</td>
+                                            <td>Bank Transfer</td>
+                                            <td><span class="badge bg-warning">Awaiting Payment</span></td>
+
+                                            <td>
+                                                <a href="/Orders/Invoice" target="_blank" class="btn btn-view  btn-sm">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+                                            </td>
+                                            <td>
+                                                <button href="/Orders/Invoice" class='btn btn-sm btn-download '><i class='bi bi-download'></i></button>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>INV-003</td>
+                                            <td>2024-11-08</td>
+                                            <td>Vendor 3</td>
+                                            <td>$750.00</td>
+                                            <td>PayPal</td>
+                                            <td><span class="badge bg-danger">Not Paid</span></td>
+
+                                            <td>
+                                                <a href="/Orders/Invoice" target="_blank" class="btn btn-view  btn-sm">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+                                            </td>
+                                            <td>
+                                                <button href="/Orders/Invoice" class='btn btn-sm btn-download '><i class='bi bi-download'></i></button>
+                                                
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+
+                            </div>
+                           
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</section>
+<!-- =============================== Account Section End =========================== -->
+<style>
+    .glass-btn {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.3), inset 0 -1px 2px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+    }
+   
+    .btn-download {
+        background-color: #77c984; 
+        color: #fff; 
+        border: none;
+    }
+
+        .btn-download:hover {
+            background-color: #77c984;
+            color: #fff;
+        }
+   
+    .btn-view {
+        background-color: #91abe4;
+        color: #fff;
+        border: none;
+    }
+
+        .btn-view:hover {
+            background-color: #91abe4;
+            color: #fff;
+        }
+</style>
+@await Component.InvokeAsync("Footer")
+@await Component.InvokeAsync("ShopingFlyCart")
+@await Component.InvokeAsync("Chat")
