@@ -1,16 +1,17 @@
-﻿Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.36301.6
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.13.12514.329 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MadeInkp", "MadeInkp\MadeInkp.csproj", "{EC2B38A6-95F6-4A27-B705-BE498B40C232}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Core", "Core\Core.csproj", "{24958F75-22C8-4C36-9903-745791F70952}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Core", "MadeInkp.Core\Core.csproj", "{24958F75-22C8-4C36-9903-745791F70952}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Entities", "Entities\Entities.csproj", "{8BA41BAF-FF33-45DF-B398-CD032C3F1370}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Entities", "MadeInkp.Entities\Entities.csproj", "{8BA41BAF-FF33-45DF-B398-CD032C3F1370}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Repository", "Repository\Repository.csproj", "{5B967189-DAFA-41C9-AD1E-2A654E074F21}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Repository", "MadeInkp.Repository\Repository.csproj", "{5B967189-DAFA-41C9-AD1E-2A654E074F21}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Factories", "Factories\Factories.csproj", "{7A4C6BC7-3D64-4E1A-9193-1EC6E381817C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Factories", "MadeInkp.Factories\Factories.csproj", "{7A4C6BC7-3D64-4E1A-9193-1EC6E381817C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
